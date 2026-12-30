@@ -41,7 +41,7 @@
   <div class="wrap">
     <header class="hero">
       <div>
-        <p class="eyebrow">100% FREE · 11 STANDALONE HTML/CANVAS TEMPLATES (64 PRESET LOOKS) · ZERO CREDITS</p>
+        <p class="eyebrow">100% FREE · 12 STANDALONE HTML/CANVAS TEMPLATES · ZERO CREDITS</p>
         <h1>Standalone Lyric Video Templates</h1>
         <p class="sub">
           Har template ek independent, self-contained <code>.html</code> file hai. Download karke seedhe browser me (offline ya online) open karein,
@@ -49,7 +49,7 @@
         </p>
       </div>
       <div class="hero-actions">
-        <button type="button" class="btn-primary" id="downloadZipBtn">⬇ Download All 11 Templates (.zip)</button>
+        <button type="button" class="btn-primary" id="downloadZipBtn">⬇ Download All 12 Templates (.zip)</button>
         <a href="../index.html" class="btn-outline">Open Full Studio App</a>
       </div>
     </header>
@@ -268,10 +268,129 @@ function drawVisualizerOverlay(ctx, w, h, time, spectrum, mode, accent) {
   ctx.restore();
 }
 
+let __tbBuf = null, __tbTint = null;
+function ensureTummelBuffers(w, h) {
+  if (!__tbBuf) { __tbBuf = document.createElement('canvas'); __tbTint = document.createElement('canvas'); }
+  if (__tbBuf.width < w || __tbBuf.height < h) {
+    __tbBuf.width = Math.max(w, __tbBuf.width);
+    __tbBuf.height = Math.max(h, __tbBuf.height);
+    __tbTint.width = __tbBuf.width;
+    __tbTint.height = __tbBuf.height;
+  }
+}
+function isEmojiToken(tok) {
+  return /\p{Extended_Pictographic}/u.test(tok || '');
+}
+function pickMoodEmoji(text, seed) {
+  const s = (text || '').toLowerCase();
+  if (/jaanam|dil|pyaar|ishq|mohabbat|love|heart/.test(s)) return seed % 2 === 0 ? '💓' : '💖';
+  if (/sukoon|chaand|raat|dream|khwab|neend/.test(s)) return '🌙';
+  if (/dua|khuda|rabb|noor|ehsaas/.test(s)) return seed % 2 === 0 ? '🙏' : '✨';
+  if (/drop|beat|aag|dhadke|party|nach|edm|voltage/.test(s)) return seed % 2 === 0 ? '🔥' : '⚡';
+  if (/bansuri|dhol|saaz|song|geet|music|sangeet/.test(s)) return seed % 2 === 0 ? '🎶' : '🎵';
+  const pool = ['✨', '💫', '🎶', '🔥', '💓'];
+  return pool[Math.abs(seed) % pool.length];
+}
+function tokenizeTummelLine(text, autoEmojis, cueIndex) {
+  const spaced = (text || '').replace(/(\p{Extended_Pictographic}(?:\uFE0F|\u200D\p{Extended_Pictographic})*)/gu, ' $1 ');
+  const raw = spaced.split(/\s+/).filter(Boolean);
+  const hasEmoji = raw.some((t) => isEmojiToken(t));
+  let tokens = raw.map((t) => ({ text: isEmojiToken(t) ? t : t.toUpperCase(), isEmoji: isEmojiToken(t) }));
+  if (autoEmojis && !hasEmoji && tokens.length > 0) {
+    const em1 = pickMoodEmoji(text, cueIndex);
+    const em2 = pickMoodEmoji(text + ' alt', cueIndex + 1);
+    if (tokens.length >= 3) {
+      tokens.splice(1, 0, { text: em1, isEmoji: true });
+      tokens.push({ text: em2, isEmoji: true });
+    } else {
+      tokens.unshift({ text: em1, isEmoji: true });
+      tokens.push({ text: em2, isEmoji: true });
+    }
+  }
+  return tokens;
+}
+function drawFourPointSparkle(ctx, x, y, r, rot, col) {
+  ctx.save();
+  ctx.translate(x, y); ctx.rotate(rot); ctx.fillStyle = col;
+  ctx.beginPath();
+  ctx.moveTo(0, -r); ctx.quadraticCurveTo(r * 0.18, -r * 0.18, r, 0);
+  ctx.quadraticCurveTo(r * 0.18, r * 0.18, 0, r);
+  ctx.quadraticCurveTo(-r * 0.18, r * 0.18, -r, 0);
+  ctx.quadraticCurveTo(-r * 0.18, -r * 0.18, 0, -r);
+  ctx.closePath(); ctx.fill();
+  ctx.restore();
+}
+function drawBandAidCapsule(ctx, x, y, capW, capH, rot, mainCol, dotCol) {
+  ctx.save();
+  ctx.translate(x, y); ctx.rotate(rot);
+  ctx.fillStyle = mainCol;
+  ROUND_CAP(ctx, -capW / 2, -capH / 2, capW, capH, capW / 2);
+  ctx.fill();
+  ctx.fillStyle = dotCol;
+  const r = Math.max(1.4, capW * 0.055);
+  for (let row = -1; row <= 1; row++) {
+    for (let col = -0.5; col <= 0.5; col += 1) {
+      ctx.beginPath();
+      ctx.arc(col * capW * 0.28, row * capW * 0.26, r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+  ctx.restore();
+}
+function drawTummelGlyph(ctx, text, fontSize, fontStack, fillCol, cyanCol, magCol, seed) {
+  const fontStr = '900 ' + Math.round(fontSize) + 'px ' + fontStack;
+  ctx.font = fontStr;
+  const tw = Math.max(10, Math.ceil(ctx.measureText(text).width));
+  const pad = Math.ceil(fontSize * 0.18);
+  const bw = tw + pad * 2, bh = Math.ceil(fontSize * 1.45);
+  ensureTummelBuffers(bw, bh);
+  const bctx = __tbBuf.getContext('2d'), tctx = __tbTint.getContext('2d');
+  bctx.clearRect(0, 0, bw, bh);
+  bctx.font = fontStr;
+  bctx.textAlign = 'center'; bctx.textBaseline = 'middle';
+  bctx.fillStyle = fillCol;
+  bctx.fillText(text, bw / 2, bh / 2);
+  // Stencil micro-slit cuts matching Tummel Berry letterform aesthetic
+  bctx.save();
+  bctx.globalCompositeOperation = 'destination-out';
+  bctx.fillStyle = '#000';
+  const slit = Math.max(1.5, fontSize * 0.032);
+  const hY = bh * (0.42 + (seed % 3) * 0.05);
+  bctx.fillRect(pad + tw * 0.12, hY, tw * 0.32, slit);
+  bctx.fillRect(pad + tw * 0.58, hY - fontSize * 0.08, tw * 0.26, slit);
+  bctx.fillRect(pad + tw * 0.36, bh * 0.14, slit, bh * 0.32);
+  bctx.fillRect(pad + tw * 0.72, bh * 0.52, slit, bh * 0.34);
+  bctx.restore();
+
+  const shift = Math.max(2, fontSize * 0.034);
+  // Cyan chromatic edge
+  tctx.clearRect(0, 0, bw, bh);
+  tctx.globalCompositeOperation = 'source-over';
+  tctx.drawImage(__tbBuf, 0, 0, bw, bh, 0, 0, bw, bh);
+  tctx.globalCompositeOperation = 'source-in';
+  tctx.fillStyle = cyanCol;
+  tctx.fillRect(0, 0, bw, bh);
+  tctx.globalCompositeOperation = 'source-over';
+  ctx.drawImage(__tbTint, 0, 0, bw, bh, -bw / 2 - shift, -bh / 2 - shift * 0.45, bw, bh);
+
+  // Magenta chromatic edge
+  tctx.clearRect(0, 0, bw, bh);
+  tctx.drawImage(__tbBuf, 0, 0, bw, bh, 0, 0, bw, bh);
+  tctx.globalCompositeOperation = 'source-in';
+  tctx.fillStyle = magCol;
+  tctx.fillRect(0, 0, bw, bh);
+  tctx.globalCompositeOperation = 'source-over';
+  ctx.drawImage(__tbTint, 0, 0, bw, bh, -bw / 2 + shift, -bh / 2 + shift * 0.45, bw, bh);
+
+  // Crisp foreground glyph
+  ctx.drawImage(__tbBuf, 0, 0, bw, bh, -bw / 2, -bh / 2, bw, bh);
+}
+
 function renderLyricFrame(ctx, w, h, st) {
-  const { style, time = 0, cue = null, nextCue = null, prevCue = null, beat = 0.3, spectrum = null, photoCfg = null, custom = {} } = st;
+  const { style, time = 0, cue = null, nextCue = null, prevCue = null, cueIndex = 0, beat = 0.3, spectrum = null, photoCfg = null, custom = {} } = st;
   const lineText = cue ? cue.text : (style.sampleWord || 'TU MIL JAAE');
   const lineAge = Math.max(0, time - (cue ? cue.start : 0));
+  const cueDur = Math.max(1.2, cue && cue.end > cue.start ? cue.end - cue.start : 3);
   const useCustom = Boolean(custom.overrideColors);
   const bg = useCustom ? custom.bgColor : style.bg;
   const bg2 = style.bg2 && !useCustom ? style.bg2 : bg;
@@ -508,52 +627,187 @@ function renderLyricFrame(ctx, w, h, st) {
 
   // ==================== 4. KINETIC ====================
   } else if (v.startsWith('kinetic-')) {
-    const { size, lines } = fitTextBlock(ctx, lineText, baseFontSize * 1.06, maxTextW, font, '800');
-    if (v === 'kinetic-elevator') {
-      ctx.save(); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      if (prevCue) { ctx.globalAlpha = 0.28; ctx.font = '700 ' + Math.round(size * 0.56) + "px " + font + ", 'Noto Sans Devanagari', sans-serif"; ctx.fillStyle = textColor; ctx.fillText(prevCue.text, w / 2, h * 0.24); }
-      ctx.globalAlpha = 1; ctx.fillStyle = accent; ctx.font = '800 ' + size + "px " + font + ", 'Noto Sans Devanagari', sans-serif";
-      lines.forEach((ln, i) => ctx.fillText(ln, w / 2, h / 2 + (i - (lines.length - 1) / 2) * size * 1.1));
-      if (nextCue) { ctx.globalAlpha = 0.34; ctx.font = '600 ' + Math.round(size * 0.56) + "px " + font + ", 'Noto Sans Devanagari', sans-serif"; ctx.fillStyle = textColor; ctx.fillText(nextCue.text, w / 2, h * 0.76); }
-      ctx.restore();
-    } else if (v === 'kinetic-cascade') {
-      const words = lineText.trim().split(/\s+/);
-      ctx.save(); ctx.translate(w / 2, h / 2); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.font = '800 ' + size + "px " + font + ", 'Noto Sans Devanagari', sans-serif";
-      words.forEach((wd, idx) => {
-        const wProg = easeOutBack((lineAge - idx * 0.14) * 3.5);
-        if (wProg <= 0.02) return;
-        const wy = (idx - (words.length - 1) / 2) * size * 1.05;
-        ctx.save(); ctx.translate(0, wy); ctx.scale(0.6 + 0.4 * wProg, 0.6 + 0.4 * wProg);
-        ctx.globalAlpha = clamp(wProg, 0, 1);
-        ctx.fillStyle = idx % 2 === 0 ? textColor : accent;
-        ctx.fillText(wd.toUpperCase(), 0, 0);
-        ctx.restore();
-      });
-      ctx.restore();
-    } else {
-      const slam = easeOutBack(lineAge * 3.5);
-      ctx.save(); ctx.translate(w / 2, h / 2);
-      ctx.scale((1.35 - 0.35 * slam) + energy * 0.06, (1.35 - 0.35 * slam) + energy * 0.06);
-      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      if (v === 'kinetic-marquee') {
-        ctx.font = '700 ' + Math.round(minDim * 0.05) + "px " + font + ", 'Noto Sans Devanagari', sans-serif";
-        ctx.fillStyle = 'rgba(255,255,255,0.12)'; const off = (time * 95) % w;
-        ctx.fillText(lineText + '  •  ' + lineText + '  •  ' + lineText, -w / 2 + off, -h * 0.34);
-        ctx.fillText(lineText + '  •  ' + lineText + '  •  ' + lineText, w / 2 - off, h * 0.34);
+    if (v === 'kinetic-tummel-berry') {
+      if (!hasFullPhotoBackdrop) {
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, w, h);
       }
-      ctx.font = '800 ' + size + "px " + font + ", 'Noto Sans Devanagari', sans-serif";
-      lines.forEach((ln, i) => {
-        const ly = (i - (lines.length - 1) / 2) * size * 1.12;
-        if (v === 'kinetic-wipe') {
-          const bw = ctx.measureText(ln).width + size * 0.7;
-          ctx.fillStyle = accent; ROUND_CAP(ctx, -bw / 2, ly - size * 0.62, bw * easeOutCubic(lineAge * 4), size * 1.24, size * 0.16); ctx.fill();
-          ctx.fillStyle = '#FFFFFF';
-        } else if (v === 'kinetic-pear') { ctx.fillStyle = i % 2 === 0 ? accent : textColor; }
-        else { ctx.fillStyle = textColor; }
-        ctx.fillText(ln, 0, ly);
+      const sparkCol = style.sparkColor || '#2286C7';
+      const cyanCol = style.rgbCyan || '#2CE6FF';
+      const magCol = style.rgbMag || '#FF2D78';
+      const capCol = useCustom ? accent : (style.accent || '#CFA028');
+
+      // 6 drifting blue 4-pointed star sparkles
+      const sparks = [
+        [0.14, 0.22, 0.022, 0.4], [0.84, 0.16, 0.026, -0.3], [0.22, 0.78, 0.018, 0.7],
+        [0.78, 0.82, 0.028, 0.2], [0.54, 0.14, 0.016, -0.5], [0.91, 0.56, 0.02, 0.9]
+      ];
+      sparks.forEach(([sx, sy, sr, spd], idx) => {
+        const px = (sx + Math.sin(time * 0.45 + idx * 1.7) * 0.035) * w;
+        const py = (sy + Math.cos(time * 0.38 + idx * 2.1) * 0.035) * h;
+        const rad = minDim * sr * (0.85 + 0.25 * Math.sin(time * 2.6 + idx) + energy * 0.25);
+        drawFourPointSparkle(ctx, px, py, rad, time * spd + idx, sparkCol);
       });
-      ctx.restore();
+
+      // Background tilting gold band-aid capsule
+      drawBandAidCapsule(
+        ctx,
+        w * (0.28 + Math.sin(time * 0.35) * 0.05),
+        h * (0.82 + Math.cos(time * 0.42) * 0.06),
+        minDim * 0.062,
+        minDim * 0.19,
+        -0.42 + Math.sin(time * 0.7) * 0.12,
+        capCol,
+        'rgba(60, 38, 0, 0.45)'
+      );
+
+      const tokens = tokenizeTummelLine(lineText, style.autoEmojis !== false, cueIndex);
+      const fontStack = font + ", 'Noto Sans Devanagari', sans-serif";
+      let baseWordSz = minDim * (w < h ? 0.128 : 0.148) * fontScale;
+      const maxRowW = w * 0.82;
+      ctx.font = '900 ' + Math.round(baseWordSz) + 'px ' + fontStack;
+      for (const tok of tokens) {
+        if (!tok.isEmoji) {
+          while (baseWordSz > 24 && ctx.measureText(tok.text).width > maxRowW * 0.88) {
+            baseWordSz *= 0.9;
+            ctx.font = '900 ' + Math.round(baseWordSz) + 'px ' + fontStack;
+          }
+        }
+      }
+
+      // Build dynamic multi-row kinetic layout
+      const layoutMode = Math.abs(cueIndex) % 3;
+      const rows = [];
+      if (layoutMode === 1 && tokens.length >= 3 && tokens.length <= 5) {
+        const splitA = Math.min(2, tokens.length - 2);
+        rows.push({ items: tokens.slice(0, splitA), scale: 1.04, shiftX: 0 });
+        rows.push({ items: tokens.slice(splitA, splitA + 1), scale: 0.64, shiftX: 0 });
+        rows.push({ items: tokens.slice(splitA + 1), scale: 0.96, shiftX: -w * 0.045 });
+      } else {
+        const maxPerRow = w < h ? 2 : (tokens.length >= 5 ? 3 : 3);
+        let cur = [], curW = 0;
+        const gapW = baseWordSz * 0.34;
+        for (const tok of tokens) {
+          ctx.font = '900 ' + Math.round(baseWordSz) + 'px ' + fontStack;
+          const tw = tok.isEmoji ? baseWordSz * 1.05 : ctx.measureText(tok.text).width;
+          if (cur.length && (curW + gapW + tw > maxRowW || cur.length >= maxPerRow)) {
+            rows.push({ items: cur, scale: 1, shiftX: 0 });
+            cur = [tok]; curW = tw;
+          } else {
+            cur.push(tok); curW += (cur.length > 1 ? gapW : 0) + tw;
+          }
+        }
+        if (cur.length) rows.push({ items: cur, scale: 1, shiftX: 0 });
+        if (layoutMode === 2 && rows.length >= 2) {
+          rows[rows.length - 1].scale = 1.08;
+        }
+      }
+
+      const rowHeights = rows.map((r) => baseWordSz * r.scale * 1.18);
+      const totalH = rowHeights.reduce((a, b) => a + b, 0);
+      let cursorY = h / 2 - totalH / 2;
+
+      const effectiveAge = (!st.isPlaying && time === 0) ? 2.5 : lineAge;
+      const stagger = Math.min(0.22, (cueDur * 0.54) / Math.max(1, tokens.length));
+      let globalTokIdx = 0;
+
+      rows.forEach((row, rIdx) => {
+        const rSz = Math.round(baseWordSz * row.scale);
+        const gap = rSz * 0.32;
+        ctx.font = '900 ' + rSz + 'px ' + fontStack;
+        const widths = row.items.map((tok) => tok.isEmoji ? rSz * 1.02 : ctx.measureText(tok.text).width);
+        const totalRowW = widths.reduce((a, b) => a + b, 0) + Math.max(0, row.items.length - 1) * gap;
+        let xCursor = w / 2 - totalRowW / 2 + row.shiftX;
+        const cy = cursorY + rowHeights[rIdx] / 2;
+
+        row.items.forEach((tok, tIdx) => {
+          const wIdx = globalTokIdx++;
+          const appearAt = wIdx * stagger;
+          const rawAge = effectiveAge - appearAt;
+          if (rawAge >= -0.02) {
+            const p = clamp(Math.max(0.01, rawAge) / 0.24, 0, 1);
+            const sx = p < 0.55 ? 1.4 - 0.4 * (p / 0.55) : 1 + Math.sin((p - 0.55) * Math.PI * 2.2) * 0.09 * (1 - p);
+            const sy = p < 0.55 ? 0.54 + 0.46 * (p / 0.55) : 1 - Math.sin((p - 0.55) * Math.PI * 2.2) * 0.09 * (1 - p);
+            const beatBump = 1 + energy * 0.04;
+            const cx = xCursor + widths[tIdx] / 2;
+            ctx.save();
+            ctx.translate(cx, cy);
+            ctx.scale(sx * beatBump, sy * beatBump);
+            ctx.globalAlpha = clamp(p * 3.5, 0, 1);
+            if (tok.isEmoji) {
+              ctx.font = Math.round(rSz * 0.96) + 'px sans-serif';
+              ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+              ctx.shadowColor = 'rgba(0,0,0,0.45)'; ctx.shadowBlur = 10;
+              ctx.fillText(tok.text, 0, 0);
+            } else {
+              drawTummelGlyph(ctx, tok.text, rSz, fontStack, textColor, cyanCol, magCol, wIdx + cueIndex * 7);
+            }
+            ctx.restore();
+          }
+          xCursor += widths[tIdx] + gap;
+        });
+        cursorY += rowHeights[rIdx];
+      });
+
+      // Foreground drifting gold band-aid capsule (signature overlapping layer)
+      drawBandAidCapsule(
+        ctx,
+        w * (0.68 + Math.cos(time * 0.32) * 0.06),
+        h * (0.24 + Math.sin(time * 0.4) * 0.06),
+        minDim * 0.072,
+        minDim * 0.23,
+        0.52 + Math.cos(time * 0.55) * 0.14,
+        capCol,
+        'rgba(60, 38, 0, 0.45)'
+      );
+    } else {
+      const { size, lines } = fitTextBlock(ctx, lineText, baseFontSize * 1.06, maxTextW, font, '800');
+      if (v === 'kinetic-elevator') {
+        ctx.save(); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        if (prevCue) { ctx.globalAlpha = 0.28; ctx.font = '700 ' + Math.round(size * 0.56) + "px " + font + ", 'Noto Sans Devanagari', sans-serif"; ctx.fillStyle = textColor; ctx.fillText(prevCue.text, w / 2, h * 0.24); }
+        ctx.globalAlpha = 1; ctx.fillStyle = accent; ctx.font = '800 ' + size + "px " + font + ", 'Noto Sans Devanagari', sans-serif";
+        lines.forEach((ln, i) => ctx.fillText(ln, w / 2, h / 2 + (i - (lines.length - 1) / 2) * size * 1.1));
+        if (nextCue) { ctx.globalAlpha = 0.34; ctx.font = '600 ' + Math.round(size * 0.56) + "px " + font + ", 'Noto Sans Devanagari', sans-serif"; ctx.fillStyle = textColor; ctx.fillText(nextCue.text, w / 2, h * 0.76); }
+        ctx.restore();
+      } else if (v === 'kinetic-cascade') {
+        const words = lineText.trim().split(/\s+/);
+        ctx.save(); ctx.translate(w / 2, h / 2); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.font = '800 ' + size + "px " + font + ", 'Noto Sans Devanagari', sans-serif";
+        words.forEach((wd, idx) => {
+          const wProg = easeOutBack((lineAge - idx * 0.14) * 3.5);
+          if (wProg <= 0.02) return;
+          const wy = (idx - (words.length - 1) / 2) * size * 1.05;
+          ctx.save(); ctx.translate(0, wy); ctx.scale(0.6 + 0.4 * wProg, 0.6 + 0.4 * wProg);
+          ctx.globalAlpha = clamp(wProg, 0, 1);
+          ctx.fillStyle = idx % 2 === 0 ? textColor : accent;
+          ctx.fillText(wd.toUpperCase(), 0, 0);
+          ctx.restore();
+        });
+        ctx.restore();
+      } else {
+        const slam = easeOutBack(lineAge * 3.5);
+        ctx.save(); ctx.translate(w / 2, h / 2);
+        ctx.scale((1.35 - 0.35 * slam) + energy * 0.06, (1.35 - 0.35 * slam) + energy * 0.06);
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        if (v === 'kinetic-marquee') {
+          ctx.font = '700 ' + Math.round(minDim * 0.05) + "px " + font + ", 'Noto Sans Devanagari', sans-serif";
+          ctx.fillStyle = 'rgba(255,255,255,0.12)'; const off = (time * 95) % w;
+          ctx.fillText(lineText + '  •  ' + lineText + '  •  ' + lineText, -w / 2 + off, -h * 0.34);
+          ctx.fillText(lineText + '  •  ' + lineText + '  •  ' + lineText, w / 2 - off, h * 0.34);
+        }
+        ctx.font = '800 ' + size + "px " + font + ", 'Noto Sans Devanagari', sans-serif";
+        lines.forEach((ln, i) => {
+          const ly = (i - (lines.length - 1) / 2) * size * 1.12;
+          if (v === 'kinetic-wipe') {
+            const bw = ctx.measureText(ln).width + size * 0.7;
+            ctx.fillStyle = accent; ROUND_CAP(ctx, -bw / 2, ly - size * 0.62, bw * easeOutCubic(lineAge * 4), size * 1.24, size * 0.16); ctx.fill();
+            ctx.fillStyle = '#FFFFFF';
+          } else if (v === 'kinetic-pear') { ctx.fillStyle = i % 2 === 0 ? accent : textColor; }
+          else { ctx.fillStyle = textColor; }
+          ctx.fillText(ln, 0, ly);
+        });
+        ctx.restore();
+      }
     }
 
   // ==================== 5. GRAPHIC ====================
@@ -821,7 +1075,7 @@ function renderLyricFrame(ctx, w, h, st) {
 }
 </script>
   <script>
-    const HUB_DATA = [{"slug":"flare-vertical-reels","file":"flare-vertical-reels.html","title":"Flare · Vertical Reels & Shorts","badge":"FLARE · 9:16 REELS","defaultAspect":"9:16","defaultArtKind":"couple-sunset","enableDefaultPhoto":false,"tagline":"8 high-voltage vertical flare looks (aditya2, Flash, Ignite, Noor, Ujala, Prakash, Supernova, Voltage) for Reels & Shorts.","presets":[{"id":"aditya2","name":"aditya2","desc":"Magenta-violet plasma & neon lime 3D pop","bg":"#8C00C8","bg2":"#FF1493","accent":"#18FA35","text":"#18FA35","font":"'Bricolage Grotesque'","variant":"flare-aditya","sampleWord":"ISE KAUN","visualizer":"none"},{"id":"flash","name":"Flash","desc":"High-voltage cyan strobe & electric streaks","bg":"#050814","bg2":"#0E2447","accent":"#00F0FF","text":"#FFFFFF","font":"'Syne'","variant":"flare-flash","sampleWord":"EK PAL","visualizer":"bars"},{"id":"ignite","name":"Ignite","desc":"Molten ember flare & fiery 3D block","bg":"#160604","bg2":"#5C1309","accent":"#FF6B1A","text":"#FFE082","font":"'Bebas Neue'","variant":"flare-ignite","sampleWord":"AAG LAGI","visualizer":"particles"},{"id":"noor","name":"Noor","desc":"Royal amber light beams & golden glow","bg":"#0D0804","bg2":"#3B230B","accent":"#FFD166","text":"#FFF7E6","font":"'Playfair Display'","variant":"flare-noor","sampleWord":"NOOR","visualizer":"particles"},{"id":"ujala","name":"Ujala","desc":"Sunrise cyan-gold rays & frosted glass pill","bg":"#091A2E","bg2":"#1C5B7A","accent":"#FFE55C","text":"#12131A","font":"'Bricolage Grotesque'","variant":"flare-ujala","sampleWord":"UJALA","visualizer":"wave"},{"id":"prakash","name":"Prakash","desc":"Rotating prism rays & chromatic 3D edges","bg":"#09070F","bg2":"#27123D","accent":"#FF4F70","text":"#FFFFFF","font":"'Syne'","variant":"flare-prakash","sampleWord":"PRAKASH","visualizer":"ring"},{"id":"supernova","name":"Supernova","desc":"Shockwave rings & cosmic starburst core","bg":"#070514","bg2":"#2B0D45","accent":"#7DF9FF","text":"#FFFFFF","font":"'Bricolage Grotesque'","variant":"flare-supernova","sampleWord":"DHAMAKA","visualizer":"ring"},{"id":"voltage","name":"Voltage","desc":"Indigo electric arcs & neon flicker","bg":"#09061A","bg2":"#261466","accent":"#B86BFF","text":"#5CFFFA","font":"'Bebas Neue'","variant":"flare-voltage","sampleWord":"VOLTAGE","visualizer":"bars"}]},{"slug":"3d-typography-studio","file":"3d-typography-studio.html","title":"3D Typography · Cinematic Depth","badge":"3D TYPOGRAPHY","defaultAspect":"16:9","defaultArtKind":"couple-sunset","enableDefaultPhoto":false,"tagline":"Floating extruded 3D perspective words gliding through cinematic space (Luca, Rohan, Navya, Zayn, Saanvi, Yasmin, Katrina, Thaddeus).","presets":[{"id":"luca","name":"Luca","desc":"Perspective cyan-emerald 3D horizon & floating blocks","bg":"#040C10","bg2":"#0B2B36","accent":"#2EE8C8","text":"#F2FFFD","font":"'Bricolage Grotesque'","variant":"3d-luca","sampleWord":"LUCA SKY","visualizer":"particles"},{"id":"rohan","name":"Rohan","desc":"Obsidian spotlight & metallic gold 3D extrusion","bg":"#070709","bg2":"#241B0D","accent":"#F7C948","text":"#FFF8E7","font":"'Syne'","variant":"3d-rohan","sampleWord":"ROHAN","visualizer":"none"},{"id":"navya","name":"Navya","desc":"Velvet rose perspective echo planes","bg":"#10050C","bg2":"#3B0E2A","accent":"#FF6BA8","text":"#FFF0F6","font":"'Bricolage Grotesque'","variant":"3d-echo","sampleWord":"NAVYA","visualizer":"particles"},{"id":"zayn","name":"Zayn","desc":"Tilted silver-white italic cascade in dark","bg":"#050507","bg2":"#1C1D24","accent":"#D8DCE6","text":"#FFFFFF","font":"'Bricolage Grotesque'","variant":"3d-cascade","sampleWord":"Ro Raha Hai Dil","visualizer":"none"},{"id":"saanvi","name":"Saanvi","desc":"Soft pastel lavender-pink glossy 3D extrusion","bg":"#140E21","bg2":"#36214F","accent":"#FF9AD5","text":"#FFF5FB","font":"'Bricolage Grotesque'","variant":"3d-extrude","sampleWord":"SAANVI","visualizer":"particles"},{"id":"yasmin","name":"Yasmin","desc":"Stacked perspective planes in warm amber fog","bg":"#080504","bg2":"#2B170B","accent":"#FFB066","text":"#FFF2E6","font":"'Bricolage Grotesque'","variant":"3d-echo","sampleWord":"HO TERI","visualizer":"particles"},{"id":"katrina","name":"Katrina","desc":"Violet-purple 3D block floating in starry night","bg":"#06040D","bg2":"#1C0E36","accent":"#B36BFF","text":"#D2A6FF","font":"'Bebas Neue'","variant":"3d-extrude","sampleWord":"Hum Seh Nahi","visualizer":"particles"},{"id":"thaddeus","name":"Thaddeus","desc":"Monumental worm-eye extruded sky blocks","bg":"#0B121C","bg2":"#1E3C5C","accent":"#FF9E44","text":"#FFF2E6","font":"'Bebas Neue'","variant":"3d-monument","sampleWord":"ISE KAUN","visualizer":"none"}]},{"slug":"3d-light-couple","file":"3d-light-couple.html","title":"3D Light · Layered Worlds & Couple Photo","badge":"3D LIGHT · PHOTO","defaultAspect":"9:16","defaultArtKind":"couple-sunset","enableDefaultPhoto":true,"tagline":"Layered parallax skies, hills, aurora & glowing lights with your couple/portrait photo (Aldebaran, Mizar, Alcor, Polaris, Bellatrix, Betelgeuse, Arcturus, Capella).","presets":[{"id":"aldebaran","name":"Aldebaran","desc":"Sunset layered hills, glowing lanterns & photo spotlight","bg":"#160B1E","bg2":"#7A2848","accent":"#FFAE52","text":"#FFF7ED","font":"'Bricolage Grotesque'","variant":"light-hills","sampleWord":"TERE SANG","visualizer":"particles","usesPhotoCard":true},{"id":"mizar","name":"Mizar","desc":"Twilight rose-violet hills & starlight mist","bg":"#090918","bg2":"#2C1B47","accent":"#FF7EB6","text":"#FFF7FB","font":"'Bricolage Grotesque'","variant":"light-hills","sampleWord":"SITAARE","visualizer":"particles","usesPhotoCard":true},{"id":"alcor","name":"Alcor","desc":"Moonlit indigo peaks & silver floating orbs","bg":"#060B1A","bg2":"#172E59","accent":"#8CC8FF","text":"#F4F9FF","font":"'Playfair Display'","variant":"light-hills","sampleWord":"CHAAND","visualizer":"particles","usesPhotoCard":true},{"id":"polaris","name":"Polaris","desc":"Golden volumetric sunbeams & warm bokeh","bg":"#120D0A","bg2":"#3D2614","accent":"#FFBE6B","text":"#FFF8ED","font":"'Playfair Display'","variant":"light-bokeh","sampleWord":"UMMEED","visualizer":"particles","usesPhotoCard":true},{"id":"bellatrix","name":"Bellatrix","desc":"Sweeping emerald aurora borealis ribbons","bg":"#050E16","bg2":"#0F3D3E","accent":"#4CF7C8","text":"#F2FFFC","font":"'Syne'","variant":"light-aurora","sampleWord":"AASMAAN","visualizer":"wave","usesPhotoCard":true},{"id":"betelgeuse","name":"Betelgeuse","desc":"Crimson nebula glow over calm horizon","bg":"#12060B","bg2":"#4A1025","accent":"#FF4F70","text":"#FFF2F5","font":"'Bricolage Grotesque'","variant":"light-hills","sampleWord":"SHAAM","visualizer":"wave","usesPhotoCard":true},{"id":"arcturus","name":"Arcturus","desc":"Warm dawn peach mist & golden halo","bg":"#1F0F14","bg2":"#6B2C39","accent":"#FFD08A","text":"#FFF9F0","font":"'Bricolage Grotesque'","variant":"light-bokeh","sampleWord":"SUBAH","visualizer":"particles","usesPhotoCard":true},{"id":"capella","name":"Capella","desc":"Sapphire starry sky & crystalline peaks","bg":"#050A18","bg2":"#13315C","accent":"#5CE1E6","text":"#FFFFFF","font":"'Syne'","variant":"light-aurora","sampleWord":"ROSHNI","visualizer":"ring","usesPhotoCard":true}]},{"slug":"kinetic-beat-sync","file":"kinetic-beat-sync.html","title":"Kinetic Typography · Beat-Synced Hooks","badge":"KINETIC","defaultAspect":"16:9","defaultArtKind":"couple-sunset","enableDefaultPhoto":false,"tagline":"Bold lyrics that punch in right on the beat — made for viral hooks (Korean Giant Pear, Tummel Berry, Damson Plum, Chompoo Longan, Crimson Fig, Golden Yuzu).","presets":[{"id":"korean-giant-pear","name":"Korean Giant Pear","desc":"High-impact beat slam & snap flash accent","bg":"#0D0C10","bg2":"#23192D","accent":"#D4FF38","text":"#FFFFFF","font":"'Syne'","variant":"kinetic-pear","sampleWord":"HOOK DROP","visualizer":"bars"},{"id":"tummel-berry","name":"Tummel Berry","desc":"Spring slam & neon coral beat pulse","bg":"#110D14","bg2":"#4A1221","accent":"#FF4F70","text":"#F7F3EF","font":"'Bricolage Grotesque'","variant":"kinetic-slam","sampleWord":"EK PAL","visualizer":"bars"},{"id":"damson-plum","name":"Damson Plum","desc":"Diagonal marquee stream + center punch","bg":"#1A0B1E","bg2":"#461257","accent":"#FF70A6","text":"#FFF7FA","font":"'Syne'","variant":"kinetic-marquee","sampleWord":"BEKHUDI","visualizer":"none"},{"id":"chompoo-longan","name":"Chompoo Longan","desc":"Smooth 3-line lyric elevator stack","bg":"#0D1014","bg2":"#1A242F","accent":"#3BE899","text":"#FFFFFF","font":"'Bricolage Grotesque'","variant":"kinetic-elevator","sampleWord":"DHEERE DHEERE","visualizer":"wave"},{"id":"crimson-fig","name":"Crimson Fig","desc":"High-contrast box-wipe editorial reveal","bg":"#F4F1EC","bg2":"#E4DDD2","accent":"#FF3B5C","text":"#0E0D11","font":"'Bricolage Grotesque'","variant":"kinetic-wipe","sampleWord":"BAARISH","visualizer":"none"},{"id":"golden-yuzu","name":"Golden Yuzu","desc":"Elastic word cascade in bright citrus gold","bg":"#11120D","bg2":"#2B2B10","accent":"#FFE14D","text":"#FFFCE6","font":"'Syne'","variant":"kinetic-cascade","sampleWord":"CHALTE CHALTE","visualizer":"bars"}]},{"slug":"graphic-poster-art","file":"graphic-poster-art.html","title":"Graphic Typography · Designer Poster Art","badge":"GRAPHIC","defaultAspect":"16:9","defaultArtKind":"couple-sunset","enableDefaultPhoto":false,"tagline":"Shapes, color & type collide like a designer poster in motion (Kai Malachite, Ivy Fire Opal, Uma Emerald, Amara Lepidolite, Bruno Jade, Liv Amber, Maeve Tsavorite, Arya Beryl).","presets":[{"id":"kai-malachite","name":"Kai Malachite","desc":"Malachite emerald blocks, halftone grid & cyan cut","bg":"#062E26","bg2":"#00C48C","accent":"#E8FF52","text":"#071E19","font":"'Syne'","variant":"graphic-kai","sampleWord":"MALACHITE","visualizer":"none"},{"id":"ivy-fire-opal","name":"Ivy Fire Opal","desc":"Magenta diagonal cut, cyan prism & frosted pill","bg":"#F20089","bg2":"#FAF8FA","accent":"#00D9FF","text":"#111018","font":"'Bricolage Grotesque'","variant":"graphic-ivy","sampleWord":"KABHI TO.","visualizer":"none"},{"id":"uma-emerald","name":"Uma Emerald","desc":"Electric neon lime & tilted black 2-tone ribbon","bg":"#14FB34","bg2":"#0E0E12","accent":"#FFFFFF","text":"#14FB34","font":"'Bricolage Grotesque'","variant":"graphic-uma","sampleWord":"tu mil","visualizer":"none"},{"id":"amara-lepidolite","name":"Amara Lepidolite","desc":"Pure white studio & 3D pastel candy gradient","bg":"#FFFFFF","bg2":"#EFEAF6","accent":"#D966A3","text":"#C072B8","font":"'Bricolage Grotesque'","variant":"graphic-amara","sampleWord":"TU MIL JAAE","visualizer":"none"},{"id":"bruno-jade","name":"Bruno Jade","desc":"Citrus wheel lime backdrop & glass capsules","bg":"#2AE858","bg2":"#BDFECC","accent":"#111613","text":"#FFFFFF","font":"'Bricolage Grotesque'","variant":"graphic-bruno","sampleWord":"kabhi jane","visualizer":"none"},{"id":"liv-amber","name":"Liv Amber","desc":"Concentric sunset magenta-orange tilted stadium","bg":"#FF5E1E","bg2":"#9E13A8","accent":"#FFE53B","text":"#FFE53B","font":"'Bricolage Grotesque'","variant":"graphic-liv","sampleWord":"ONE MORE TIME","visualizer":"none"},{"id":"maeve-tsavorite","name":"Maeve Tsavorite","desc":"Acid yellow rays, mint triangle & chunky slam","bg":"#131318","bg2":"#EEFF00","accent":"#26E7B5","text":"#EEFF00","font":"'Bricolage Grotesque'","variant":"graphic-maeve","sampleWord":"SUKOON","visualizer":"none"},{"id":"arya-beryl","name":"Arya Beryl","desc":"Crimson red & curved cream ribbon arch","bg":"#E82128","bg2":"#FFFFFF","accent":"#E82128","text":"#E82128","font":"'Bricolage Grotesque'","variant":"graphic-arya","sampleWord":"kahin","visualizer":"none"}]},{"slug":"pop-gig-poster","file":"pop-gig-poster.html","title":"Pop Typography · Gig Poster & Zine","badge":"POP","defaultAspect":"16:9","defaultArtKind":"couple-sunset","enableDefaultPhoto":false,"tagline":"Torn paper, sunbursts, risograph offset & sticker-bold type for party & hype tracks (Whoosh, Snap, Thwack, Pang, Boom).","presets":[{"id":"whoosh","name":"Whoosh","desc":"Gig poster torn paper, sunburst & bold slam","bg":"#FF3B1D","bg2":"#FFE500","accent":"#00E5FF","text":"#111115","font":"'Syne'","variant":"pop-whoosh","sampleWord":"WHOOSH!","visualizer":"none"},{"id":"snap","name":"Snap","desc":"Comic starburst & crisp offset ink shadow","bg":"#FFE600","bg2":"#FF4F70","accent":"#00C2FF","text":"#111111","font":"'Permanent Marker'","variant":"pop-starburst","sampleWord":"SNAP!","visualizer":"none"},{"id":"thwack","name":"Thwack","desc":"Torn zine paper collage & taped sticker card","bg":"#1B191E","bg2":"#FAF6EE","accent":"#FF4F70","text":"#151318","font":"'Bricolage Grotesque'","variant":"pop-zine","sampleWord":"THWACK","visualizer":"none"},{"id":"pang","name":"Pang","desc":"Risograph cyan-magenta beat split offset","bg":"#FBF9F5","bg2":"#EBE6DC","accent":"#00E5FF","text":"#FF2A85","font":"'Syne'","variant":"pop-risograph","sampleWord":"PANG","visualizer":"wave"},{"id":"boom","name":"Boom","desc":"Action-burst speed lines & comic boom","bg":"#FF3B5C","bg2":"#12080E","accent":"#FFEA00","text":"#FFFFFF","font":"'Bebas Neue'","variant":"pop-starburst","sampleWord":"BOOM!","visualizer":"none"}]},{"slug":"comic-cartoon-type","file":"comic-cartoon-type.html","title":"Comic Typography · Cartoon & Balloon","badge":"COMIC","defaultAspect":"16:9","defaultArtKind":"couple-sunset","enableDefaultPhoto":false,"tagline":"Playful balloon, clay, sticker & toy-block letters bouncing on every beat (Snowy, Patrick Star, Finn Clay, Mighty Toy, Sticker Bounce).","presets":[{"id":"snowy","name":"Snowy","desc":"Frosted glossy sky-blue balloon letters & snow sparkles","bg":"#102C57","bg2":"#3E8EDE","accent":"#7CE8FF","text":"#FFFFFF","font":"'Bricolage Grotesque'","variant":"comic-snowy","sampleWord":"SNOWY","visualizer":"particles"},{"id":"patrick-star","name":"Patrick Star","desc":"Glossy inflated pastel pink-cyan balloon lettering","bg":"#7CE8FF","bg2":"#FFB8E0","accent":"#FF5C8A","text":"#FFFDF9","font":"'Bricolage Grotesque'","variant":"comic-balloon","sampleWord":"CHILL","visualizer":"none"},{"id":"finn-clay","name":"Finn Clay","desc":"Soft matte claymation wobble blocks","bg":"#241B35","bg2":"#402B63","accent":"#FFBE55","text":"#FFE7B3","font":"'Bricolage Grotesque'","variant":"comic-clay","sampleWord":"PYAAR","visualizer":"particles"},{"id":"mighty-toy","name":"Mighty Toy","desc":"Bold primary toy-block 3D extrusions","bg":"#1357E8","bg2":"#0B2F87","accent":"#FFD93D","text":"#FFFFFF","font":"'Syne'","variant":"comic-toy","sampleWord":"DHOOM","visualizer":"none"},{"id":"sticker-bounce","name":"Sticker Bounce","desc":"Die-cut glossy sticker contour bounce","bg":"#1E1A26","bg2":"#381B33","accent":"#63F5B5","text":"#FF5E99","font":"'Permanent Marker'","variant":"comic-sticker","sampleWord":"VIBE HAI","visualizer":"particles"}]},{"slug":"acoustic-guitar-strings","file":"acoustic-guitar-strings.html","title":"Acoustic Typography · 3D Guitar Strings","badge":"ACOUSTIC · FREE","defaultAspect":"16:9","defaultArtKind":"couple-sunset","enableDefaultPhoto":false,"tagline":"Lyrics resting on 6 resonant vibrating guitar strings for soulful unplugged & indie ballads (Interlaken, Grindelwald, Montreux, Zermatt).","presets":[{"id":"interlaken","name":"Interlaken","desc":"Campfire embers & glowing golden guitar strings","bg":"#170B08","bg2":"#3E1B11","accent":"#FF8C42","text":"#FFF4E6","font":"'Bricolage Grotesque'","variant":"acoustic-strings","sampleWord":"SANGAM","visualizer":"particles"},{"id":"grindelwald","name":"Grindelwald","desc":"Warm cedar wood & 6 vibrating bronze strings","bg":"#1A0F0A","bg2":"#382015","accent":"#E8A856","text":"#FFF6E8","font":"'Playfair Display'","variant":"acoustic-strings","sampleWord":"UNPLUGGED","visualizer":"none"},{"id":"montreux","name":"Montreux","desc":"Midnight jazz stage with silver resonant strings","bg":"#0C0D12","bg2":"#1F2333","accent":"#8ECAE6","text":"#F4F7FA","font":"'Bricolage Grotesque'","variant":"acoustic-strings","sampleWord":"MEHFIL","visualizer":"none"},{"id":"zermatt","name":"Zermatt","desc":"Crisp alpine ivory studio with copper strings","bg":"#F4EFE6","bg2":"#E6DCCD","accent":"#B56328","text":"#211913","font":"'Playfair Display'","variant":"acoustic-strings","sampleWord":"ALFAZ","visualizer":"none"}]},{"slug":"emoji-3d-world","file":"emoji-3d-world.html","title":"Emoji Typography · Animated Emoji World","badge":"EMOJI","defaultAspect":"16:9","defaultArtKind":"couple-sunset","enableDefaultPhoto":false,"tagline":"Every line floats through an animated 3D world with expressive beat-reactive emojis (Wagtail, Kingfisher, Firefly, Cuckoo, Monarch).","presets":[{"id":"wagtail","name":"Wagtail","desc":"3D orbiting hearts, stars & musical sparkles","bg":"#120A24","bg2":"#34164E","accent":"#FF6EC7","text":"#FFFFFF","font":"'Bricolage Grotesque'","variant":"emoji-orbit","emojis":["✨","💜","🎶","🦋","💫"],"sampleWord":"WAGTAIL","visualizer":"particles"},{"id":"kingfisher","name":"Kingfisher","desc":"Floating melody notes & sparkles on beat","bg":"#0C1624","bg2":"#162F4A","accent":"#4CC9F0","text":"#FFFFFF","font":"'Bricolage Grotesque'","variant":"emoji-orbit","emojis":["🎵","✨","🎧","💫"],"sampleWord":"SANGEET","visualizer":"particles"},{"id":"firefly","name":"Firefly","desc":"Romantic twilight hearts, moon & roses","bg":"#160B1E","bg2":"#3B1536","accent":"#FF6B9D","text":"#FFF4FA","font":"'Playfair Display'","variant":"emoji-orbit","emojis":["❤️","🌙","✨","🌹"],"sampleWord":"ISHQ","visualizer":"particles"},{"id":"cuckoo","name":"Cuckoo","desc":"High-energy bass fire & lightning bursts","bg":"#170B08","bg2":"#42170C","accent":"#FF7A00","text":"#FFFBE6","font":"'Syne'","variant":"emoji-orbit","emojis":["🔥","⚡","💥","🎶"],"sampleWord":"AAG","visualizer":"bars"},{"id":"monarch","name":"Monarch","desc":"Golden breeze butterflies & warm petals","bg":"#1A1308","bg2":"#3D2B10","accent":"#FFD166","text":"#FFF9EB","font":"'Bricolage Grotesque'","variant":"emoji-orbit","emojis":["🦋","🌸","☀️","✨"],"sampleWord":"SUBAH","visualizer":"particles"}]},{"slug":"3d-magic-book","file":"3d-magic-book.html","title":"3D Book · Magic Turning Pages","badge":"3D BOOK · FREE","defaultAspect":"16:9","defaultArtKind":"couple-sunset","enableDefaultPhoto":false,"tagline":"Your lyrics written inside a magic 3D book — pages turn on cue, light shifts, and 3D drop-caps pop off the spine (Velvet Chapter, Moonlight Diary, Parchment Tale, Crimson Ballad).","presets":[{"id":"velvet-chapter","name":"Velvet Chapter","desc":"Warm mahogany hardcover, turning vellum page & pop-up initial","bg":"#120C0A","bg2":"#3B2319","accent":"#F7D774","text":"#F5EFE6","font":"'Playfair Display'","variant":"book-magic","sampleWord":"Dil ye mera kehta hai","visualizer":"particles"},{"id":"moonlight-diary","name":"Moonlight Diary","desc":"Midnight indigo starlit pages & glowing silver-cyan ink","bg":"#070B19","bg2":"#1A264A","accent":"#7CE8FF","text":"#EEF7FF","font":"'Playfair Display'","variant":"book-magic","sampleWord":"Raat ki kahaani","visualizer":"particles"},{"id":"parchment-tale","name":"Parchment Tale","desc":"Sunlit cream parchment pages & antique crimson calligraphy","bg":"#231912","bg2":"#4A3628","accent":"#E89B48","text":"#2A1B12","font":"'Playfair Display'","variant":"book-magic","sampleWord":"Safar suhana hai","visualizer":"none","lightPages":true},{"id":"crimson-ballad","name":"Crimson Ballad","desc":"Deep velvet burgundy book with golden embossed chapter type","bg":"#1A070E","bg2":"#451224","accent":"#FF7096","text":"#FFF4F7","font":"'Playfair Display'","variant":"book-magic","sampleWord":"Ishq ki kitaab","visualizer":"particles"}]},{"slug":"photo-3d-world","file":"photo-3d-world.html","title":"Photo 3D · Living Photo Music World","badge":"PHOTO 3D · FREE","defaultAspect":"16:9","defaultArtKind":"neon-portrait","enableDefaultPhoto":true,"tagline":"Upload your own portrait, couple photo or cover art — giant 3D lyrics glow behind you, or spin on 33RPM Vinyl & Polaroid (Depth Layer, Halo Portrait, Vinyl Spin, Polaroid Drift, Cinema Parallax).","presets":[{"id":"depth-layer","name":"Depth Layer","desc":"Giant glowing words behind your floating photo card","bg":"#0E0B14","bg2":"#231530","accent":"#FF4F70","text":"#FFF7F2","font":"'Bricolage Grotesque'","variant":"photo-depth-layer","sampleWord":"TU MIL JAAE","visualizer":"particles","usesPhotoCard":true},{"id":"halo-portrait","name":"Halo Portrait","desc":"Beat-reactive neon halo ring around your portrait","bg":"#0B0A10","bg2":"#291321","accent":"#FF4F70","text":"#FFFFFF","font":"'Bricolage Grotesque'","variant":"photo-halo-ring","sampleWord":"SUKOON","visualizer":"ring","usesPhotoCard":true},{"id":"vinyl-spin","name":"Vinyl Spin","desc":"Rotating 33RPM vinyl disc with custom cover art label","bg":"#0B0B0F","bg2":"#221721","accent":"#FF4F70","text":"#F4F1EC","font":"'Bricolage Grotesque'","variant":"photo-vinyl","sampleWord":"VINYL VIBES","visualizer":"bars","usesPhotoCard":true},{"id":"polaroid-drift","name":"Polaroid Drift","desc":"Swaying instant album polaroid synced to the beat","bg":"#141118","bg2":"#251D2B","accent":"#F7D774","text":"#F9F6F0","font":"'Playfair Display'","variant":"photo-polaroid","sampleWord":"YAADEIN","visualizer":"wave","usesPhotoCard":true},{"id":"cinema-parallax","name":"Cinema Parallax","desc":"Widescreen Ken Burns zoom & film subtitles","bg":"#08080A","bg2":"#1C1618","accent":"#F7D774","text":"#FFFDF7","font":"'Inter'","variant":"photo-cinema-sub","sampleWord":"Har lamha tere sang","visualizer":"none","usesPhotoCard":true}]}];
+    const HUB_DATA = [{"slug":"dil-mein-utar-gaya-tummel-berry","file":"dil-mein-utar-gaya-tummel-berry.html","title":"Dil Mein Utar Gaya · Tummel Berry Template","badge":"TUMMEL BERRY · YOUR SONG","defaultAspect":"16:9","defaultArtKind":"couple-sunset","enableDefaultPhoto":false,"tagline":"Exact Tummel Berry kinetic style (charcoal backdrop, stencil-cut ALL CAPS, RGB chromatic split, squash-stretch word pops, inline emojis, gold capsules & blue star sparkles) pre-built for Dil Mein Utar Gaya.","presets":[{"id":"tummel-berry","name":"Tummel Berry (Exact)","desc":"Matte charcoal, RGB stencil ALL CAPS, squash-bounce, gold pills & blue sparkles","bg":"#161618","bg2":"#161618","accent":"#CFA028","sparkColor":"#2286C7","rgbCyan":"#2CE6FF","rgbMag":"#FF2D78","text":"#F5F3EE","font":"'Bricolage Grotesque'","variant":"kinetic-tummel-berry","autoEmojis":true,"sampleWord":"O JAANAM 💓 UTAR GAYA ✨","visualizer":"none"},{"id":"tummel-berry-edm","name":"Tummel · EDM Drop","desc":"High-energy drop contrast with electric cyan/pink split & beat bounce","bg":"#111115","bg2":"#111115","accent":"#E5B432","sparkColor":"#00D9FF","rgbCyan":"#00F5D4","rgbMag":"#FF2A85","text":"#FFFFFF","font":"'Syne'","variant":"kinetic-tummel-berry","autoEmojis":true,"sampleWord":"BEAT DROP ⚡ DIL DHADKE 🔥","visualizer":"none"},{"id":"tummel-berry-rose","name":"Tummel · Romantic","desc":"Warm midnight plum-charcoal for soulful verse & bridge sections","bg":"#191318","bg2":"#191318","accent":"#F2B84B","sparkColor":"#5BC0EB","rgbCyan":"#52E5FF","rgbMag":"#FF4F87","text":"#FFF7F2","font":"'Bricolage Grotesque'","variant":"kinetic-tummel-berry","autoEmojis":true,"sampleWord":"TU HI SUKOON 🌙 💖","visualizer":"none"},{"id":"tummel-berry-clean","name":"Tummel · Clean Type","desc":"Exact Tummel Berry stencil & RGB split without auto-added emojis","bg":"#161618","bg2":"#161618","accent":"#CFA028","sparkColor":"#2286C7","rgbCyan":"#2CE6FF","rgbMag":"#FF2D78","text":"#F5F3EE","font":"'Bricolage Grotesque'","variant":"kinetic-tummel-berry","autoEmojis":false,"sampleWord":"TU DIL MEIN UTAR GAYA","visualizer":"none"}]},{"slug":"flare-vertical-reels","file":"flare-vertical-reels.html","title":"Flare · Vertical Reels & Shorts","badge":"FLARE · 9:16 REELS","defaultAspect":"9:16","defaultArtKind":"couple-sunset","enableDefaultPhoto":false,"tagline":"8 high-voltage vertical flare looks (aditya2, Flash, Ignite, Noor, Ujala, Prakash, Supernova, Voltage) for Reels & Shorts.","presets":[{"id":"aditya2","name":"aditya2","desc":"Magenta-violet plasma & neon lime 3D pop","bg":"#8C00C8","bg2":"#FF1493","accent":"#18FA35","text":"#18FA35","font":"'Bricolage Grotesque'","variant":"flare-aditya","sampleWord":"ISE KAUN","visualizer":"none"},{"id":"flash","name":"Flash","desc":"High-voltage cyan strobe & electric streaks","bg":"#050814","bg2":"#0E2447","accent":"#00F0FF","text":"#FFFFFF","font":"'Syne'","variant":"flare-flash","sampleWord":"EK PAL","visualizer":"bars"},{"id":"ignite","name":"Ignite","desc":"Molten ember flare & fiery 3D block","bg":"#160604","bg2":"#5C1309","accent":"#FF6B1A","text":"#FFE082","font":"'Bebas Neue'","variant":"flare-ignite","sampleWord":"AAG LAGI","visualizer":"particles"},{"id":"noor","name":"Noor","desc":"Royal amber light beams & golden glow","bg":"#0D0804","bg2":"#3B230B","accent":"#FFD166","text":"#FFF7E6","font":"'Playfair Display'","variant":"flare-noor","sampleWord":"NOOR","visualizer":"particles"},{"id":"ujala","name":"Ujala","desc":"Sunrise cyan-gold rays & frosted glass pill","bg":"#091A2E","bg2":"#1C5B7A","accent":"#FFE55C","text":"#12131A","font":"'Bricolage Grotesque'","variant":"flare-ujala","sampleWord":"UJALA","visualizer":"wave"},{"id":"prakash","name":"Prakash","desc":"Rotating prism rays & chromatic 3D edges","bg":"#09070F","bg2":"#27123D","accent":"#FF4F70","text":"#FFFFFF","font":"'Syne'","variant":"flare-prakash","sampleWord":"PRAKASH","visualizer":"ring"},{"id":"supernova","name":"Supernova","desc":"Shockwave rings & cosmic starburst core","bg":"#070514","bg2":"#2B0D45","accent":"#7DF9FF","text":"#FFFFFF","font":"'Bricolage Grotesque'","variant":"flare-supernova","sampleWord":"DHAMAKA","visualizer":"ring"},{"id":"voltage","name":"Voltage","desc":"Indigo electric arcs & neon flicker","bg":"#09061A","bg2":"#261466","accent":"#B86BFF","text":"#5CFFFA","font":"'Bebas Neue'","variant":"flare-voltage","sampleWord":"VOLTAGE","visualizer":"bars"}]},{"slug":"3d-typography-studio","file":"3d-typography-studio.html","title":"3D Typography · Cinematic Depth","badge":"3D TYPOGRAPHY","defaultAspect":"16:9","defaultArtKind":"couple-sunset","enableDefaultPhoto":false,"tagline":"Floating extruded 3D perspective words gliding through cinematic space (Luca, Rohan, Navya, Zayn, Saanvi, Yasmin, Katrina, Thaddeus).","presets":[{"id":"luca","name":"Luca","desc":"Perspective cyan-emerald 3D horizon & floating blocks","bg":"#040C10","bg2":"#0B2B36","accent":"#2EE8C8","text":"#F2FFFD","font":"'Bricolage Grotesque'","variant":"3d-luca","sampleWord":"LUCA SKY","visualizer":"particles"},{"id":"rohan","name":"Rohan","desc":"Obsidian spotlight & metallic gold 3D extrusion","bg":"#070709","bg2":"#241B0D","accent":"#F7C948","text":"#FFF8E7","font":"'Syne'","variant":"3d-rohan","sampleWord":"ROHAN","visualizer":"none"},{"id":"navya","name":"Navya","desc":"Velvet rose perspective echo planes","bg":"#10050C","bg2":"#3B0E2A","accent":"#FF6BA8","text":"#FFF0F6","font":"'Bricolage Grotesque'","variant":"3d-echo","sampleWord":"NAVYA","visualizer":"particles"},{"id":"zayn","name":"Zayn","desc":"Tilted silver-white italic cascade in dark","bg":"#050507","bg2":"#1C1D24","accent":"#D8DCE6","text":"#FFFFFF","font":"'Bricolage Grotesque'","variant":"3d-cascade","sampleWord":"Ro Raha Hai Dil","visualizer":"none"},{"id":"saanvi","name":"Saanvi","desc":"Soft pastel lavender-pink glossy 3D extrusion","bg":"#140E21","bg2":"#36214F","accent":"#FF9AD5","text":"#FFF5FB","font":"'Bricolage Grotesque'","variant":"3d-extrude","sampleWord":"SAANVI","visualizer":"particles"},{"id":"yasmin","name":"Yasmin","desc":"Stacked perspective planes in warm amber fog","bg":"#080504","bg2":"#2B170B","accent":"#FFB066","text":"#FFF2E6","font":"'Bricolage Grotesque'","variant":"3d-echo","sampleWord":"HO TERI","visualizer":"particles"},{"id":"katrina","name":"Katrina","desc":"Violet-purple 3D block floating in starry night","bg":"#06040D","bg2":"#1C0E36","accent":"#B36BFF","text":"#D2A6FF","font":"'Bebas Neue'","variant":"3d-extrude","sampleWord":"Hum Seh Nahi","visualizer":"particles"},{"id":"thaddeus","name":"Thaddeus","desc":"Monumental worm-eye extruded sky blocks","bg":"#0B121C","bg2":"#1E3C5C","accent":"#FF9E44","text":"#FFF2E6","font":"'Bebas Neue'","variant":"3d-monument","sampleWord":"ISE KAUN","visualizer":"none"}]},{"slug":"3d-light-couple","file":"3d-light-couple.html","title":"3D Light · Layered Worlds & Couple Photo","badge":"3D LIGHT · PHOTO","defaultAspect":"9:16","defaultArtKind":"couple-sunset","enableDefaultPhoto":true,"tagline":"Layered parallax skies, hills, aurora & glowing lights with your couple/portrait photo (Aldebaran, Mizar, Alcor, Polaris, Bellatrix, Betelgeuse, Arcturus, Capella).","presets":[{"id":"aldebaran","name":"Aldebaran","desc":"Sunset layered hills, glowing lanterns & photo spotlight","bg":"#160B1E","bg2":"#7A2848","accent":"#FFAE52","text":"#FFF7ED","font":"'Bricolage Grotesque'","variant":"light-hills","sampleWord":"TERE SANG","visualizer":"particles","usesPhotoCard":true},{"id":"mizar","name":"Mizar","desc":"Twilight rose-violet hills & starlight mist","bg":"#090918","bg2":"#2C1B47","accent":"#FF7EB6","text":"#FFF7FB","font":"'Bricolage Grotesque'","variant":"light-hills","sampleWord":"SITAARE","visualizer":"particles","usesPhotoCard":true},{"id":"alcor","name":"Alcor","desc":"Moonlit indigo peaks & silver floating orbs","bg":"#060B1A","bg2":"#172E59","accent":"#8CC8FF","text":"#F4F9FF","font":"'Playfair Display'","variant":"light-hills","sampleWord":"CHAAND","visualizer":"particles","usesPhotoCard":true},{"id":"polaris","name":"Polaris","desc":"Golden volumetric sunbeams & warm bokeh","bg":"#120D0A","bg2":"#3D2614","accent":"#FFBE6B","text":"#FFF8ED","font":"'Playfair Display'","variant":"light-bokeh","sampleWord":"UMMEED","visualizer":"particles","usesPhotoCard":true},{"id":"bellatrix","name":"Bellatrix","desc":"Sweeping emerald aurora borealis ribbons","bg":"#050E16","bg2":"#0F3D3E","accent":"#4CF7C8","text":"#F2FFFC","font":"'Syne'","variant":"light-aurora","sampleWord":"AASMAAN","visualizer":"wave","usesPhotoCard":true},{"id":"betelgeuse","name":"Betelgeuse","desc":"Crimson nebula glow over calm horizon","bg":"#12060B","bg2":"#4A1025","accent":"#FF4F70","text":"#FFF2F5","font":"'Bricolage Grotesque'","variant":"light-hills","sampleWord":"SHAAM","visualizer":"wave","usesPhotoCard":true},{"id":"arcturus","name":"Arcturus","desc":"Warm dawn peach mist & golden halo","bg":"#1F0F14","bg2":"#6B2C39","accent":"#FFD08A","text":"#FFF9F0","font":"'Bricolage Grotesque'","variant":"light-bokeh","sampleWord":"SUBAH","visualizer":"particles","usesPhotoCard":true},{"id":"capella","name":"Capella","desc":"Sapphire starry sky & crystalline peaks","bg":"#050A18","bg2":"#13315C","accent":"#5CE1E6","text":"#FFFFFF","font":"'Syne'","variant":"light-aurora","sampleWord":"ROSHNI","visualizer":"ring","usesPhotoCard":true}]},{"slug":"kinetic-beat-sync","file":"kinetic-beat-sync.html","title":"Kinetic Typography · Beat-Synced Hooks","badge":"KINETIC","defaultAspect":"16:9","defaultArtKind":"couple-sunset","enableDefaultPhoto":false,"tagline":"Bold lyrics that punch in right on the beat — made for viral hooks (Tummel Berry, Korean Giant Pear, Damson Plum, Chompoo Longan, Crimson Fig, Golden Yuzu).","presets":[{"id":"tummel-berry","name":"Tummel Berry","desc":"Charcoal backdrop, stencil RGB split, squash-stretch, emojis & gold capsules","bg":"#161618","bg2":"#161618","accent":"#CFA028","sparkColor":"#2286C7","rgbCyan":"#2CE6FF","rgbMag":"#FF2D78","text":"#F5F3EE","font":"'Bricolage Grotesque'","variant":"kinetic-tummel-berry","autoEmojis":true,"sampleWord":"JUST ⬇️ DROP 🎶 SONG","visualizer":"none"},{"id":"korean-giant-pear","name":"Korean Giant Pear","desc":"High-impact beat slam & snap flash accent","bg":"#0D0C10","bg2":"#23192D","accent":"#D4FF38","text":"#FFFFFF","font":"'Syne'","variant":"kinetic-pear","sampleWord":"HOOK DROP","visualizer":"bars"},{"id":"damson-plum","name":"Damson Plum","desc":"Diagonal marquee stream + center punch","bg":"#1A0B1E","bg2":"#461257","accent":"#FF70A6","text":"#FFF7FA","font":"'Syne'","variant":"kinetic-marquee","sampleWord":"BEKHUDI","visualizer":"none"},{"id":"chompoo-longan","name":"Chompoo Longan","desc":"Smooth 3-line lyric elevator stack","bg":"#0D1014","bg2":"#1A242F","accent":"#3BE899","text":"#FFFFFF","font":"'Bricolage Grotesque'","variant":"kinetic-elevator","sampleWord":"DHEERE DHEERE","visualizer":"wave"},{"id":"crimson-fig","name":"Crimson Fig","desc":"High-contrast box-wipe editorial reveal","bg":"#F4F1EC","bg2":"#E4DDD2","accent":"#FF3B5C","text":"#0E0D11","font":"'Bricolage Grotesque'","variant":"kinetic-wipe","sampleWord":"BAARISH","visualizer":"none"},{"id":"golden-yuzu","name":"Golden Yuzu","desc":"Elastic word cascade in bright citrus gold","bg":"#11120D","bg2":"#2B2B10","accent":"#FFE14D","text":"#FFFCE6","font":"'Syne'","variant":"kinetic-cascade","sampleWord":"CHALTE CHALTE","visualizer":"bars"}]},{"slug":"graphic-poster-art","file":"graphic-poster-art.html","title":"Graphic Typography · Designer Poster Art","badge":"GRAPHIC","defaultAspect":"16:9","defaultArtKind":"couple-sunset","enableDefaultPhoto":false,"tagline":"Shapes, color & type collide like a designer poster in motion (Kai Malachite, Ivy Fire Opal, Uma Emerald, Amara Lepidolite, Bruno Jade, Liv Amber, Maeve Tsavorite, Arya Beryl).","presets":[{"id":"kai-malachite","name":"Kai Malachite","desc":"Malachite emerald blocks, halftone grid & cyan cut","bg":"#062E26","bg2":"#00C48C","accent":"#E8FF52","text":"#071E19","font":"'Syne'","variant":"graphic-kai","sampleWord":"MALACHITE","visualizer":"none"},{"id":"ivy-fire-opal","name":"Ivy Fire Opal","desc":"Magenta diagonal cut, cyan prism & frosted pill","bg":"#F20089","bg2":"#FAF8FA","accent":"#00D9FF","text":"#111018","font":"'Bricolage Grotesque'","variant":"graphic-ivy","sampleWord":"KABHI TO.","visualizer":"none"},{"id":"uma-emerald","name":"Uma Emerald","desc":"Electric neon lime & tilted black 2-tone ribbon","bg":"#14FB34","bg2":"#0E0E12","accent":"#FFFFFF","text":"#14FB34","font":"'Bricolage Grotesque'","variant":"graphic-uma","sampleWord":"tu mil","visualizer":"none"},{"id":"amara-lepidolite","name":"Amara Lepidolite","desc":"Pure white studio & 3D pastel candy gradient","bg":"#FFFFFF","bg2":"#EFEAF6","accent":"#D966A3","text":"#C072B8","font":"'Bricolage Grotesque'","variant":"graphic-amara","sampleWord":"TU MIL JAAE","visualizer":"none"},{"id":"bruno-jade","name":"Bruno Jade","desc":"Citrus wheel lime backdrop & glass capsules","bg":"#2AE858","bg2":"#BDFECC","accent":"#111613","text":"#FFFFFF","font":"'Bricolage Grotesque'","variant":"graphic-bruno","sampleWord":"kabhi jane","visualizer":"none"},{"id":"liv-amber","name":"Liv Amber","desc":"Concentric sunset magenta-orange tilted stadium","bg":"#FF5E1E","bg2":"#9E13A8","accent":"#FFE53B","text":"#FFE53B","font":"'Bricolage Grotesque'","variant":"graphic-liv","sampleWord":"ONE MORE TIME","visualizer":"none"},{"id":"maeve-tsavorite","name":"Maeve Tsavorite","desc":"Acid yellow rays, mint triangle & chunky slam","bg":"#131318","bg2":"#EEFF00","accent":"#26E7B5","text":"#EEFF00","font":"'Bricolage Grotesque'","variant":"graphic-maeve","sampleWord":"SUKOON","visualizer":"none"},{"id":"arya-beryl","name":"Arya Beryl","desc":"Crimson red & curved cream ribbon arch","bg":"#E82128","bg2":"#FFFFFF","accent":"#E82128","text":"#E82128","font":"'Bricolage Grotesque'","variant":"graphic-arya","sampleWord":"kahin","visualizer":"none"}]},{"slug":"pop-gig-poster","file":"pop-gig-poster.html","title":"Pop Typography · Gig Poster & Zine","badge":"POP","defaultAspect":"16:9","defaultArtKind":"couple-sunset","enableDefaultPhoto":false,"tagline":"Torn paper, sunbursts, risograph offset & sticker-bold type for party & hype tracks (Whoosh, Snap, Thwack, Pang, Boom).","presets":[{"id":"whoosh","name":"Whoosh","desc":"Gig poster torn paper, sunburst & bold slam","bg":"#FF3B1D","bg2":"#FFE500","accent":"#00E5FF","text":"#111115","font":"'Syne'","variant":"pop-whoosh","sampleWord":"WHOOSH!","visualizer":"none"},{"id":"snap","name":"Snap","desc":"Comic starburst & crisp offset ink shadow","bg":"#FFE600","bg2":"#FF4F70","accent":"#00C2FF","text":"#111111","font":"'Permanent Marker'","variant":"pop-starburst","sampleWord":"SNAP!","visualizer":"none"},{"id":"thwack","name":"Thwack","desc":"Torn zine paper collage & taped sticker card","bg":"#1B191E","bg2":"#FAF6EE","accent":"#FF4F70","text":"#151318","font":"'Bricolage Grotesque'","variant":"pop-zine","sampleWord":"THWACK","visualizer":"none"},{"id":"pang","name":"Pang","desc":"Risograph cyan-magenta beat split offset","bg":"#FBF9F5","bg2":"#EBE6DC","accent":"#00E5FF","text":"#FF2A85","font":"'Syne'","variant":"pop-risograph","sampleWord":"PANG","visualizer":"wave"},{"id":"boom","name":"Boom","desc":"Action-burst speed lines & comic boom","bg":"#FF3B5C","bg2":"#12080E","accent":"#FFEA00","text":"#FFFFFF","font":"'Bebas Neue'","variant":"pop-starburst","sampleWord":"BOOM!","visualizer":"none"}]},{"slug":"comic-cartoon-type","file":"comic-cartoon-type.html","title":"Comic Typography · Cartoon & Balloon","badge":"COMIC","defaultAspect":"16:9","defaultArtKind":"couple-sunset","enableDefaultPhoto":false,"tagline":"Playful balloon, clay, sticker & toy-block letters bouncing on every beat (Snowy, Patrick Star, Finn Clay, Mighty Toy, Sticker Bounce).","presets":[{"id":"snowy","name":"Snowy","desc":"Frosted glossy sky-blue balloon letters & snow sparkles","bg":"#102C57","bg2":"#3E8EDE","accent":"#7CE8FF","text":"#FFFFFF","font":"'Bricolage Grotesque'","variant":"comic-snowy","sampleWord":"SNOWY","visualizer":"particles"},{"id":"patrick-star","name":"Patrick Star","desc":"Glossy inflated pastel pink-cyan balloon lettering","bg":"#7CE8FF","bg2":"#FFB8E0","accent":"#FF5C8A","text":"#FFFDF9","font":"'Bricolage Grotesque'","variant":"comic-balloon","sampleWord":"CHILL","visualizer":"none"},{"id":"finn-clay","name":"Finn Clay","desc":"Soft matte claymation wobble blocks","bg":"#241B35","bg2":"#402B63","accent":"#FFBE55","text":"#FFE7B3","font":"'Bricolage Grotesque'","variant":"comic-clay","sampleWord":"PYAAR","visualizer":"particles"},{"id":"mighty-toy","name":"Mighty Toy","desc":"Bold primary toy-block 3D extrusions","bg":"#1357E8","bg2":"#0B2F87","accent":"#FFD93D","text":"#FFFFFF","font":"'Syne'","variant":"comic-toy","sampleWord":"DHOOM","visualizer":"none"},{"id":"sticker-bounce","name":"Sticker Bounce","desc":"Die-cut glossy sticker contour bounce","bg":"#1E1A26","bg2":"#381B33","accent":"#63F5B5","text":"#FF5E99","font":"'Permanent Marker'","variant":"comic-sticker","sampleWord":"VIBE HAI","visualizer":"particles"}]},{"slug":"acoustic-guitar-strings","file":"acoustic-guitar-strings.html","title":"Acoustic Typography · 3D Guitar Strings","badge":"ACOUSTIC · FREE","defaultAspect":"16:9","defaultArtKind":"couple-sunset","enableDefaultPhoto":false,"tagline":"Lyrics resting on 6 resonant vibrating guitar strings for soulful unplugged & indie ballads (Interlaken, Grindelwald, Montreux, Zermatt).","presets":[{"id":"interlaken","name":"Interlaken","desc":"Campfire embers & glowing golden guitar strings","bg":"#170B08","bg2":"#3E1B11","accent":"#FF8C42","text":"#FFF4E6","font":"'Bricolage Grotesque'","variant":"acoustic-strings","sampleWord":"SANGAM","visualizer":"particles"},{"id":"grindelwald","name":"Grindelwald","desc":"Warm cedar wood & 6 vibrating bronze strings","bg":"#1A0F0A","bg2":"#382015","accent":"#E8A856","text":"#FFF6E8","font":"'Playfair Display'","variant":"acoustic-strings","sampleWord":"UNPLUGGED","visualizer":"none"},{"id":"montreux","name":"Montreux","desc":"Midnight jazz stage with silver resonant strings","bg":"#0C0D12","bg2":"#1F2333","accent":"#8ECAE6","text":"#F4F7FA","font":"'Bricolage Grotesque'","variant":"acoustic-strings","sampleWord":"MEHFIL","visualizer":"none"},{"id":"zermatt","name":"Zermatt","desc":"Crisp alpine ivory studio with copper strings","bg":"#F4EFE6","bg2":"#E6DCCD","accent":"#B56328","text":"#211913","font":"'Playfair Display'","variant":"acoustic-strings","sampleWord":"ALFAZ","visualizer":"none"}]},{"slug":"emoji-3d-world","file":"emoji-3d-world.html","title":"Emoji Typography · Animated Emoji World","badge":"EMOJI","defaultAspect":"16:9","defaultArtKind":"couple-sunset","enableDefaultPhoto":false,"tagline":"Every line floats through an animated 3D world with expressive beat-reactive emojis (Wagtail, Kingfisher, Firefly, Cuckoo, Monarch).","presets":[{"id":"wagtail","name":"Wagtail","desc":"3D orbiting hearts, stars & musical sparkles","bg":"#120A24","bg2":"#34164E","accent":"#FF6EC7","text":"#FFFFFF","font":"'Bricolage Grotesque'","variant":"emoji-orbit","emojis":["✨","💜","🎶","🦋","💫"],"sampleWord":"WAGTAIL","visualizer":"particles"},{"id":"kingfisher","name":"Kingfisher","desc":"Floating melody notes & sparkles on beat","bg":"#0C1624","bg2":"#162F4A","accent":"#4CC9F0","text":"#FFFFFF","font":"'Bricolage Grotesque'","variant":"emoji-orbit","emojis":["🎵","✨","🎧","💫"],"sampleWord":"SANGEET","visualizer":"particles"},{"id":"firefly","name":"Firefly","desc":"Romantic twilight hearts, moon & roses","bg":"#160B1E","bg2":"#3B1536","accent":"#FF6B9D","text":"#FFF4FA","font":"'Playfair Display'","variant":"emoji-orbit","emojis":["❤️","🌙","✨","🌹"],"sampleWord":"ISHQ","visualizer":"particles"},{"id":"cuckoo","name":"Cuckoo","desc":"High-energy bass fire & lightning bursts","bg":"#170B08","bg2":"#42170C","accent":"#FF7A00","text":"#FFFBE6","font":"'Syne'","variant":"emoji-orbit","emojis":["🔥","⚡","💥","🎶"],"sampleWord":"AAG","visualizer":"bars"},{"id":"monarch","name":"Monarch","desc":"Golden breeze butterflies & warm petals","bg":"#1A1308","bg2":"#3D2B10","accent":"#FFD166","text":"#FFF9EB","font":"'Bricolage Grotesque'","variant":"emoji-orbit","emojis":["🦋","🌸","☀️","✨"],"sampleWord":"SUBAH","visualizer":"particles"}]},{"slug":"3d-magic-book","file":"3d-magic-book.html","title":"3D Book · Magic Turning Pages","badge":"3D BOOK · FREE","defaultAspect":"16:9","defaultArtKind":"couple-sunset","enableDefaultPhoto":false,"tagline":"Your lyrics written inside a magic 3D book — pages turn on cue, light shifts, and 3D drop-caps pop off the spine (Velvet Chapter, Moonlight Diary, Parchment Tale, Crimson Ballad).","presets":[{"id":"velvet-chapter","name":"Velvet Chapter","desc":"Warm mahogany hardcover, turning vellum page & pop-up initial","bg":"#120C0A","bg2":"#3B2319","accent":"#F7D774","text":"#F5EFE6","font":"'Playfair Display'","variant":"book-magic","sampleWord":"Dil ye mera kehta hai","visualizer":"particles"},{"id":"moonlight-diary","name":"Moonlight Diary","desc":"Midnight indigo starlit pages & glowing silver-cyan ink","bg":"#070B19","bg2":"#1A264A","accent":"#7CE8FF","text":"#EEF7FF","font":"'Playfair Display'","variant":"book-magic","sampleWord":"Raat ki kahaani","visualizer":"particles"},{"id":"parchment-tale","name":"Parchment Tale","desc":"Sunlit cream parchment pages & antique crimson calligraphy","bg":"#231912","bg2":"#4A3628","accent":"#E89B48","text":"#2A1B12","font":"'Playfair Display'","variant":"book-magic","sampleWord":"Safar suhana hai","visualizer":"none","lightPages":true},{"id":"crimson-ballad","name":"Crimson Ballad","desc":"Deep velvet burgundy book with golden embossed chapter type","bg":"#1A070E","bg2":"#451224","accent":"#FF7096","text":"#FFF4F7","font":"'Playfair Display'","variant":"book-magic","sampleWord":"Ishq ki kitaab","visualizer":"particles"}]},{"slug":"photo-3d-world","file":"photo-3d-world.html","title":"Photo 3D · Living Photo Music World","badge":"PHOTO 3D · FREE","defaultAspect":"16:9","defaultArtKind":"neon-portrait","enableDefaultPhoto":true,"tagline":"Upload your own portrait, couple photo or cover art — giant 3D lyrics glow behind you, or spin on 33RPM Vinyl & Polaroid (Depth Layer, Halo Portrait, Vinyl Spin, Polaroid Drift, Cinema Parallax).","presets":[{"id":"depth-layer","name":"Depth Layer","desc":"Giant glowing words behind your floating photo card","bg":"#0E0B14","bg2":"#231530","accent":"#FF4F70","text":"#FFF7F2","font":"'Bricolage Grotesque'","variant":"photo-depth-layer","sampleWord":"TU MIL JAAE","visualizer":"particles","usesPhotoCard":true},{"id":"halo-portrait","name":"Halo Portrait","desc":"Beat-reactive neon halo ring around your portrait","bg":"#0B0A10","bg2":"#291321","accent":"#FF4F70","text":"#FFFFFF","font":"'Bricolage Grotesque'","variant":"photo-halo-ring","sampleWord":"SUKOON","visualizer":"ring","usesPhotoCard":true},{"id":"vinyl-spin","name":"Vinyl Spin","desc":"Rotating 33RPM vinyl disc with custom cover art label","bg":"#0B0B0F","bg2":"#221721","accent":"#FF4F70","text":"#F4F1EC","font":"'Bricolage Grotesque'","variant":"photo-vinyl","sampleWord":"VINYL VIBES","visualizer":"bars","usesPhotoCard":true},{"id":"polaroid-drift","name":"Polaroid Drift","desc":"Swaying instant album polaroid synced to the beat","bg":"#141118","bg2":"#251D2B","accent":"#F7D774","text":"#F9F6F0","font":"'Playfair Display'","variant":"photo-polaroid","sampleWord":"YAADEIN","visualizer":"wave","usesPhotoCard":true},{"id":"cinema-parallax","name":"Cinema Parallax","desc":"Widescreen Ken Burns zoom & film subtitles","bg":"#08080A","bg2":"#1C1618","accent":"#F7D774","text":"#FFFDF7","font":"'Inter'","variant":"photo-cinema-sub","sampleWord":"Har lamha tere sang","visualizer":"none","usesPhotoCard":true}]}];
     const artCouple = createBuiltinArtCanvas('couple-sunset', 0);
     const artPortrait = createBuiltinArtCanvas('neon-portrait', 1);
 
@@ -859,7 +1113,7 @@ function renderLyricFrame(ctx, w, h, st) {
     });
 
     function animHub(now) {
-      const t = (now / 1000) % 24;
+      const t = (now / 1000) % 3.2;
       const beat = 0.25 + 0.35 * Math.pow(Math.abs(Math.sin(t * Math.PI * 1.5)), 3);
       items.forEach(({ cv, tpl }) => {
         const p = tpl.presets[0];
@@ -867,9 +1121,11 @@ function renderLyricFrame(ctx, w, h, st) {
         renderLyricFrame(cv.getContext('2d'), cv.width, cv.height, {
           style: p,
           time: t,
-          cue: { start: 0, end: 3, text: p.sampleWord },
+          cue: { start: 0, end: 3.2, text: p.sampleWord },
           prevCue: { start: -3, end: 0, text: 'KABHI' },
-          nextCue: { start: 3, end: 6, text: 'SUKOON' },
+          nextCue: { start: 3.2, end: 6.4, text: 'SUKOON' },
+          cueIndex: 0,
+          isPlaying: true,
           beat,
           spectrum: null,
           photoCfg: { images: [art], useImageBg: tpl.enableDefaultPhoto, imageMode: 'auto', slideshowSec: 6 },
@@ -912,7 +1168,7 @@ function renderLyricFrame(ctx, w, h, st) {
         return;
       }
       try {
-        showToast('Packing all 11 standalone templates...');
+        showToast('Packing all ' + HUB_DATA.length + ' standalone templates...');
         const entries = await Promise.all(HUB_DATA.map(async (t) => {
           const res = await fetch('./' + t.file);
           return { name: t.file, data: new Uint8Array(await res.arrayBuffer()) };
@@ -920,7 +1176,7 @@ function renderLyricFrame(ctx, w, h, st) {
         const zipBlob = buildStoreZip(entries);
         const a = document.createElement('a'); a.href = URL.createObjectURL(zipBlob);
         a.download = 'theflicker-free-standalone-templates.zip'; a.click();
-        showToast('Downloaded all 11 templates (.zip)!');
+        showToast('Downloaded all ' + HUB_DATA.length + ' templates (.zip)!');
       } catch (e) { showToast('Could not pack ZIP — download individual .html files below.'); }
     });
   </script>
