@@ -1,0 +1,1583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Comic Typography · Cartoon & Balloon · Free Standalone Template</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23FF4F70'/%3E%3Cpath d='M11 8.5L24 16L11 23.5V8.5Z' fill='white'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+Devanagari:wght@600;800&family=Permanent+Marker&family=Playfair+Display:ital,wght@0,700;1,700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+:root {
+  --bg: #0A090C; --s1: #121015; --s2: #17151B; --s3: #1F1C24;
+  --t1: #F4F1EC; --t2: #CFCAD6; --muted: #8E8799;
+  --pink: #FF4F70; --pink-h: #FF6B87; --gold: #F7D774; --mint: #3BE899;
+  --border: rgba(255,255,255,0.11); --border-s: rgba(255,255,255,0.22);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100vh; background: var(--bg); color: var(--t1); font-family: 'Inter', system-ui, sans-serif; font-size: 14px; line-height: 1.5; }
+[hidden] { display: none !important; }
+button, input, select, textarea { font-family: inherit; color: inherit; }
+button { cursor: pointer; }
+.ambient { position: fixed; inset: 0; pointer-events: none; background: radial-gradient(60% 45% at 75% 8%, rgba(255,79,112,0.11), transparent 70%), radial-gradient(50% 40% at 25% 0%, rgba(160,60,240,0.08), transparent 72%); }
+.topbar { position: sticky; top: 0; z-index: 30; background: rgba(10,9,12,0.9); backdrop-filter: blur(16px); border-bottom: 1px solid rgba(255,255,255,0.07); }
+.topbar-in { max-width: 1320px; margin: 0 auto; padding: 12px 22px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.brand-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.back-hub { padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border); color: var(--t2); font-size: 0.82rem; text-decoration: none; }
+.back-hub:hover { border-color: #fff; color: #fff; }
+.tpl-title { margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 1.12rem; font-weight: 800; letter-spacing: -0.02em; }
+.free-pill { font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: rgba(59,232,153,0.14); color: var(--mint); border: 1px solid rgba(59,232,153,0.34); }
+.top-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.aspect-group { display: inline-flex; padding: 3px; border-radius: 999px; background: var(--s2); border: 1px solid var(--border); }
+.aspect-btn { border: 0; background: transparent; color: var(--muted); font-size: 0.8rem; font-weight: 600; padding: 5px 12px; border-radius: 999px; }
+.aspect-btn.active { background: var(--pink); color: #fff; }
+.btn-primary { padding: 9px 18px; border-radius: 999px; border: 0; background: var(--pink); color: #fff; font-weight: 600; font-size: 0.86rem; box-shadow: 0 4px 16px rgba(255,79,112,0.28); text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+.btn-primary:hover { background: var(--pink-h); }
+.btn-outline { padding: 8px 15px; border-radius: 999px; border: 1px solid var(--border-s); background: transparent; color: var(--t1); font-weight: 600; font-size: 0.84rem; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+.btn-outline:hover { background: rgba(255,255,255,0.06); }
+.btn-ghost { padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border); background: rgba(255,255,255,0.05); font-size: 0.8rem; font-weight: 600; display: inline-flex; align-items: center; gap: 5px; }
+.btn-gold { padding: 7px 13px; border-radius: 999px; border: 0; background: linear-gradient(135deg, #F7D774, #E7A73C); color: #191206; font-weight: 700; font-size: 0.8rem; }
+.btn-full { width: 100%; padding: 12px; font-size: 0.94rem; }
+
+.workspace { position: relative; z-index: 1; max-width: 1320px; margin: 18px auto 40px; padding: 0 22px; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(320px, 430px); gap: 20px; align-items: start; }
+.stage-card { background: var(--s1); border: 1px solid var(--border); border-radius: 20px; padding: 16px; position: sticky; top: 76px; }
+.stage-meta { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; font-size: 0.84rem; color: var(--t2); }
+.stage-meta strong { color: #fff; font-size: 0.95rem; }
+.viewport { position: relative; width: 100%; background: #050507; border-radius: 14px; overflow: hidden; border: 1px solid rgba(255,255,255,0.08); display: flex; align-items: center; justify-content: center; max-height: 74vh; }
+.viewport[data-aspect="16:9"] { aspect-ratio: 16 / 9; }
+.viewport[data-aspect="1:1"] { aspect-ratio: 1 / 1; max-width: 560px; margin: 0 auto; }
+.viewport[data-aspect="9:16"] { aspect-ratio: 9 / 16; max-width: 380px; margin: 0 auto; }
+#stageCanvas { width: 100%; height: 100%; display: block; cursor: pointer; object-fit: contain; }
+.tap-hud { position: absolute; inset: 12px; background: rgba(10,9,14,0.88); backdrop-filter: blur(12px); border: 1px solid rgba(255,79,112,0.45); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; }
+.tap-head { display: flex; justify-content: space-between; align-items: center; }
+.tap-badge { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: var(--pink); font-weight: 700; }
+.tap-cur { font-size: 1.05rem; font-weight: 700; margin: 0 0 6px; text-align: center; }
+.tap-nxt { font-size: 0.82rem; color: var(--muted); margin: 0; text-align: center; }
+.tap-btns { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
+.speed-btn { border: 1px solid var(--border); background: var(--s2); padding: 3px 9px; border-radius: 999px; font-size: 0.75rem; }
+.speed-btn.active { background: var(--pink); border-color: var(--pink); }
+
+.transport { margin-top: 12px; display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center; background: var(--s2); border: 1px solid var(--border); border-radius: 14px; padding: 10px 12px; }
+.play-btn { width: 40px; height: 40px; border-radius: 50%; border: 0; background: var(--pink); color: #fff; display: grid; place-items: center; }
+.timeline { min-width: 0; }
+.time-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.76rem; margin-bottom: 4px; }
+.mono { font-family: 'JetBrains Mono', monospace; color: var(--t2); }
+.cue-mini { color: var(--gold); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.scrubber-wrap { position: relative; }
+.scrubber-wrap input[type="range"] { width: 100%; accent-color: var(--pink); margin: 0; }
+.cue-markers { position: absolute; left: 0; right: 0; top: 0; height: 4px; pointer-events: none; }
+.cue-tick { position: absolute; width: 2px; height: 7px; background: rgba(247,215,116,0.7); top: -1px; }
+.extras { display: flex; align-items: center; gap: 8px; }
+.extras input[type="range"] { width: 64px; accent-color: var(--pink); }
+
+.controls-col { display: flex; flex-direction: column; gap: 14px; }
+.panel { background: var(--s1); border: 1px solid var(--border); border-radius: 16px; padding: 14px; }
+.panel-title { font-family: 'Bricolage Grotesque', sans-serif; font-size: 0.94rem; font-weight: 800; margin: 0 0 10px; display: flex; justify-content: space-between; align-items: center; }
+.preset-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.preset-chip { display: flex; align-items: center; gap: 8px; padding: 7px 10px; border-radius: 10px; border: 1px solid var(--border); background: var(--s2); font-size: 0.82rem; font-weight: 600; text-align: left; }
+.preset-chip.active { border-color: var(--pink); background: rgba(255,79,112,0.14); color: #fff; }
+.swatch { width: 18px; height: 18px; border-radius: 6px; flex-shrink: 0; border: 1px solid rgba(255,255,255,0.2); }
+
+.drop-box { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px; padding: 14px; border: 1.5px dashed rgba(255,79,112,0.45); border-radius: 12px; background: rgba(255,79,112,0.05); cursor: pointer; }
+.drop-box.dragover { background: rgba(255,79,112,0.14); border-color: var(--pink); }
+.drop-box strong { font-size: 0.9rem; }
+.drop-box span { font-size: 0.76rem; color: var(--muted); }
+.wave { width: 100%; height: 38px; display: block; margin: 8px 0; border-radius: 6px; background: rgba(0,0,0,0.3); }
+.row-between { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.clip-group { display: flex; gap: 5px; }
+.clip-btn { padding: 4px 9px; border-radius: 999px; border: 1px solid var(--border); background: var(--s2); font-size: 0.75rem; }
+.clip-btn.active { background: var(--pink); border-color: var(--pink); }
+.trim-inputs { display: flex; align-items: center; gap: 4px; font-size: 0.78rem; }
+.trim-inputs input { width: 54px; padding: 4px 6px; border-radius: 8px; border: 1px solid var(--border); background: var(--s2); text-align: center; }
+
+.photo-bar { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border); }
+.thumb-strip { display: flex; gap: 7px; overflow-x: auto; padding: 6px 0; }
+.img-thumb { width: 48px; height: 48px; border-radius: 8px; overflow: hidden; border: 2px solid transparent; flex-shrink: 0; cursor: pointer; }
+.img-thumb.active { border-color: var(--pink); }
+.img-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.compact-select { background: var(--s2); border: 1px solid var(--border); border-radius: 8px; padding: 6px 8px; font-size: 0.8rem; }
+
+textarea#lyricsBox { width: 100%; border-radius: 10px; border: 1px solid var(--border); background: var(--s2); padding: 10px; font-size: 0.86rem; resize: vertical; }
+.btn-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; margin: 8px 0; }
+.cue-list { max-height: 155px; overflow-y: auto; display: flex; flex-direction: column; gap: 5px; margin-top: 8px; }
+.cue-row { display: grid; grid-template-columns: 24px 1fr 56px 56px; gap: 5px; align-items: center; background: var(--s2); padding: 5px 7px; border-radius: 8px; }
+.cue-num { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: var(--muted); }
+.cue-txt { background: transparent; border: 0; text-align: left; font-size: 0.78rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cue-row input { width: 100%; border: 1px solid var(--border); background: var(--s1); border-radius: 6px; padding: 3px 4px; font-size: 0.74rem; text-align: center; }
+
+.color-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 8px; }
+.color-chip { display: inline-flex; align-items: center; gap: 5px; font-size: 0.76rem; background: var(--s2); border: 1px solid var(--border); padding: 4px 8px; border-radius: 8px; }
+.color-chip input[type="color"] { width: 22px; height: 22px; border: 0; background: none; padding: 0; cursor: pointer; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+.credit-in { width: 100%; padding: 7px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--s2); font-size: 0.8rem; }
+
+.res-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+.res-btn { padding: 10px; border-radius: 12px; border: 1px solid var(--border); background: var(--s2); text-align: left; display: flex; flex-direction: column; gap: 2px; }
+.res-btn.active { border-color: var(--pink); background: rgba(255,79,112,0.14); }
+.res-btn strong { font-size: 0.88rem; }
+.res-btn span { font-size: 0.74rem; color: var(--mint); font-weight: 600; }
+.prog-track { height: 8px; border-radius: 999px; background: var(--s2); overflow: hidden; margin: 8px 0; }
+.prog-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--pink), var(--gold)); transition: width 0.15s ease; }
+video#exportedVideo { width: 100%; max-height: 240px; border-radius: 10px; background: #000; margin: 8px 0; }
+.toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #1E1B24; border: 1px solid var(--pink); color: #fff; padding: 9px 18px; border-radius: 999px; font-size: 0.84rem; z-index: 90; box-shadow: 0 10px 28px rgba(0,0,0,0.5); }
+
+@media (max-width: 960px) {
+  .workspace { grid-template-columns: 1fr; }
+  .stage-card { position: static; }
+}
+</style>
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"></div>
+  <header class="topbar">
+    <div class="topbar-in">
+      <div class="brand-row">
+        <a href="./index.html" class="back-hub">← All Free Templates</a>
+        <h1 class="tpl-title">Comic Typography · Cartoon & Balloon</h1>
+        <span class="free-pill">COMIC · ₹0 FREE</span>
+      </div>
+      <div class="top-actions">
+        <div class="aspect-group" role="group" aria-label="Video aspect ratio">
+          <button type="button" class="aspect-btn" data-aspect="9:16">9:16</button>
+          <button type="button" class="aspect-btn" data-aspect="1:1">1:1</button>
+          <button type="button" class="aspect-btn" data-aspect="16:9">16:9</button>
+        </div>
+        <button type="button" class="btn-primary" id="downloadTemplateBtn">⬇ Download This Template (.html)</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <section class="stage-card">
+      <div class="stage-meta">
+        <div>Look: <strong id="activePresetTitle"></strong> · <span id="activePresetDesc"></span></div>
+        <span style="font-size:0.76rem;color:var(--muted)">Click canvas to switch look</span>
+      </div>
+      <div class="viewport" id="viewport" data-aspect="16:9">
+        <canvas id="stageCanvas" width="720" height="1280"></canvas>
+        <div class="tap-hud" id="tapHud" hidden>
+          <div class="tap-head">
+            <span class="tap-badge">LYRIC TAP SYNC</span>
+            <div>
+              <button type="button" class="speed-btn active" data-rate="1">1.0×</button>
+              <button type="button" class="speed-btn" data-rate="0.75">0.75×</button>
+            </div>
+          </div>
+          <div>
+            <p class="tap-cur" id="tapCur">Press Space or Tap when ready...</p>
+            <p class="tap-nxt" id="tapNxt"></p>
+          </div>
+          <div class="tap-btns">
+            <button type="button" class="btn-primary" id="tapHitBtn">TAP LINE (Space)</button>
+            <button type="button" class="btn-outline" id="tapUndoBtn">Undo</button>
+            <button type="button" class="btn-ghost" id="tapDoneBtn">Done</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="transport">
+        <button type="button" class="play-btn" id="playBtn" aria-label="Play or pause">
+          <svg id="playIcon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l15 8-15 8V4z"></path></svg>
+          <svg id="pauseIcon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" hidden><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>
+        </button>
+        <div class="timeline">
+          <div class="time-row">
+            <span id="curTime" class="mono">00:00.0</span>
+            <span id="activeCueBadge" class="cue-mini">Ready</span>
+            <span id="totTime" class="mono">00:24.0</span>
+          </div>
+          <div class="scrubber-wrap">
+            <input type="range" id="scrubber" min="0" max="24" step="0.02" value="0" />
+            <div class="cue-markers" id="cueMarkers"></div>
+          </div>
+        </div>
+        <div class="extras">
+          <input type="range" id="volSlider" min="0" max="1" step="0.05" value="0.85" title="Volume" />
+          <button type="button" class="btn-ghost" id="pngBtn">PNG</button>
+        </div>
+      </div>
+    </section>
+
+    <aside class="controls-col">
+      <div class="panel">
+        <h2 class="panel-title"><span>1. Template Looks (All Free)</span></h2>
+        <div class="preset-grid" id="presetGrid"></div>
+      </div>
+
+      <div class="panel">
+        <h2 class="panel-title">
+          <span>2. Audio &amp; Background Photo</span>
+          <button type="button" class="btn-ghost" id="demoBtn">↻ Demo Beat</button>
+        </h2>
+        <label class="drop-box" id="audioDrop">
+          <input type="file" id="audioInput" accept="audio/*,.mp3,.wav,.m4a,.ogg,.aac" hidden />
+          <strong>♫ Drop or Upload Your Song</strong>
+          <span id="trackLabel">MP3, WAV, M4A (Demo active)</span>
+        </label>
+        <canvas id="waveformCanvas" width="380" height="38" class="wave"></canvas>
+        <div class="row-between">
+          <div class="clip-group">
+            <button type="button" class="clip-btn" data-clip="15">15s</button>
+            <button type="button" class="clip-btn" data-clip="30">30s</button>
+            <button type="button" class="clip-btn" data-clip="60">60s</button>
+            <button type="button" class="clip-btn active" data-clip="full">Full</button>
+          </div>
+          <div class="trim-inputs">
+            <input type="number" id="trimStart" min="0" step="0.5" value="0" />
+            <span>–</span>
+            <input type="number" id="trimEnd" min="1" step="0.5" value="24" />s
+          </div>
+        </div>
+        <div class="photo-bar">
+          <div class="row-between">
+            <label style="display:flex;align-items:center;gap:6px;font-size:0.82rem;font-weight:600;cursor:pointer">
+              <input type="checkbox" id="useImgToggle" /> Use Photo Background
+            </label>
+            <label class="btn-ghost" style="cursor:pointer">
+              + Upload Photo(s)
+              <input type="file" id="imgInput" accept="image/*" multiple hidden />
+            </label>
+          </div>
+          <div class="thumb-strip" id="imgThumbs"></div>
+          <select id="imgModeSelect" class="compact-select" style="width:100%">
+            <option value="auto">Template Default Photo Style</option>
+            <option value="backdrop">Full Bleed Backdrop</option>
+            <option value="ken-burns">Cinema Ken Burns Zoom</option>
+            <option value="beat-pulse">Beat Pulse Zoom</option>
+            <option value="depth-layer">Photo 3D Depth Layer</option>
+            <option value="vinyl">Spinning Vinyl</option>
+            <option value="polaroid">Floating Polaroid</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2 class="panel-title"><span>3. Lyrics &amp; Timing</span></h2>
+        <div style="font-size:0.75rem;color:var(--muted);margin-bottom:6px" id="cueSummary"></div>
+        <textarea id="lyricsBox" rows="4" placeholder="Paste Hindi, Hinglish, Punjabi, or English lyrics..."></textarea>
+        <div class="btn-grid">
+          <button type="button" class="btn-outline" id="applyLyricsBtn">Apply Text</button>
+          <button type="button" class="btn-outline" id="splitLyricsBtn">Reels Split (3w)</button>
+          <button type="button" class="btn-primary" id="beatSyncBtn">Auto Beat Sync</button>
+          <button type="button" class="btn-gold" id="tapBtn">Lyric Tap (Space)</button>
+        </div>
+        <div class="row-between">
+          <label class="btn-ghost" style="cursor:pointer">Import .SRT / .LRC <input type="file" id="srtInput" accept=".srt,.lrc,.txt" hidden /></label>
+          <button type="button" class="btn-ghost" id="exportSrtBtn">Download .SRT</button>
+        </div>
+        <div class="cue-list" id="cueList"></div>
+      </div>
+
+      <div class="panel">
+        <h2 class="panel-title"><span>4. Customize &amp; Free HD Export</span><button type="button" class="btn-ghost" id="resetCustomBtn">Reset</button></h2>
+        <div class="color-row">
+          <label class="color-chip">Text <input type="color" id="textColorIn" value="#ffffff" /></label>
+          <label class="color-chip">Accent <input type="color" id="accentColorIn" value="#ff4f70" /></label>
+          <label class="color-chip">Bg <input type="color" id="bgColorIn" value="#0a090c" /></label>
+          <label style="font-size:0.78rem;display:flex;align-items:center;gap:4px"><input type="checkbox" id="overrideColors" /> Custom</label>
+        </div>
+        <div class="two-col">
+          <select id="fontSelect" class="compact-select">
+            <option value="auto">Template Font</option>
+            <option value="'Bricolage Grotesque'">Bricolage Grotesque</option>
+            <option value="'Syne'">Syne Display</option>
+            <option value="'Bebas Neue'">Bebas Neue</option>
+            <option value="'Playfair Display'">Playfair Serif</option>
+            <option value="'Permanent Marker'">Marker Street</option>
+            <option value="'Noto Sans Devanagari'">Hindi Devanagari</option>
+          </select>
+          <select id="visSelect" class="compact-select">
+            <option value="auto">Default Visualizer</option>
+            <option value="none">Clean (No Bars)</option>
+            <option value="bars">Spectrum Bars</option>
+            <option value="ring">Center Halo</option>
+            <option value="wave">Audio Wave</option>
+            <option value="particles">Beat Sparks</option>
+          </select>
+        </div>
+        <input type="text" id="creditIn" class="credit-in" maxlength="48" placeholder="Optional handle/watermark (leave blank for none)" style="margin-bottom:10px" />
+
+        <div class="res-grid">
+          <button type="button" class="res-btn active" data-res="720"><strong>720p HD</strong><span>₹0 · Free</span></button>
+          <button type="button" class="res-btn" data-res="1080"><strong>Full HD 1080p</strong><span>₹0 · Free</span></button>
+        </div>
+        <div class="row-between" style="font-size:0.76rem;color:var(--muted);margin-bottom:8px">
+          <span id="exportDims">1280 × 720</span>
+          <label style="display:flex;align-items:center;gap:5px"><input type="checkbox" id="monAudioCheck" checked /> Monitor audio</label>
+        </div>
+        <button type="button" class="btn-primary btn-full" id="startExportBtn">Export Free HD Video (Zero Credits)</button>
+
+        <div id="exportProgress" hidden style="margin-top:10px">
+          <div class="row-between" style="font-size:0.78rem"><span>Rendering video + audio...</span><span id="progPct" class="mono">0%</span></div>
+          <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+          <div class="row-between" style="font-size:0.74rem;color:var(--muted)"><span id="progEta">Keep tab visible</span><button type="button" class="btn-ghost" id="cancelExportBtn">Cancel</button></div>
+        </div>
+
+        <div id="exportResult" hidden style="margin-top:10px">
+          <video id="exportedVideo" controls playsinline></video>
+          <div class="row-between">
+            <a id="dlVideoLink" class="btn-primary" download="lyric-video.webm">Download Video</a>
+            <button type="button" class="btn-outline" id="exportAgainBtn">Render Another</button>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <div class="toast" id="toast" hidden></div>
+  <script>window.__TEMPLATE_CONFIG__ = {"slug":"comic-cartoon-type","title":"Comic Typography · Cartoon & Balloon","badge":"COMIC","category":"Comic Typography","defaultAspect":"16:9","tagline":"Playful balloon, clay, sticker & toy-block letters bouncing on every beat (Snowy, Patrick Star, Finn Clay, Mighty Toy, Sticker Bounce).","defaultLyrics":"Haste muskurate\nDil khush hua aaj\nMast hawa chale\nChalo ud chalein\nVibe hai full on\nDil se pyaar","presets":[{"id":"snowy","name":"Snowy","desc":"Frosted glossy sky-blue balloon letters & snow sparkles","bg":"#102C57","bg2":"#3E8EDE","accent":"#7CE8FF","text":"#FFFFFF","font":"'Bricolage Grotesque'","variant":"comic-snowy","sampleWord":"SNOWY","visualizer":"particles"},{"id":"patrick-star","name":"Patrick Star","desc":"Glossy inflated pastel pink-cyan balloon lettering","bg":"#7CE8FF","bg2":"#FFB8E0","accent":"#FF5C8A","text":"#FFFDF9","font":"'Bricolage Grotesque'","variant":"comic-balloon","sampleWord":"CHILL","visualizer":"none"},{"id":"finn-clay","name":"Finn Clay","desc":"Soft matte claymation wobble blocks","bg":"#241B35","bg2":"#402B63","accent":"#FFBE55","text":"#FFE7B3","font":"'Bricolage Grotesque'","variant":"comic-clay","sampleWord":"PYAAR","visualizer":"particles"},{"id":"mighty-toy","name":"Mighty Toy","desc":"Bold primary toy-block 3D extrusions","bg":"#1357E8","bg2":"#0B2F87","accent":"#FFD93D","text":"#FFFFFF","font":"'Syne'","variant":"comic-toy","sampleWord":"DHOOM","visualizer":"none"},{"id":"sticker-bounce","name":"Sticker Bounce","desc":"Die-cut glossy sticker contour bounce","bg":"#1E1A26","bg2":"#381B33","accent":"#63F5B5","text":"#FF5E99","font":"'Permanent Marker'","variant":"comic-sticker","sampleWord":"VIBE HAI","visualizer":"particles"}]};</script>
+  <script>
+function createBuiltinArtCanvas(kind, seed = 0) {
+  const c = document.createElement('canvas');
+  c.width = 960;
+  c.height = 960;
+  const ctx = c.getContext('2d');
+  const w = c.width, h = c.height;
+
+  if (kind === 'couple-sunset') {
+    const sky = ctx.createLinearGradient(0, 0, 0, h);
+    sky.addColorStop(0, '#1B1035');
+    sky.addColorStop(0.45, '#9E2A5B');
+    sky.addColorStop(0.75, '#FF7B47');
+    sky.addColorStop(1, '#FFD27D');
+    ctx.fillStyle = sky;
+    ctx.fillRect(0, 0, w, h);
+
+    const sun = ctx.createRadialGradient(w * 0.5, h * 0.58, 12, w * 0.5, h * 0.58, w * 0.34);
+    sun.addColorStop(0, 'rgba(255,248,214,0.95)');
+    sun.addColorStop(0.4, 'rgba(255,180,92,0.55)');
+    sun.addColorStop(1, 'rgba(255,100,80,0)');
+    ctx.fillStyle = sun;
+    ctx.fillRect(0, 0, w, h);
+
+    ctx.fillStyle = '#1E1128';
+    ctx.beginPath();
+    ctx.moveTo(0, h * 0.72);
+    ctx.quadraticCurveTo(w * 0.25, h * 0.58, w * 0.52, h * 0.69);
+    ctx.quadraticCurveTo(w * 0.78, h * 0.8, w, h * 0.64);
+    ctx.lineTo(w, h); ctx.lineTo(0, h); ctx.closePath(); ctx.fill();
+
+    ctx.fillStyle = '#0D0714';
+    ctx.beginPath();
+    ctx.moveTo(0, h * 0.82);
+    ctx.quadraticCurveTo(w * 0.38, h * 0.72, w * 0.72, h * 0.83);
+    ctx.lineTo(w, h * 0.78); ctx.lineTo(w, h); ctx.lineTo(0, h); ctx.closePath(); ctx.fill();
+  } else if (kind === 'neon-portrait') {
+    const bg = ctx.createLinearGradient(0, 0, w, h);
+    bg.addColorStop(0, '#090717');
+    bg.addColorStop(0.5, '#2A0D3D');
+    bg.addColorStop(1, '#FF2E7E');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, w, h);
+
+    const aura = ctx.createRadialGradient(w * 0.5, h * 0.44, 20, w * 0.5, h * 0.44, w * 0.38);
+    aura.addColorStop(0, '#00F0FF');
+    aura.addColorStop(0.5, 'rgba(255,79,112,0.45)');
+    aura.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = aura;
+    ctx.fillRect(0, 0, w, h);
+
+    ctx.strokeStyle = 'rgba(255,255,255,0.7)';
+    ctx.lineWidth = 10;
+    ctx.beginPath();
+    ctx.arc(w * 0.5, h * 0.45, w * 0.25, 0, Math.PI * 2);
+    ctx.stroke();
+
+    ctx.fillStyle = '#0B0812';
+    ctx.beginPath();
+    ctx.arc(w * 0.5, h * 0.41, w * 0.11, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.ellipse(w * 0.5, h * 0.72, w * 0.22, h * 0.2, 0, Math.PI, Math.PI * 2);
+    ctx.lineTo(w * 0.72, h); ctx.lineTo(w * 0.28, h); ctx.closePath(); ctx.fill();
+  } else {
+    const bg = ctx.createLinearGradient(0, 0, w, h);
+    bg.addColorStop(0, '#0E243B');
+    bg.addColorStop(0.5, '#1D5C75');
+    bg.addColorStop(1, '#FFAE70');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = 'rgba(255,255,255,0.12)';
+    for (let i = 0; i < 6; i++) {
+      ctx.beginPath();
+      ctx.arc(w * (0.2 + i * 0.13), h * (0.35 + (i % 2) * 0.2), 70 + i * 18, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+  return c;
+}
+
+const ROUND_CAP = (ctx, x, y, w, h, r) => {
+  const rr = Math.min(r, w / 2, h / 2);
+  ctx.beginPath();
+  ctx.moveTo(x + rr, y);
+  ctx.arcTo(x + w, y, x + w, y + h, rr);
+  ctx.arcTo(x + w, y + h, x, y + h, rr);
+  ctx.arcTo(x, y + h, x, y, rr);
+  ctx.arcTo(x, y, x + w, y, rr);
+  ctx.closePath();
+};
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const easeOutBack = (t) => {
+  const x = clamp(t, 0, 1);
+  return 1 + 2.70158 * Math.pow(x - 1, 3) + 1.70158 * Math.pow(x - 1, 2);
+};
+const easeOutCubic = (t) => 1 - Math.pow(1 - clamp(t, 0, 1), 3);
+
+function isImageReady(img) {
+  if (!img) return false;
+  if (img instanceof HTMLCanvasElement) return img.width > 0 && img.height > 0;
+  return Boolean(img.complete && img.naturalWidth > 0);
+}
+function getImgDims(img) {
+  if (img instanceof HTMLCanvasElement) return { w: img.width, h: img.height };
+  return { w: img.naturalWidth || 1, h: img.naturalHeight || 1 };
+}
+function wrapTextLines(ctx, text, maxWidth) {
+  const clean = (text || '').trim();
+  if (!clean) return [''];
+  const words = clean.split(/\s+/);
+  const lines = [];
+  let line = words[0];
+  for (let i = 1; i < words.length; i++) {
+    const test = line + ' ' + words[i];
+    if (ctx.measureText(test).width <= maxWidth) line = test;
+    else { lines.push(line); line = words[i]; }
+  }
+  lines.push(line);
+  return lines;
+}
+function fitTextBlock(ctx, text, baseSize, maxWidth, fontFamily, weight = '800', italic = false) {
+  let size = baseSize;
+  const fullStack = fontFamily + ", 'Noto Sans Devanagari', sans-serif";
+  const prefix = (italic ? 'italic ' : '') + weight + ' ';
+  while (size > 16) {
+    ctx.font = prefix + Math.round(size) + 'px ' + fullStack;
+    const lines = wrapTextLines(ctx, text, maxWidth);
+    const widest = Math.max(...lines.map((l) => ctx.measureText(l).width), 0);
+    if (widest <= maxWidth && lines.length <= 3) return { size: Math.round(size), lines, fullFont: ctx.font };
+    size *= 0.88;
+  }
+  ctx.font = prefix + Math.round(size) + 'px ' + fullStack;
+  return { size: Math.round(size), lines: wrapTextLines(ctx, text, maxWidth), fullFont: ctx.font };
+}
+function drawCoverImage(ctx, img, w, h, zoom = 1, panX = 0, panY = 0, blurPx = 0, opacity = 1) {
+  if (!isImageReady(img)) return;
+  const d = getImgDims(img);
+  ctx.save();
+  ctx.globalAlpha = opacity;
+  if (blurPx > 0) ctx.filter = 'blur(' + blurPx + 'px)';
+  const imgRatio = d.w / d.h;
+  const boxRatio = w / h;
+  let drawW, drawH;
+  if (imgRatio > boxRatio) { drawH = h * zoom; drawW = drawH * imgRatio; }
+  else { drawW = w * zoom; drawH = drawW / imgRatio; }
+  ctx.drawImage(img, (w - drawW) / 2 + panX * w, (h - drawH) / 2 + panY * h, drawW, drawH);
+  ctx.restore();
+}
+function drawImageCoverRect(ctx, img, rx, ry, rw, rh, zoom = 1) {
+  if (!isImageReady(img)) return;
+  const d = getImgDims(img);
+  const imgRatio = d.w / d.h;
+  const boxRatio = rw / rh;
+  let drawW, drawH;
+  if (imgRatio > boxRatio) { drawH = rh * zoom; drawW = drawH * imgRatio; }
+  else { drawW = rw * zoom; drawH = drawW / imgRatio; }
+  ctx.drawImage(img, rx + (rw - drawW) / 2, ry + (rh - drawH) / 2, drawW, drawH);
+}
+function drawVisualizerOverlay(ctx, w, h, time, spectrum, mode, accent) {
+  if (!mode || mode === 'none') return;
+  ctx.save();
+  if (mode === 'bars') {
+    const bars = 36, gap = w * 0.008, totalW = w * 0.68, barW = (totalW - gap * (bars - 1)) / bars;
+    const startX = (w - totalW) / 2, baseY = h * 0.94;
+    ctx.fillStyle = accent;
+    for (let i = 0; i < bars; i++) {
+      const val = spectrum && spectrum.length ? spectrum[Math.floor((i / bars) * spectrum.length)] / 255 : 0.22 + 0.55 * Math.abs(Math.sin(time * 4.5 + i * 0.45));
+      const bh = Math.max(4, val * h * 0.085);
+      ctx.globalAlpha = 0.35 + val * 0.5;
+      ROUND_CAP(ctx, startX + i * (barW + gap), baseY - bh, barW, bh, barW / 2);
+      ctx.fill();
+    }
+  } else if (mode === 'wave') {
+    ctx.strokeStyle = accent; ctx.lineWidth = Math.max(2, h * 0.005); ctx.globalAlpha = 0.65;
+    ctx.beginPath();
+    const pts = 72;
+    for (let i = 0; i <= pts; i++) {
+      const pct = i / pts, x = w * 0.1 + pct * w * 0.8;
+      const sVal = spectrum && spectrum.length ? (spectrum[Math.floor(pct * (spectrum.length - 1))] - 128) / 128 : Math.sin(time * 5 + i * 0.35) * 0.6;
+      const y = h * 0.88 + sVal * Math.sin(pct * Math.PI) * h * 0.045;
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+  } else if (mode === 'ring') {
+    const r = Math.min(w, h) * 0.34;
+    ctx.translate(w / 2, h / 2); ctx.strokeStyle = accent; ctx.lineWidth = Math.max(2, Math.min(w, h) * 0.005); ctx.globalAlpha = 0.34;
+    ctx.beginPath();
+    for (let i = 0; i <= 64; i++) {
+      const ang = (i / 64) * Math.PI * 2;
+      const val = spectrum && spectrum.length ? spectrum[i % spectrum.length] / 255 : 0.3 + 0.4 * Math.sin(time * 4 + i * 0.6);
+      const rad = r + val * Math.min(w, h) * 0.055;
+      if (i === 0) ctx.moveTo(Math.cos(ang) * rad, Math.sin(ang) * rad);
+      else ctx.lineTo(Math.cos(ang) * rad, Math.sin(ang) * rad);
+    }
+    ctx.closePath(); ctx.stroke();
+  } else if (mode === 'particles') {
+    ctx.fillStyle = accent;
+    for (let i = 0; i < 24; i++) {
+      const seed = i * 19.37;
+      const px = ((Math.sin(seed + time * 0.32) * 0.5 + 0.5) * 0.92 + 0.04) * w;
+      const py = (((1 - ((time * 0.08 + i * 0.13) % 1))) * 0.9 + 0.05) * h;
+      const rad = (1.5 + (i % 4) * 1.1) * (w / 900);
+      ctx.globalAlpha = 0.22 + 0.38 * Math.abs(Math.sin(time * 2 + seed));
+      ctx.beginPath(); ctx.arc(px, py, Math.max(1.5, rad), 0, Math.PI * 2); ctx.fill();
+    }
+  }
+  ctx.restore();
+}
+
+function renderLyricFrame(ctx, w, h, st) {
+  const { style, time = 0, cue = null, nextCue = null, prevCue = null, beat = 0.3, spectrum = null, photoCfg = null, custom = {} } = st;
+  const lineText = cue ? cue.text : (style.sampleWord || 'TU MIL JAAE');
+  const lineAge = Math.max(0, time - (cue ? cue.start : 0));
+  const useCustom = Boolean(custom.overrideColors);
+  const bg = useCustom ? custom.bgColor : style.bg;
+  const bg2 = style.bg2 && !useCustom ? style.bg2 : bg;
+  const accent = useCustom ? custom.accentColor : style.accent;
+  const textColor = useCustom ? custom.textColor : style.text;
+  const font = custom.font && custom.font !== 'auto' ? custom.font : style.font;
+  const fontScale = custom.fontScale || 1;
+  const energy = beat * (custom.beatIntensity ?? 1);
+  const visMode = custom.visualizer && custom.visualizer !== 'auto' ? custom.visualizer : style.visualizer;
+
+  ctx.save();
+  ctx.clearRect(0, 0, w, h);
+
+  const baseGrad = ctx.createLinearGradient(0, 0, w, h);
+  baseGrad.addColorStop(0, bg);
+  baseGrad.addColorStop(1, bg2);
+  ctx.fillStyle = baseGrad;
+  ctx.fillRect(0, 0, w, h);
+
+  const imgs = (photoCfg && photoCfg.images) || [];
+  const shouldShowPhoto = Boolean((photoCfg && photoCfg.useImageBg) || style.usesPhotoCard) && imgs.length > 0;
+  let activeImg = null;
+  let hasFullPhotoBackdrop = false;
+  if (shouldShowPhoto) {
+    activeImg = imgs[Math.floor(time / Math.max(2, (photoCfg && photoCfg.slideshowSec) || 6)) % imgs.length];
+    const mode = photoCfg && photoCfg.imageMode && photoCfg.imageMode !== 'auto'
+      ? photoCfg.imageMode
+      : (style.variant.startsWith('photo-') ? style.variant.replace('photo-', '') : (style.usesPhotoCard ? 'card-only' : 'backdrop'));
+
+    if (mode === 'backdrop' || mode === 'depth-layer' || mode === 'behind-text') {
+      drawCoverImage(ctx, activeImg, w, h, 1.05 + 0.04 * Math.sin(time * 0.45) + energy * 0.025, Math.sin(time * 0.25) * 0.015, 0, 0, 0.92);
+      ctx.fillStyle = 'rgba(10,9,12,0.3)';
+      ctx.fillRect(0, 0, w, h);
+      hasFullPhotoBackdrop = true;
+    } else if (mode === 'ken-burns' || mode === 'cinema-sub') {
+      const cyc = (time % 10) / 10;
+      drawCoverImage(ctx, activeImg, w, h, 1.05 + cyc * 0.16, (cyc - 0.5) * -0.05, -0.01, 0, 0.95);
+      ctx.fillStyle = 'rgba(8,8,12,0.28)';
+      ctx.fillRect(0, 0, w, h);
+      hasFullPhotoBackdrop = true;
+    } else if (mode === 'beat-pulse') {
+      drawCoverImage(ctx, activeImg, w, h, 1.06 + energy * 0.12, 0, 0, 0, 0.95);
+      ctx.fillStyle = 'rgba(10,9,12,0.28)';
+      ctx.fillRect(0, 0, w, h);
+      hasFullPhotoBackdrop = true;
+    } else if (mode !== 'card-only') {
+      drawCoverImage(ctx, activeImg, w, h, 1.15, 0, 0, 14, 0.45);
+      ctx.fillStyle = 'rgba(10,9,12,0.45)';
+      ctx.fillRect(0, 0, w, h);
+    }
+  }
+
+  const minDim = Math.min(w, h);
+  const baseFontSize = minDim * 0.14 * fontScale;
+  const maxTextW = w * 0.84;
+  const v = style.variant;
+
+  // ==================== 1. FLARE ====================
+  if (v.startsWith('flare-')) {
+    if (!hasFullPhotoBackdrop) {
+      if (v === 'flare-aditya') {
+        const orb = ctx.createRadialGradient(w * (0.5 + 0.2 * Math.sin(time)), h * 0.35, 10, w * 0.5, h * 0.4, minDim * 0.8);
+        orb.addColorStop(0, 'rgba(255, 65, 210, 0.72)'); orb.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = orb; ctx.fillRect(0, 0, w, h);
+      } else if (v === 'flare-flash' || v === 'flare-voltage') {
+        const flashA = Math.max(0, Math.sin(time * 8)) * energy * 0.28;
+        ctx.fillStyle = 'rgba(0, 240, 255, ' + flashA + ')'; ctx.fillRect(0, 0, w, h);
+        ctx.strokeStyle = accent; ctx.lineWidth = Math.max(2, minDim * 0.006); ctx.globalAlpha = 0.7;
+        for (let b = 0; b < 2; b++) {
+          ctx.beginPath();
+          let lx = 0, ly = (b === 0 ? h * 0.18 : h * 0.82); ctx.moveTo(lx, ly);
+          for (let s = 1; s <= 10; s++) {
+            lx = (s / 10) * w; ly = (b === 0 ? h * 0.18 : h * 0.82) + Math.sin(time * 24 + s * 2.3 + b) * minDim * 0.05;
+            ctx.lineTo(lx, ly);
+          }
+          ctx.stroke();
+        }
+        ctx.globalAlpha = 1;
+      } else if (v === 'flare-noor' || v === 'flare-ujala' || v === 'flare-prakash') {
+        ctx.save();
+        ctx.translate(w * 0.5, v === 'flare-prakash' ? h * 0.5 : h * 0.05);
+        for (let r = 0; r < 8; r++) {
+          ctx.save(); ctx.rotate((r / 8) * Math.PI * 2 + time * 0.22);
+          const rg = ctx.createLinearGradient(0, 0, w, 0);
+          rg.addColorStop(0, accent); rg.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.globalAlpha = 0.14 + energy * 0.08; ctx.fillStyle = rg;
+          ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(w * 1.2, -minDim * 0.09); ctx.lineTo(w * 1.2, minDim * 0.09); ctx.closePath(); ctx.fill();
+          ctx.restore();
+        }
+        ctx.restore();
+      } else if (v === 'flare-supernova') {
+        for (let r = 0; r < 4; r++) {
+          const prog = ((time * 0.65 + r * 0.25) % 1);
+          ctx.strokeStyle = accent; ctx.lineWidth = Math.max(2, minDim * 0.008 * (1 - prog)); ctx.globalAlpha = (1 - prog) * 0.55;
+          ctx.beginPath(); ctx.arc(w / 2, h / 2, prog * Math.max(w, h) * 0.65, 0, Math.PI * 2); ctx.stroke();
+        }
+        ctx.globalAlpha = 1;
+      } else if (v === 'flare-ignite') {
+        const fg = ctx.createRadialGradient(w / 2, h * 0.85, 10, w / 2, h * 0.75, minDim * 0.9);
+        fg.addColorStop(0, 'rgba(255, 110, 20, 0.72)'); fg.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = fg; ctx.fillRect(0, 0, w, h);
+      }
+    }
+    const { size, lines } = fitTextBlock(ctx, lineText.toUpperCase(), baseFontSize * 1.1, maxTextW, font, '800');
+    const pop = easeOutBack(lineAge * 3);
+    ctx.save(); ctx.translate(w / 2, h / 2);
+    ctx.scale(0.84 + 0.16 * pop + energy * 0.055, 0.84 + 0.16 * pop + energy * 0.055);
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    if (v === 'flare-ujala') {
+      const pw = Math.min(w * 0.86, Math.max(w * 0.48, Math.max(...lines.map((l) => ctx.measureText(l).width)) + size * 1.2));
+      const ph = lines.length * size * 1.16 + size * 0.6;
+      ctx.fillStyle = 'rgba(255,255,255,0.92)'; ROUND_CAP(ctx, -pw / 2, -ph / 2, pw, ph, ph / 2); ctx.fill();
+    }
+    lines.forEach((ln, i) => {
+      const ly = (i - (lines.length - 1) / 2) * size * 1.1;
+      if (v === 'flare-aditya' || v === 'flare-ignite') {
+        for (let d = 10; d >= 1; d--) { ctx.fillStyle = v === 'flare-aditya' ? '#092B0E' : '#4A0E04'; ctx.fillText(ln, d * minDim * 0.0028, ly + d * minDim * 0.0038); }
+        ctx.lineWidth = Math.max(2, size * 0.05); ctx.strokeStyle = '#08070B'; ctx.strokeText(ln, 0, ly);
+      } else if (v === 'flare-prakash' || v === 'flare-flash') {
+        ctx.fillStyle = '#00F0FF'; ctx.fillText(ln, -size * 0.05, ly);
+        ctx.fillStyle = '#FF2E7E'; ctx.fillText(ln, size * 0.05, ly);
+      }
+      ctx.shadowColor = accent; ctx.shadowBlur = v === 'flare-ujala' ? 0 : 24 + energy * 20;
+      ctx.fillStyle = textColor; ctx.fillText(ln, 0, ly);
+    });
+    ctx.restore();
+
+  // ==================== 2. 3D TYPOGRAPHY ====================
+  } else if (v.startsWith('3d-')) {
+    if (v === '3d-luca' && !hasFullPhotoBackdrop) {
+      ctx.save(); ctx.strokeStyle = 'rgba(46, 232, 200, 0.18)'; ctx.lineWidth = 1.5;
+      const horizonY = h * 0.52;
+      for (let i = -8; i <= 8; i++) { ctx.beginPath(); ctx.moveTo(w / 2 + i * w * 0.04, horizonY); ctx.lineTo(w / 2 + i * w * 0.22, h); ctx.stroke(); }
+      for (let r = 0; r < 7; r++) {
+        const py = horizonY + Math.pow(((r + (time * 0.8) % 1) / 7), 1.8) * (h - horizonY);
+        ctx.beginPath(); ctx.moveTo(0, py); ctx.lineTo(w, py); ctx.stroke();
+      }
+      ctx.restore();
+    } else if (v === '3d-rohan' && !hasFullPhotoBackdrop) {
+      const sp = ctx.createRadialGradient(w / 2, h * 0.45, 10, w / 2, h * 0.5, minDim * 0.65);
+      sp.addColorStop(0, 'rgba(247, 201, 72, 0.28)'); sp.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = sp; ctx.fillRect(0, 0, w, h);
+    }
+    if (v === '3d-echo' || v === '3d-cascade') {
+      const { size, lines } = fitTextBlock(ctx, v === '3d-cascade' ? lineText : lineText.toUpperCase(), baseFontSize * 0.94, maxTextW, font, '800', v === '3d-cascade');
+      ctx.save(); ctx.translate(w / 2, h / 2);
+      ctx.rotate(v === '3d-cascade' ? -0.05 : Math.sin(time * 0.8) * 0.02);
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      [-2.1, -1.05, 1.05, 2.1].forEach((off) => {
+        ctx.globalAlpha = Math.max(0.08, 0.38 - Math.abs(off) * 0.12); ctx.fillStyle = accent;
+        const sc = 1 - Math.abs(off) * 0.07;
+        ctx.font = (v === '3d-cascade' ? 'italic ' : '') + '800 ' + Math.round(size * sc) + "px " + font + ", 'Noto Sans Devanagari', sans-serif";
+        lines.forEach((ln, i) => ctx.fillText(ln, 0, off * size * 1.04 + (i - (lines.length - 1) / 2) * size * 1.02));
+      });
+      ctx.globalAlpha = 1; ctx.shadowColor = accent; ctx.shadowBlur = 22 + energy * 18; ctx.fillStyle = textColor;
+      ctx.font = (v === '3d-cascade' ? 'italic ' : '') + '800 ' + size + "px " + font + ", 'Noto Sans Devanagari', sans-serif";
+      lines.forEach((ln, i) => ctx.fillText(ln, 0, (i - (lines.length - 1) / 2) * size * 1.05));
+      ctx.restore();
+    } else {
+      const layers = v === '3d-monument' ? 18 : 14;
+      const { size, lines } = fitTextBlock(ctx, lineText.toUpperCase(), baseFontSize * 1.04, maxTextW, font, '800');
+      const pop = easeOutBack(lineAge * 2.5);
+      ctx.save(); ctx.translate(w / 2, h / 2 + Math.sin(time * 2) * minDim * 0.016);
+      ctx.rotate(Math.sin(time * 1.1) * 0.03);
+      ctx.scale(0.84 + 0.16 * pop + energy * 0.045, 0.84 + 0.16 * pop + energy * 0.045);
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      lines.forEach((ln, i) => {
+        const ly = (i - (lines.length - 1) / 2) * size * 1.1;
+        for (let d = layers; d >= 1; d--) {
+          ctx.fillStyle = accent; ctx.globalAlpha = 0.09 + (1 - d / layers) * 0.25;
+          ctx.fillText(ln, d * minDim * 0.0023, ly + d * minDim * 0.0034);
+        }
+        ctx.globalAlpha = 1; ctx.shadowColor = accent; ctx.shadowBlur = 20 + energy * 20;
+        ctx.fillStyle = textColor; ctx.fillText(ln, 0, ly);
+      });
+      ctx.restore();
+    }
+
+  // ==================== 3. 3D LIGHT ====================
+  } else if (v.startsWith('light-')) {
+    if (!hasFullPhotoBackdrop) {
+      ctx.save();
+      for (let s = 0; s < 32; s++) {
+        const sx = ((s * 0.371) % 1) * w, sy = ((s * 0.619) % 0.62) * h;
+        ctx.globalAlpha = 0.25 + 0.55 * Math.abs(Math.sin(time * 2 + s)); ctx.fillStyle = '#FFFFFF';
+        ctx.beginPath(); ctx.arc(sx, sy, 1.2 + (s % 3) * 0.8, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.restore();
+      if (v === 'light-aurora') {
+        ctx.save();
+        for (let a = 0; a < 3; a++) {
+          const ag = ctx.createLinearGradient(0, h * 0.1, 0, h * 0.55);
+          ag.addColorStop(0, 'rgba(0,0,0,0)'); ag.addColorStop(0.5, accent); ag.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.globalAlpha = 0.24; ctx.fillStyle = ag; ctx.beginPath(); ctx.moveTo(0, h * 0.45);
+          for (let x = 0; x <= w; x += w / 16) ctx.lineTo(x, h * (0.22 + a * 0.06) + Math.sin(x * 0.008 + time * (0.7 + a * 0.2) + a) * h * 0.09);
+          ctx.lineTo(w, h * 0.6); ctx.lineTo(0, h * 0.6); ctx.closePath(); ctx.fill();
+        }
+        ctx.restore();
+      } else if (v === 'light-bokeh') {
+        for (let i = 0; i < 10; i++) {
+          const bx = ((i * 0.16 + time * 0.025) % 1.15 - 0.08) * w;
+          const by = (0.15 + 0.55 * Math.abs(Math.sin(i * 1.9 + time * 0.22))) * h;
+          const br = minDim * (0.07 + (i % 3) * 0.035 + energy * 0.02);
+          const g = ctx.createRadialGradient(bx, by, 2, bx, by, br);
+          g.addColorStop(0, accent); g.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.globalAlpha = 0.26; ctx.fillStyle = g; ctx.beginPath(); ctx.arc(bx, by, br, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+      }
+      for (let layer = 0; layer < 3; layer++) {
+        ctx.fillStyle = layer === 0 ? 'rgba(18,12,32,0.45)' : (layer === 1 ? 'rgba(12,8,24,0.72)' : 'rgba(6,4,12,0.94)');
+        ctx.beginPath(); ctx.moveTo(0, h);
+        const baseY = h * (0.64 + layer * 0.09);
+        for (let x = 0; x <= w; x += w / 24) ctx.lineTo(x, baseY + Math.sin(x * 0.006 + time * (0.15 + layer * 0.1) + layer * 2.1) * h * 0.05);
+        ctx.lineTo(w, h); ctx.closePath(); ctx.fill();
+      }
+    }
+    if (isImageReady(activeImg) && (photoCfg?.useImageBg ?? true)) {
+      const cw = Math.min(w * 0.64, minDim * 0.6), ch = Math.min(h * 0.38, cw * 0.92);
+      const cx = (w - cw) / 2, cy = h * 0.23 + Math.sin(time * 1.4) * minDim * 0.01;
+      ctx.save(); ctx.shadowColor = accent; ctx.shadowBlur = 32 + energy * 18;
+      ROUND_CAP(ctx, cx, cy, cw, ch, 22); ctx.clip();
+      drawImageCoverRect(ctx, activeImg, cx, cy, cw, ch, 1.05 + energy * 0.04); ctx.restore();
+      ctx.strokeStyle = 'rgba(255,255,255,0.34)'; ctx.lineWidth = 2.5;
+      ROUND_CAP(ctx, cx, cy, cw, ch, 22); ctx.stroke();
+    }
+    const { size, lines } = fitTextBlock(ctx, lineText, baseFontSize * 0.92, maxTextW, font, '800');
+    const textY = isImageReady(activeImg) && (photoCfg?.useImageBg ?? true) ? h * 0.77 : h * 0.48;
+    ctx.save(); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.globalAlpha = easeOutCubic(lineAge * 2.2); ctx.shadowColor = accent; ctx.shadowBlur = 24 + energy * 16;
+    ctx.fillStyle = textColor;
+    lines.forEach((ln, i) => ctx.fillText(ln, w / 2, textY + (i - (lines.length - 1) / 2) * size * 1.12));
+    ctx.restore();
+
+  // ==================== 4. KINETIC ====================
+  } else if (v.startsWith('kinetic-')) {
+    const { size, lines } = fitTextBlock(ctx, lineText, baseFontSize * 1.06, maxTextW, font, '800');
+    if (v === 'kinetic-elevator') {
+      ctx.save(); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      if (prevCue) { ctx.globalAlpha = 0.28; ctx.font = '700 ' + Math.round(size * 0.56) + "px " + font + ", 'Noto Sans Devanagari', sans-serif"; ctx.fillStyle = textColor; ctx.fillText(prevCue.text, w / 2, h * 0.24); }
+      ctx.globalAlpha = 1; ctx.fillStyle = accent; ctx.font = '800 ' + size + "px " + font + ", 'Noto Sans Devanagari', sans-serif";
+      lines.forEach((ln, i) => ctx.fillText(ln, w / 2, h / 2 + (i - (lines.length - 1) / 2) * size * 1.1));
+      if (nextCue) { ctx.globalAlpha = 0.34; ctx.font = '600 ' + Math.round(size * 0.56) + "px " + font + ", 'Noto Sans Devanagari', sans-serif"; ctx.fillStyle = textColor; ctx.fillText(nextCue.text, w / 2, h * 0.76); }
+      ctx.restore();
+    } else if (v === 'kinetic-cascade') {
+      const words = lineText.trim().split(/\s+/);
+      ctx.save(); ctx.translate(w / 2, h / 2); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.font = '800 ' + size + "px " + font + ", 'Noto Sans Devanagari', sans-serif";
+      words.forEach((wd, idx) => {
+        const wProg = easeOutBack((lineAge - idx * 0.14) * 3.5);
+        if (wProg <= 0.02) return;
+        const wy = (idx - (words.length - 1) / 2) * size * 1.05;
+        ctx.save(); ctx.translate(0, wy); ctx.scale(0.6 + 0.4 * wProg, 0.6 + 0.4 * wProg);
+        ctx.globalAlpha = clamp(wProg, 0, 1);
+        ctx.fillStyle = idx % 2 === 0 ? textColor : accent;
+        ctx.fillText(wd.toUpperCase(), 0, 0);
+        ctx.restore();
+      });
+      ctx.restore();
+    } else {
+      const slam = easeOutBack(lineAge * 3.5);
+      ctx.save(); ctx.translate(w / 2, h / 2);
+      ctx.scale((1.35 - 0.35 * slam) + energy * 0.06, (1.35 - 0.35 * slam) + energy * 0.06);
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      if (v === 'kinetic-marquee') {
+        ctx.font = '700 ' + Math.round(minDim * 0.05) + "px " + font + ", 'Noto Sans Devanagari', sans-serif";
+        ctx.fillStyle = 'rgba(255,255,255,0.12)'; const off = (time * 95) % w;
+        ctx.fillText(lineText + '  •  ' + lineText + '  •  ' + lineText, -w / 2 + off, -h * 0.34);
+        ctx.fillText(lineText + '  •  ' + lineText + '  •  ' + lineText, w / 2 - off, h * 0.34);
+      }
+      ctx.font = '800 ' + size + "px " + font + ", 'Noto Sans Devanagari', sans-serif";
+      lines.forEach((ln, i) => {
+        const ly = (i - (lines.length - 1) / 2) * size * 1.12;
+        if (v === 'kinetic-wipe') {
+          const bw = ctx.measureText(ln).width + size * 0.7;
+          ctx.fillStyle = accent; ROUND_CAP(ctx, -bw / 2, ly - size * 0.62, bw * easeOutCubic(lineAge * 4), size * 1.24, size * 0.16); ctx.fill();
+          ctx.fillStyle = '#FFFFFF';
+        } else if (v === 'kinetic-pear') { ctx.fillStyle = i % 2 === 0 ? accent : textColor; }
+        else { ctx.fillStyle = textColor; }
+        ctx.fillText(ln, 0, ly);
+      });
+      ctx.restore();
+    }
+
+  // ==================== 5. GRAPHIC ====================
+  } else if (v.startsWith('graphic-')) {
+    if (!hasFullPhotoBackdrop) {
+      if (v === 'graphic-kai') {
+        ctx.fillStyle = '#00C48C';
+        ctx.beginPath(); ctx.moveTo(w * 0.58, 0); ctx.lineTo(w, 0); ctx.lineTo(w, h); ctx.lineTo(w * 0.32, h); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = 'rgba(232,255,82,0.22)';
+        for (let gx = 0; gx < 6; gx++) for (let gy = 0; gy < 4; gy++) { ctx.beginPath(); ctx.arc(w * (0.1 + gx * 0.08), h * (0.15 + gy * 0.22), minDim * 0.02, 0, Math.PI * 2); ctx.fill(); }
+      } else if (v === 'graphic-ivy') {
+        ctx.fillStyle = '#FFFFFF';
+        ctx.beginPath(); ctx.moveTo(w * 0.64, 0); ctx.lineTo(w, 0); ctx.lineTo(w, h); ctx.lineTo(w * 0.25, h); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = '#00D9FF';
+        ctx.beginPath(); ctx.moveTo(w * 0.4, h * 0.72); ctx.lineTo(w * 0.49, h * 0.51); ctx.lineTo(w * 0.58, h * 0.69); ctx.closePath(); ctx.fill();
+      } else if (v === 'graphic-uma') {
+        ctx.fillStyle = '#14FB34'; ctx.fillRect(0, 0, w, h);
+        ctx.save(); ctx.translate(w / 2, h / 2); ctx.rotate(-0.32 + Math.sin(time * 1.2) * 0.02);
+        ctx.fillStyle = '#0E0E12'; ctx.fillRect(-w * 0.9, -minDim * 0.16, w * 1.8, minDim * 0.32); ctx.restore();
+      } else if (v === 'graphic-amara') {
+        ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, w, h); ctx.fillStyle = 'rgba(222,210,240,0.4)';
+        for (let i = 0; i < 10; i++) {
+          const bh = h * (0.28 + 0.25 * Math.abs(Math.sin(i * 1.1 + time * 1.4)));
+          ROUND_CAP(ctx, (i + 0.2) * (w / 10), -minDim * 0.04, w / 14, bh, w / 28); ctx.fill();
+        }
+      } else if (v === 'graphic-bruno') {
+        ctx.fillStyle = '#2AE858'; ctx.fillRect(0, 0, w, h); ctx.strokeStyle = 'rgba(255,255,255,0.65)'; ctx.lineWidth = Math.max(2, minDim * 0.01);
+        [[0.18, 0.24, 0.22], [0.82, 0.26, 0.24], [0.25, 0.78, 0.22], [0.78, 0.76, 0.2]].forEach(([wx, wy, wr]) => { ctx.beginPath(); ctx.arc(wx * w, wy * h, wr * minDim, 0, Math.PI * 2); ctx.stroke(); });
+      } else if (v === 'graphic-liv') {
+        ctx.save(); ctx.translate(w / 2, h / 2); ctx.rotate(-0.18);
+        ctx.strokeStyle = '#9D13A8'; ctx.lineWidth = minDim * 0.045; ROUND_CAP(ctx, -w * 0.4, -h * 0.36, w * 0.8, h * 0.72, h * 0.36); ctx.stroke();
+        ctx.fillStyle = 'rgba(157,19,168,0.72)'; ROUND_CAP(ctx, -w * 0.33, -h * 0.27, w * 0.66, h * 0.54, h * 0.27); ctx.fill(); ctx.restore();
+      } else if (v === 'graphic-maeve') {
+        ctx.fillStyle = '#121216'; ctx.fillRect(0, 0, w, h); ctx.fillStyle = '#EEFF00';
+        ctx.beginPath(); ctx.moveTo(w * 0.16, h); ctx.lineTo(w * 0.65, 0); ctx.lineTo(w, 0); ctx.lineTo(w, h); ctx.closePath(); ctx.fill();
+        ctx.save(); ctx.translate(w / 2, h * 0.55); ctx.rotate(-0.14); ctx.fillStyle = '#121216'; ctx.fillRect(-w * 0.46, -h * 0.24, w * 0.92, h * 0.44); ctx.restore();
+      } else if (v === 'graphic-arya') {
+        ctx.fillStyle = '#E82128'; ctx.fillRect(0, 0, w, h);
+        ctx.save(); ctx.translate(w / 2, h * 0.52); ctx.rotate(-0.08); ctx.fillStyle = '#FFFFFF';
+        ctx.beginPath(); ctx.moveTo(-w * 0.42, -h * 0.24); ctx.quadraticCurveTo(0, -h * 0.04, w * 0.42, -h * 0.22);
+        ctx.lineTo(w * 0.36, h * 0.24); ctx.quadraticCurveTo(0, h * 0.36, -w * 0.36, h * 0.22); ctx.closePath(); ctx.fill(); ctx.restore();
+      }
+    }
+    const { size, lines } = fitTextBlock(ctx, v === 'graphic-uma' || v === 'graphic-arya' ? lineText.toLowerCase() : lineText.toUpperCase(), baseFontSize * 0.95, maxTextW * 0.85, font, '800');
+    const pop = easeOutBack(lineAge * 2.8);
+    ctx.save(); ctx.translate(w / 2, h / 2);
+    ctx.rotate(v === 'graphic-ivy' || v === 'graphic-liv' ? -0.16 : (v === 'graphic-uma' ? -0.32 : 0));
+    ctx.scale(0.86 + 0.14 * pop + energy * 0.04, 0.86 + 0.14 * pop + energy * 0.04);
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    if (v === 'graphic-ivy' || v === 'graphic-bruno' || v === 'graphic-kai') {
+      const pw = Math.min(w * 0.8, Math.max(w * 0.4, Math.max(...lines.map((l) => ctx.measureText(l).width)) + size * 1.2));
+      const ph = lines.length * size * 1.15 + size * 0.6;
+      ctx.fillStyle = v === 'graphic-ivy' ? 'rgba(248,248,255,0.92)' : (v === 'graphic-kai' ? '#E8FF52' : 'rgba(20,26,22,0.86)');
+      ROUND_CAP(ctx, -pw / 2, -ph / 2, pw, ph, ph / 2); ctx.fill();
+    }
+    lines.forEach((ln, i) => {
+      const ly = (i - (lines.length - 1) / 2) * size * 1.1;
+      if (v === 'graphic-amara') {
+        for (let d = 8; d >= 1; d--) { ctx.fillStyle = 'rgba(98,70,118,0.14)'; ctx.fillText(ln, d * 2, ly + d * 3); }
+        const g = ctx.createLinearGradient(-w * 0.3, ly, w * 0.3, ly + size * 0.4);
+        g.addColorStop(0, '#9688E2'); g.addColorStop(0.5, '#DC7BB0'); g.addColorStop(1, '#F19290');
+        ctx.fillStyle = g;
+      } else { ctx.fillStyle = textColor; }
+      ctx.fillText(ln, 0, ly);
+    });
+    ctx.restore();
+
+  // ==================== 6. POP & COMIC ====================
+  } else if (v.startsWith('pop-') || v.startsWith('comic-')) {
+    if (!hasFullPhotoBackdrop && (v === 'pop-whoosh' || v === 'pop-starburst')) {
+      ctx.save(); ctx.translate(w / 2, h / 2); ctx.rotate(time * 0.22); ctx.fillStyle = 'rgba(255,255,255,0.22)';
+      for (let i = 0; i < 16; i++) {
+        ctx.rotate((Math.PI * 2) / 16); ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(w * 0.85, -minDim * 0.045); ctx.lineTo(w * 0.85, minDim * 0.045); ctx.closePath(); ctx.fill();
+      }
+      ctx.restore();
+    }
+    if (v === 'pop-zine' && !hasFullPhotoBackdrop) {
+      ctx.save(); ctx.translate(w / 2, h / 2); ctx.rotate(-0.04); ctx.fillStyle = '#FAF6EE';
+      ROUND_CAP(ctx, -w * 0.36, -h * 0.24, w * 0.72, h * 0.48, 8); ctx.fill();
+      ctx.fillStyle = '#FF4F70'; ctx.fillRect(-w * 0.14, -h * 0.28, w * 0.28, h * 0.07); ctx.restore();
+    }
+    const { size, lines } = fitTextBlock(ctx, lineText, baseFontSize * 1.04, maxTextW, font, '800');
+    const bounce = easeOutBack(lineAge * 3);
+    ctx.save(); ctx.translate(w / 2, h / 2); ctx.rotate(Math.sin(time * 2.4) * 0.035);
+    ctx.scale(0.84 + 0.16 * bounce + energy * 0.05, 0.84 + 0.16 * bounce + energy * 0.05);
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    lines.forEach((ln, i) => {
+      const ly = (i - (lines.length - 1) / 2) * size * 1.15;
+      if (v === 'pop-risograph') {
+        const sh = size * 0.065 + energy * size * 0.05;
+        ctx.fillStyle = '#00E5FF'; ctx.fillText(ln, -sh, ly - sh * 0.5);
+        ctx.fillStyle = '#FF2A85'; ctx.fillText(ln, sh, ly + sh * 0.5);
+        ctx.fillStyle = '#111115'; ctx.fillText(ln, 0, ly);
+      } else if (v === 'comic-snowy' || v === 'comic-balloon' || v === 'comic-sticker') {
+        ctx.lineJoin = 'round'; ctx.strokeStyle = '#101424'; ctx.lineWidth = size * 0.24; ctx.strokeText(ln, 0, ly);
+        ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = size * 0.13; ctx.strokeText(ln, 0, ly);
+        ctx.fillStyle = v === 'comic-snowy' ? '#7CE8FF' : accent; ctx.fillText(ln, 0, ly);
+      } else if (v === 'comic-clay') {
+        ctx.shadowColor = 'rgba(0,0,0,0.45)'; ctx.shadowBlur = 16; ctx.shadowOffsetY = 8;
+        ctx.lineJoin = 'round'; ctx.strokeStyle = '#331D4F'; ctx.lineWidth = size * 0.16; ctx.strokeText(ln, 0, ly);
+        ctx.shadowBlur = 0; ctx.shadowOffsetY = 0; ctx.fillStyle = textColor; ctx.fillText(ln, 0, ly);
+      } else if (v === 'comic-toy') {
+        for (let d = 8; d >= 1; d--) { ctx.fillStyle = d % 2 === 0 ? '#FF3B5C' : '#08205E'; ctx.fillText(ln, d * 2.5, ly + d * 2.5); }
+        ctx.lineJoin = 'round'; ctx.strokeStyle = '#081845'; ctx.lineWidth = size * 0.1; ctx.strokeText(ln, 0, ly);
+        ctx.fillStyle = accent; ctx.fillText(ln, 0, ly);
+      } else {
+        ctx.fillStyle = '#111115'; ctx.fillText(ln, size * 0.08, ly + size * 0.09);
+        ctx.lineJoin = 'round'; ctx.strokeStyle = '#111115'; ctx.lineWidth = size * 0.11; ctx.strokeText(ln, 0, ly);
+        ctx.fillStyle = textColor; ctx.fillText(ln, 0, ly);
+      }
+    });
+    ctx.restore();
+
+  // ==================== 7. ACOUSTIC ====================
+  } else if (v === 'acoustic-strings') {
+    if (!hasFullPhotoBackdrop) {
+      ctx.save(); const holeR = minDim * 0.24;
+      const hg = ctx.createRadialGradient(w / 2, h / 2, 10, w / 2, h / 2, holeR * 1.2);
+      hg.addColorStop(0, 'rgba(0,0,0,0.65)'); hg.addColorStop(0.75, 'rgba(0,0,0,0.25)'); hg.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = hg; ctx.beginPath(); ctx.arc(w / 2, h / 2, holeR * 1.2, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = accent; ctx.globalAlpha = 0.22; ctx.lineWidth = minDim * 0.014;
+      ctx.beginPath(); ctx.arc(w / 2, h / 2, holeR, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
+    }
+    const topY = h * 0.28, stepY = (h * 0.44) / 5;
+    const pluck = Math.max(0.15, (1 - clamp(lineAge * 1.2, 0, 1)) * 0.95 + energy * 0.85);
+    ctx.save();
+    for (let s = 0; s < 6; s++) {
+      const sy = topY + s * stepY;
+      ctx.strokeStyle = accent; ctx.globalAlpha = 0.45 + (s === 2 ? 0.35 : 0); ctx.lineWidth = Math.max(1.4, minDim * 0.0026 * (1 + s * 0.16));
+      ctx.beginPath();
+      for (let x = 0; x <= w; x += w / 26) {
+        const wave = Math.sin((x / w) * Math.PI) * Math.sin(time * (28 - s * 2) + s) * minDim * 0.025 * pluck;
+        if (x === 0) ctx.moveTo(x, sy + wave); else ctx.lineTo(x, sy + wave);
+      }
+      ctx.stroke();
+    }
+    ctx.restore();
+    const { size, lines } = fitTextBlock(ctx, lineText, baseFontSize * 0.9, maxTextW, font, '700');
+    ctx.save(); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillStyle = textColor; ctx.shadowColor = 'rgba(0,0,0,0.65)'; ctx.shadowBlur = 14;
+    lines.forEach((ln, i) => ctx.fillText(ln, w / 2, h * 0.5 + (i - (lines.length - 1) / 2) * size * 1.15));
+    ctx.restore();
+
+  // ==================== 8. EMOJI ====================
+  } else if (v === 'emoji-orbit') {
+    const emojis = style.emojis || ['🎵', '✨', '❤️', '💫'];
+    ctx.save();
+    for (let i = 0; i < 12; i++) {
+      const ang = (i / 12) * Math.PI * 2 + time * 0.52, depth = 0.72 + 0.36 * Math.sin(ang);
+      const ex = w / 2 + Math.cos(ang) * w * (0.34 + (i % 2) * 0.08);
+      const ey = h / 2 + Math.sin(ang) * h * (0.32 + ((i + 1) % 2) * 0.07) + Math.sin(time * 3 + i) * minDim * 0.02;
+      ctx.font = Math.round(minDim * (0.068 + energy * 0.02) * depth) + 'px sans-serif';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.globalAlpha = 0.45 + 0.5 * depth;
+      ctx.fillText(emojis[i % emojis.length], ex, ey);
+    }
+    ctx.restore();
+    const { size, lines } = fitTextBlock(ctx, lineText, baseFontSize, maxTextW, font, '800');
+    const pop = easeOutBack(lineAge * 2.8);
+    ctx.save(); ctx.translate(w / 2, h / 2); ctx.scale(0.86 + 0.14 * pop + energy * 0.045, 0.86 + 0.14 * pop + energy * 0.045);
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.shadowColor = accent; ctx.shadowBlur = 22; ctx.fillStyle = textColor;
+    lines.forEach((ln, i) => ctx.fillText(ln, 0, (i - (lines.length - 1) / 2) * size * 1.14));
+    ctx.restore();
+
+  // ==================== 9. 3D BOOK ====================
+  } else if (v === 'book-magic') {
+    const bw = Math.min(w * 0.84, h * 1.28), bh = bw * 0.65, bx = (w - bw) / 2, by = (h - bh) / 2;
+    ctx.save(); ctx.shadowColor = 'rgba(0,0,0,0.75)'; ctx.shadowBlur = 38;
+    const pageGrad = ctx.createLinearGradient(bx, by, bx + bw, by);
+    if (style.lightPages) {
+      pageGrad.addColorStop(0, '#E7D8C1'); pageGrad.addColorStop(0.49, '#F7EFE2'); pageGrad.addColorStop(0.5, '#C4AE91'); pageGrad.addColorStop(0.52, '#FAF3E7'); pageGrad.addColorStop(1, '#E2D0B6');
+    } else {
+      pageGrad.addColorStop(0, '#3C2319'); pageGrad.addColorStop(0.49, '#6C4736'); pageGrad.addColorStop(0.5, '#1D100B'); pageGrad.addColorStop(0.52, '#7B5443'); pageGrad.addColorStop(1, '#3D241B');
+    }
+    ctx.fillStyle = pageGrad; ROUND_CAP(ctx, bx, by, bw, bh, 14); ctx.fill(); ctx.shadowBlur = 0;
+    if (lineAge < 0.7) {
+      const p = clamp(lineAge / 0.7, 0, 1), flipX = w / 2 + (0.5 - p) * bw * 0.86;
+      ctx.fillStyle = style.lightPages ? 'rgba(255,250,240,0.65)' : 'rgba(247,215,116,0.18)';
+      ctx.beginPath(); ctx.moveTo(w / 2, by + 6); ctx.quadraticCurveTo(flipX, by - bh * 0.08, flipX, by + bh - 6); ctx.lineTo(w / 2, by + bh - 6); ctx.closePath(); ctx.fill();
+    }
+    ctx.strokeStyle = style.lightPages ? 'rgba(70,45,30,0.28)' : 'rgba(255,255,255,0.14)'; ctx.lineWidth = minDim * 0.012;
+    ctx.beginPath(); ctx.moveTo(w / 2 + bw * 0.08, by + bh); ctx.quadraticCurveTo(w / 2 + bw * 0.25, by + bh * 0.45, w / 2 + bw * 0.4, by + bh * 0.14); ctx.stroke();
+    const initial = (lineText.trim()[0] || 'D').toUpperCase();
+    ctx.fillStyle = accent; ctx.shadowColor = accent; ctx.shadowBlur = 18;
+    ctx.font = '800 ' + Math.round(bh * 0.42) + "px 'Bebas Neue', 'Noto Sans Devanagari', sans-serif";
+    ctx.textAlign = 'center'; ctx.fillText(initial, w / 2 - bw * 0.04, by + bh * 0.43); ctx.shadowBlur = 0;
+    const { size, lines } = fitTextBlock(ctx, lineText, minDim * 0.072 * fontScale, bw * 0.42, font, '700');
+    ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillStyle = textColor;
+    lines.forEach((ln, i) => ctx.fillText(ln, bx + bw * 0.07, by + bh * 0.65 + i * size * 1.15));
+    ctx.restore();
+
+  // ==================== 10. PHOTO 3D ====================
+  } else if (v.startsWith('photo-')) {
+    const { size, lines } = fitTextBlock(ctx, lineText, baseFontSize * 0.96, maxTextW, font, '800');
+    if (v === 'photo-depth-layer') {
+      ctx.save(); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.font = '800 ' + Math.round(size * 1.2) + "px " + font + ", 'Noto Sans Devanagari', sans-serif";
+      ctx.fillStyle = 'rgba(255,255,255,0.28)'; ctx.fillText(lineText.toUpperCase(), w / 2, h * 0.34);
+      if (isImageReady(activeImg)) {
+        const cw = Math.min(w * 0.62, minDim * 0.56), ch = Math.min(h * 0.46, cw * 0.86);
+        const cx = (w - cw) / 2, cy = h * 0.22 + Math.sin(time * 1.5) * minDim * 0.012;
+        ctx.save(); ctx.shadowColor = accent; ctx.shadowBlur = 28 + energy * 18; ROUND_CAP(ctx, cx, cy, cw, ch, 18); ctx.clip();
+        drawImageCoverRect(ctx, activeImg, cx, cy, cw, ch, 1.06 + energy * 0.04); ctx.restore();
+        ctx.strokeStyle = 'rgba(255,255,255,0.32)'; ctx.lineWidth = 2; ROUND_CAP(ctx, cx, cy, cw, ch, 18); ctx.stroke();
+      }
+      ctx.shadowColor = 'rgba(0,0,0,0.85)'; ctx.shadowBlur = 24; ctx.fillStyle = textColor;
+      ctx.font = '800 ' + size + "px " + font + ", 'Noto Sans Devanagari', sans-serif";
+      lines.forEach((ln, i) => ctx.fillText(ln, w / 2, h * 0.78 + i * size * 1.06));
+      ctx.restore();
+    } else if (v === 'photo-vinyl') {
+      const discR = minDim * 0.27, cx = w > h ? w * 0.32 : w * 0.5, cy = w > h ? h * 0.5 : h * 0.38;
+      ctx.save(); ctx.translate(cx, cy); ctx.rotate(time * 1.15);
+      ctx.fillStyle = '#0E0E12'; ctx.beginPath(); ctx.arc(0, 0, discR, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = 'rgba(255,255,255,0.12)'; ctx.lineWidth = 1.5;
+      for (let r = discR * 0.55; r < discR * 0.94; r += discR * 0.08) { ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2); ctx.stroke(); }
+      if (isImageReady(activeImg)) {
+        ctx.save(); ctx.beginPath(); ctx.arc(0, 0, discR * 0.44, 0, Math.PI * 2); ctx.clip();
+        drawImageCoverRect(ctx, activeImg, -discR * 0.44, -discR * 0.44, discR * 0.88, discR * 0.88, 1.02); ctx.restore();
+      }
+      ctx.fillStyle = '#0A090C'; ctx.beginPath(); ctx.arc(0, 0, discR * 0.06, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+      const tx = w > h ? w * 0.7 : w * 0.5, ty = w > h ? h * 0.5 : h * 0.77;
+      const tFit = fitTextBlock(ctx, lineText, baseFontSize * 0.86, w > h ? w * 0.42 : maxTextW, font, '800');
+      ctx.save(); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = textColor;
+      ctx.font = '800 ' + tFit.size + "px " + font + ", 'Noto Sans Devanagari', sans-serif";
+      tFit.lines.forEach((ln, i) => ctx.fillText(ln, tx, ty + (i - (tFit.lines.length - 1) / 2) * tFit.size * 1.14)); ctx.restore();
+    } else if (v === 'photo-polaroid') {
+      const cardW = minDim * 0.54, cardH = cardW * 1.14;
+      ctx.save(); ctx.translate(w / 2, h * 0.48); ctx.rotate(Math.sin(time * 0.9) * 0.06);
+      ctx.fillStyle = '#FAF7F2'; ctx.shadowColor = 'rgba(0,0,0,0.55)'; ctx.shadowBlur = 28; ROUND_CAP(ctx, -cardW / 2, -cardH / 2, cardW, cardH, 10); ctx.fill(); ctx.shadowBlur = 0;
+      if (isImageReady(activeImg)) {
+        const pad = cardW * 0.07; ctx.save(); ROUND_CAP(ctx, -cardW / 2 + pad, -cardH / 2 + pad, cardW - pad * 2, cardW - pad * 2, 4); ctx.clip();
+        drawImageCoverRect(ctx, activeImg, -cardW / 2 + pad, -cardH / 2 + pad, cardW - pad * 2, cardW - pad * 2, 1.04); ctx.restore();
+      }
+      ctx.fillStyle = '#241E22'; ctx.font = 'italic 700 ' + Math.round(minDim * 0.048) + "px " + font + ", 'Noto Sans Devanagari', sans-serif";
+      ctx.textAlign = 'center'; ctx.fillText(lineText, 0, cardH * 0.39); ctx.restore();
+    } else if (v === 'photo-halo-ring') {
+      const rad = minDim * 0.22, cy = h * 0.42;
+      ctx.save(); ctx.beginPath(); ctx.arc(w / 2, cy, rad + energy * minDim * 0.04, 0, Math.PI * 2);
+      ctx.strokeStyle = accent; ctx.lineWidth = minDim * 0.015; ctx.shadowColor = accent; ctx.shadowBlur = 30 + energy * 24; ctx.stroke();
+      if (isImageReady(activeImg)) {
+        ctx.save(); ctx.beginPath(); ctx.arc(w / 2, cy, rad, 0, Math.PI * 2); ctx.clip();
+        drawImageCoverRect(ctx, activeImg, w / 2 - rad, cy - rad, rad * 2, rad * 2, 1.04); ctx.restore();
+      }
+      ctx.shadowColor = 'rgba(0,0,0,0.8)'; ctx.shadowBlur = 16; ctx.fillStyle = textColor; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.font = '800 ' + Math.round(size * 0.85) + "px " + font + ", 'Noto Sans Devanagari', sans-serif";
+      lines.forEach((ln, i) => ctx.fillText(ln, w / 2, h * 0.8 + i * size * 0.95)); ctx.restore();
+    } else {
+      ctx.fillStyle = '#000'; ctx.fillRect(0, 0, w, h * 0.11); ctx.fillRect(0, h * 0.89, w, h * 0.11);
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.shadowColor = 'rgba(0,0,0,0.9)'; ctx.shadowBlur = 14;
+      ctx.fillStyle = textColor; ctx.font = '700 ' + Math.round(size * 0.66) + "px " + font + ", 'Noto Sans Devanagari', sans-serif";
+      lines.forEach((ln, i) => ctx.fillText(ln, w / 2, h * 0.77 + i * size * 0.8));
+    }
+  }
+
+  drawVisualizerOverlay(ctx, w, h, time, spectrum, visMode, accent);
+
+  if (custom.creditTag && custom.creditTag.trim()) {
+    ctx.save();
+    ctx.font = '600 ' + Math.round(minDim * 0.026) + "px 'JetBrains Mono', monospace";
+    ctx.fillStyle = 'rgba(255,255,255,0.74)'; ctx.textAlign = 'right';
+    ctx.shadowColor = 'rgba(0,0,0,0.6)'; ctx.shadowBlur = 6;
+    ctx.fillText(custom.creditTag.trim(), w * 0.96, h * 0.95);
+    ctx.restore();
+  }
+  ctx.restore();
+}
+
+
+function createDemoAudioBuffer(audioCtx, durationSec = 24) {
+  const sampleRate = audioCtx.sampleRate || 44100;
+  const totalSamples = Math.floor(sampleRate * durationSec);
+  const buffer = audioCtx.createBuffer(2, totalSamples, sampleRate);
+  const left = buffer.getChannelData(0), right = buffer.getChannelData(1);
+  const bpm = 100, beatSec = 60 / bpm;
+  const chords = [[220.0, 261.63, 329.63, 392.0], [174.61, 220.0, 261.63, 329.63], [130.81, 196.0, 246.94, 329.63], [196.0, 246.94, 293.66, 329.63]];
+  const melody = [440, 523.25, 493.88, 392, 440, 587.33, 523.25, 392];
+  let seed = 1337;
+  const rand = () => { seed = (seed * 16807) % 2147483647; return ((seed - 1) / 2147483646) * 2 - 1; };
+  for (let i = 0; i < totalSamples; i++) {
+    const t = i / sampleRate, beatPos = t / beatSec, beatIdx = Math.floor(beatPos), beatFrac = beatPos - beatIdx;
+    const chord = chords[Math.floor(beatIdx / 4) % chords.length];
+    const padEnv = Math.min(1, (t % (beatSec * 4)) * 4) * Math.exp(-((t % (beatSec * 4)) * 0.45));
+    let padL = 0, padR = 0;
+    for (let n = 0; n < chord.length; n++) {
+      const f = chord[n], wv = Math.sin(2 * Math.PI * f * t) + 0.25 * Math.sin(2 * Math.PI * f * 2 * t);
+      padL += wv * (n % 2 === 0 ? 0.12 : 0.08); padR += wv * (n % 2 === 1 ? 0.12 : 0.08);
+    }
+    padL *= padEnv; padR *= padEnv;
+    const step = beatIdx % 4;
+    let kick = 0;
+    if (step === 0 || step === 2) { const kt = beatFrac * beatSec; if (kt < 0.26) kick = Math.sin(2 * Math.PI * (46 + 115 * Math.exp(-kt * 28)) * kt) * Math.exp(-kt * 14) * 0.45; }
+    let snare = 0;
+    if (step === 1 || step === 3) { const st = beatFrac * beatSec; if (st < 0.16) snare = (rand() * 0.65 + Math.sin(2 * Math.PI * 185 * st) * 0.35) * Math.exp(-st * 24) * 0.24; }
+    const ht = ((beatPos * 2) % 1) * (beatSec / 2), hat = ht < 0.045 ? rand() * Math.exp(-ht * 70) * 0.075 : 0;
+    const melIdx = Math.floor(beatPos / 2), melT = (beatPos / 2 - melIdx) * (beatSec * 2);
+    const pluck = melT < 0.8 ? Math.sin(2 * Math.PI * melody[melIdx % melody.length] * melT) * 0.14 * Math.exp(-melT * 4.5) : 0;
+    const fade = Math.min(1, t * 4, (durationSec - t) * 2);
+    left[i] = Math.tanh((padL + kick + snare + hat + pluck) * fade);
+    right[i] = Math.tanh((padR + kick + snare - hat * 0.6 + pluck * 0.9) * fade);
+  }
+  return buffer;
+}
+
+function formatTime(sec) {
+  const s = Math.max(0, Number(sec) || 0);
+  return String(Math.floor(s / 60)).padStart(2, '0') + ':' + (s % 60).toFixed(1).padStart(4, '0');
+}
+function cuesToText(cues) { return (cues || []).map((c) => c.text).join('\n'); }
+function distributePlainLines(text, startSec = 0, endSec = 24) {
+  const lines = (text || '').split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+  if (!lines.length) return [];
+  const winStart = Math.max(0, startSec), winEnd = Math.max(winStart + 1, endSec), step = (winEnd - winStart) / lines.length;
+  return lines.map((line, i) => ({ start: Number((winStart + i * step).toFixed(2)), end: Number((winStart + (i + 1) * step).toFixed(2)), text: line }));
+}
+function splitLongLinesIntoChunks(text, maxWords = 3) {
+  const lines = (text || '').split(/\r?\n/).map((l) => l.trim()).filter(Boolean), out = [];
+  for (const line of lines) {
+    const words = line.split(/\s+/);
+    if (words.length <= maxWords) { out.push(line); continue; }
+    for (let i = 0; i < words.length; i += maxWords) out.push(words.slice(i, i + maxWords).join(' '));
+  }
+  return out.join('\n');
+}
+function parseSrtTime(str) {
+  const m = str.trim().match(/(\d+):(\d+):(\d+)[,.](\d+)/);
+  return m ? Number(m[1]) * 3600 + Number(m[2]) * 60 + Number(m[3]) + Number(m[4].padEnd(3, '0').slice(0, 3)) / 1000 : 0;
+}
+function parseSubtitleFile(content, fallbackDuration = 30) {
+  const clean = (content || '').replace(/^\uFEFF/, '').trim();
+  if (!clean) return [];
+  if (/\[\d{1,2}:\d{2}/.test(clean)) {
+    const items = [];
+    for (const line of clean.split(/\r?\n/)) {
+      const m = line.match(/^\[(\d{1,2}):(\d{2})(?:[.:](\d{1,3}))?\]\s*(.+)$/);
+      if (m) {
+        const start = Number(m[1]) * 60 + Number(m[2]) + Number((m[3] || '0').padEnd(3, '0').slice(0, 3)) / 1000;
+        const text = m[4].trim();
+        if (text) items.push({ start: Number(start.toFixed(2)), end: start + 3, text });
+      }
+    }
+    items.sort((a, b) => a.start - b.start);
+    for (let i = 0; i < items.length; i++) items[i].end = i < items.length - 1 ? Number(Math.max(items[i].start + 0.4, items[i + 1].start).toFixed(2)) : Number(Math.max(items[i].start + 2.5, fallbackDuration).toFixed(2));
+    return items;
+  }
+  if (/-->/.test(clean)) {
+    const blocks = clean.split(/\r?\n\s*\r?\n/), cues = [];
+    for (const block of blocks) {
+      const lines = block.split(/\r?\n/).map((l) => l.trim()).filter(Boolean), tIdx = lines.findIndex((l) => l.includes('-->'));
+      if (tIdx === -1) continue;
+      const [sStr, eStr] = lines[tIdx].split('-->'), text = lines.slice(tIdx + 1).join(' ').replace(/<[^>]+>/g, '').trim();
+      if (!text) continue;
+      const start = parseSrtTime(sStr), end = Math.max(start + 0.3, parseSrtTime(eStr));
+      cues.push({ start: Number(start.toFixed(2)), end: Number(end.toFixed(2)), text });
+    }
+    if (cues.length) return cues;
+  }
+  return distributePlainLines(clean, 0, fallbackDuration);
+}
+function toSrtTimestamp(sec) {
+  const ms = Math.max(0, Math.round(sec * 1000));
+  return String(Math.floor(ms / 3600000)).padStart(2, '0') + ':' + String(Math.floor((ms % 3600000) / 60000)).padStart(2, '0') + ':' + String(Math.floor((ms % 60000) / 1000)).padStart(2, '0') + ',' + String(ms % 1000).padStart(3, '0');
+}
+function exportCuesToSrt(cues) {
+  return (cues || []).map((c, idx) => (idx + 1) + '\n' + toSrtTimestamp(c.start) + ' --> ' + toSrtTimestamp(c.end) + '\n' + c.text).join('\n\n');
+}
+function autoSyncLyricsWithAudio(audioBuffer, rawText, trimStart = 0, trimEnd = 24) {
+  const lines = (rawText || '').split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+  if (!lines.length) return [];
+  const start = Math.max(0, trimStart), end = Math.min(audioBuffer ? audioBuffer.duration : trimEnd, Math.max(start + 1, trimEnd));
+  if (!audioBuffer) return distributePlainLines(rawText, start, end);
+  const ch = audioBuffer.getChannelData(0), sr = audioBuffer.sampleRate, winSamples = Math.max(256, Math.floor(sr * 0.08));
+  const startSample = Math.floor(start * sr), endSample = Math.min(ch.length, Math.floor(end * sr)), frames = [];
+  for (let i = startSample; i + winSamples <= endSample; i += winSamples) {
+    let sum = 0; for (let j = 0; j < winSamples; j++) { const v = ch[i + j]; sum += v * v; }
+    frames.push({ time: i / sr, rms: Math.sqrt(sum / winSamples) });
+  }
+  if (frames.length < lines.length * 2) return distributePlainLines(rawText, start, end);
+  const peaks = [];
+  for (let i = 1; i < frames.length - 1; i++) {
+    const delta = frames[i].rms - frames[i - 1].rms;
+    if (delta > 0.008 && frames[i].rms >= frames[i + 1].rms * 0.92) peaks.push({ time: frames[i].time, score: delta + frames[i].rms * 0.4 });
+  }
+  const step = (end - start) / lines.length, cues = [];
+  for (let i = 0; i < lines.length; i++) {
+    const ideal = start + i * step;
+    let snapped = ideal;
+    if (i > 0 && peaks.length) {
+      const win = step * 0.36; let best = null;
+      for (const p of peaks) if (Math.abs(p.time - ideal) <= win && (!best || p.score > best.score)) best = p;
+      if (best && best.time > cues[i - 1].start + 0.35) snapped = best.time;
+    }
+    cues.push({ start: Number(snapped.toFixed(2)), end: Number((ideal + step).toFixed(2)), text: lines[i] });
+  }
+  for (let i = 0; i < cues.length; i++) cues[i].end = i < cues.length - 1 ? Number(cues[i + 1].start.toFixed(2)) : Number(end.toFixed(2));
+  return cues;
+}
+function findActiveCueState(cues, time) {
+  if (!cues || !cues.length) return { cue: null, prevCue: null, nextCue: null, index: -1 };
+  for (let i = 0; i < cues.length; i++) {
+    if (time >= cues[i].start && time <= cues[i].end) return { cue: cues[i], prevCue: i > 0 ? cues[i - 1] : null, nextCue: i < cues.length - 1 ? cues[i + 1] : null, index: i };
+  }
+  if (time < cues[0].start) return { cue: cues[0], prevCue: null, nextCue: cues[1] || null, index: 0 };
+  const last = cues.length - 1;
+  return { cue: cues[last], prevCue: cues[last - 1] || null, nextCue: null, index: last };
+}
+
+function getExportDimensions(aspect, resolution) {
+  const res = Number(resolution) === 1080 ? 1080 : 720;
+  if (aspect === '1:1') return { width: res, height: res };
+  if (aspect === '9:16') return res === 1080 ? { width: 1080, height: 1920 } : { width: 720, height: 1280 };
+  return res === 1080 ? { width: 1920, height: 1080 } : { width: 1280, height: 720 };
+}
+function detectSupportedExportCodec() {
+  if (typeof MediaRecorder === 'undefined') return { mimeType: '', ext: 'webm', label: 'WebM' };
+  const cands = [
+    { mime: 'video/mp4;codecs=avc1.42E01E,mp4a.40.2', ext: 'mp4', label: 'MP4 (H.264)' },
+    { mime: 'video/mp4', ext: 'mp4', label: 'MP4' },
+    { mime: 'video/webm;codecs=vp9,opus', ext: 'webm', label: 'WebM HD (VP9)' },
+    { mime: 'video/webm;codecs=vp8,opus', ext: 'webm', label: 'WebM HD (VP8)' },
+    { mime: 'video/webm', ext: 'webm', label: 'WebM' }
+  ];
+  for (const c of cands) { try { if (MediaRecorder.isTypeSupported(c.mime)) return { mimeType: c.mime, ext: c.ext, label: c.label }; } catch (_) {} }
+  return { mimeType: '', ext: 'webm', label: 'WebM' };
+}
+async function exportLyricVideo({ audioBuffer, trimStart, trimEnd, cues, style, photoCfg, custom, aspect, resolution, monitorAudio, onProgress, signal }) {
+  const codec = detectSupportedExportCodec();
+  const { width, height } = getExportDimensions(aspect, resolution);
+  const clipStart = Math.max(0, trimStart || 0);
+  const clipEnd = Math.max(clipStart + 1, trimEnd || (audioBuffer ? audioBuffer.duration : 12));
+  const duration = clipEnd - clipStart;
+  const canvas = document.createElement('canvas'); canvas.width = width; canvas.height = height;
+  const ctx = canvas.getContext('2d', { alpha: false });
+  const AC = window.AudioContext || window.webkitAudioContext;
+  const aCtx = new AC(); if (aCtx.state === 'suspended') await aCtx.resume();
+  const activeBuffer = audioBuffer || aCtx.createBuffer(2, Math.floor(aCtx.sampleRate * duration), aCtx.sampleRate);
+  const source = aCtx.createBufferSource(); source.buffer = activeBuffer;
+  const analyser = aCtx.createAnalyser(); analyser.fftSize = 256;
+  const freqData = new Uint8Array(analyser.frequencyBinCount);
+  const dest = aCtx.createMediaStreamDestination();
+  const monGain = aCtx.createGain(); monGain.gain.value = monitorAudio ? 0.75 : 0;
+  source.connect(analyser); analyser.connect(dest); analyser.connect(monGain); monGain.connect(aCtx.destination);
+  const stream = new MediaStream([...canvas.captureStream(30).getVideoTracks(), ...dest.stream.getAudioTracks()]);
+  const opts = { videoBitsPerSecond: Number(resolution) === 1080 ? 8000000 : 4500000, audioBitsPerSecond: 192000 };
+  if (codec.mimeType) opts.mimeType = codec.mimeType;
+  const recorder = new MediaRecorder(stream, opts);
+  const chunks = [];
+  recorder.ondataavailable = (ev) => { if (ev.data && ev.data.size > 0) chunks.push(ev.data); };
+  return new Promise((resolve, reject) => {
+    let rafId = 0, finished = false;
+    const cleanup = () => { cancelAnimationFrame(rafId); try { source.stop(); } catch (_) {} stream.getTracks().forEach((t) => t.stop()); aCtx.close().catch(() => {}); };
+    if (signal) signal.addEventListener('abort', () => { if (finished) return; finished = true; if (recorder.state !== 'inactive') recorder.stop(); cleanup(); reject(new DOMException('Export cancelled', 'AbortError')); }, { once: true });
+    recorder.onerror = (err) => { if (finished) return; finished = true; cleanup(); reject(err?.error || new Error('Export failed')); };
+    recorder.onstop = () => {
+      if (finished) return; finished = true; cleanup();
+      const mime = codec.mimeType || 'video/webm';
+      const blob = new Blob(chunks, { type: mime });
+      resolve({ blob, url: URL.createObjectURL(blob), ext: codec.ext, mimeType: mime, width, height });
+    };
+    const initCue = findActiveCueState(cues, clipStart);
+    renderLyricFrame(ctx, width, height, { style, time: clipStart, cue: initCue.cue, nextCue: initCue.nextCue, prevCue: initCue.prevCue, beat: 0.25, spectrum: null, photoCfg, custom });
+    recorder.start(200);
+    const startT = aCtx.currentTime;
+    source.start(0, clipStart, duration);
+    const step = () => {
+      if (finished) return;
+      const elapsed = Math.max(0, aCtx.currentTime - startT), songTime = clipStart + elapsed;
+      analyser.getByteFrequencyData(freqData);
+      let bSum = 0; for (let i = 0; i < 12; i++) bSum += freqData[i];
+      const beat = Math.min(1, (bSum / (12 * 255)) * 1.45);
+      const cs = findActiveCueState(cues, songTime);
+      renderLyricFrame(ctx, width, height, { style, time: songTime, cue: cs.cue, nextCue: cs.nextCue, prevCue: cs.prevCue, beat, spectrum: freqData, photoCfg, custom });
+      if (onProgress) onProgress(Math.min(100, (elapsed / duration) * 100), elapsed, Math.max(0, duration - elapsed));
+      if (elapsed >= duration) { if (recorder.state !== 'inactive') recorder.stop(); return; }
+      rafId = requestAnimationFrame(step);
+    };
+    rafId = requestAnimationFrame(step);
+  });
+}
+
+(function initStandaloneTemplate() {
+  const CFG = window.__TEMPLATE_CONFIG__;
+  const $ = (id) => document.getElementById(id);
+  const state = {
+    presetId: CFG.presets[0].id,
+    aspect: CFG.defaultAspect || '16:9',
+    audioBuffer: null, audioTitle: 'Demo Beat', isDemoAudio: true,
+    duration: 24, trimStart: 0, trimEnd: 24, currentTime: 0, isPlaying: false, playbackRate: 1.0, volume: 0.85,
+    images: [], useImageBg: Boolean(CFG.enableDefaultPhoto), imageMode: 'auto',
+    cues: [], tapMode: false, tapIndex: 0, tapHistory: [],
+    custom: { overrideColors: false, textColor: '#ffffff', accentColor: '#ff4f70', bgColor: '#0a090c', font: 'auto', fontScale: 1, beatIntensity: 1, visualizer: 'auto', creditTag: '' },
+    exportRes: 720, exportAbort: null, lastExportUrl: null
+  };
+  let audioCtx = null, sourceNode = null, analyserNode = null, gainNode = null, freqData = null;
+  let playStartCtxTime = 0, playStartOffset = 0, rafId = 0;
+  const getStyle = () => CFG.presets.find((p) => p.id === state.presetId) || CFG.presets[0];
+  function showToast(msg) { const el = $('toast'); el.textContent = msg; el.hidden = false; clearTimeout(showToast._t); showToast._t = setTimeout(() => { el.hidden = true; }, 3000); }
+  function ensureAudio() {
+    if (!audioCtx) {
+      const AC = window.AudioContext || window.webkitAudioContext; audioCtx = new AC();
+      analyserNode = audioCtx.createAnalyser(); analyserNode.fftSize = 256; freqData = new Uint8Array(analyserNode.frequencyBinCount);
+      gainNode = audioCtx.createGain(); gainNode.gain.value = state.volume; analyserNode.connect(gainNode); gainNode.connect(audioCtx.destination);
+    }
+    return audioCtx;
+  }
+  function initDemoTrack() {
+    const ctx = ensureAudio(); state.audioBuffer = createDemoAudioBuffer(ctx, 24); state.audioTitle = 'Built-in Demo Beat (24s)';
+    state.isDemoAudio = true; state.duration = 24; state.trimStart = 0; state.trimEnd = 24; state.currentTime = 0;
+    if (!state.cues.length) state.cues = distributePlainLines(CFG.defaultLyrics, 0, 24);
+    drawWaveform(); syncUI();
+  }
+  function drawWaveform() {
+    const cv = $('waveformCanvas'); if (!cv || !state.audioBuffer) return;
+    const ctx = cv.getContext('2d'), w = cv.width, h = cv.height; ctx.clearRect(0, 0, w, h);
+    const data = state.audioBuffer.getChannelData(0), bars = 88, block = Math.max(1, Math.floor(data.length / bars)), bw = (w - bars) / bars;
+    for (let i = 0; i < bars; i++) {
+      let peak = 0;
+      for (let j = 0; j < block; j += Math.max(1, Math.floor(block / 16))) { const val = Math.abs(data[i * block + j] || 0); if (val > peak) peak = val; }
+      const sec = (i / bars) * state.duration, inTrim = sec >= state.trimStart && sec <= state.trimEnd, bh = Math.max(4, peak * h * 0.9);
+      ctx.fillStyle = inTrim ? '#FF4F70' : 'rgba(255,255,255,0.2)'; ctx.fillRect(i * (bw + 1), (h - bh) / 2, Math.max(2, bw), bh);
+    }
+  }
+  function stopSource() { if (sourceNode) { try { sourceNode.onended = null; sourceNode.stop(); sourceNode.disconnect(); } catch (_) {} sourceNode = null; } }
+  function startPlay(from = state.currentTime) {
+    const ctx = ensureAudio(); if (ctx.state === 'suspended') ctx.resume(); if (!state.audioBuffer) initDemoTrack(); stopSource();
+    const clamped = Math.max(state.trimStart, Math.min(state.trimEnd - 0.05, from)); state.currentTime = clamped;
+    sourceNode = ctx.createBufferSource(); sourceNode.buffer = state.audioBuffer; sourceNode.playbackRate.value = state.playbackRate; sourceNode.connect(analyserNode);
+    playStartCtxTime = ctx.currentTime; playStartOffset = clamped; sourceNode.start(0, clamped, Math.max(0.1, state.trimEnd - clamped)); state.isPlaying = true;
+    sourceNode.onended = () => { if (state.isPlaying && playStartOffset + (ctx.currentTime - playStartCtxTime) * state.playbackRate >= state.trimEnd - 0.12) { state.currentTime = state.trimStart; state.isPlaying = false; updateTransport(); } };
+    updateTransport();
+  }
+  function stopPlay() {
+    if (state.isPlaying && audioCtx) state.currentTime = Math.min(state.trimEnd, playStartOffset + (audioCtx.currentTime - playStartCtxTime) * state.playbackRate);
+    stopSource(); state.isPlaying = false; updateTransport();
+  }
+  function togglePlay() { if (state.isPlaying) stopPlay(); else startPlay(state.currentTime >= state.trimEnd - 0.15 ? state.trimStart : state.currentTime); }
+  function getCanvasDims() { return state.aspect === '1:1' ? { width: 760, height: 760 } : (state.aspect === '9:16' ? { width: 540, height: 960 } : { width: 1280, height: 720 }); }
+  function updateTransport(cs) {
+    $('playIcon').hidden = state.isPlaying; $('pauseIcon').hidden = !state.isPlaying;
+    $('curTime').textContent = formatTime(state.currentTime); $('totTime').textContent = formatTime(state.trimEnd);
+    const scr = $('scrubber'); scr.min = state.trimStart; scr.max = state.trimEnd; if (document.activeElement !== scr) scr.value = state.currentTime;
+    const active = cs || findActiveCueState(state.cues, state.currentTime); $('activeCueBadge').textContent = active.cue ? active.cue.text : 'Ready';
+    if (state.tapMode) {
+      const c = state.cues[state.tapIndex], n = state.cues[state.tapIndex + 1];
+      $('tapCur').textContent = c ? 'Tap for: "' + c.text + '"' : 'All lines tapped! Click Done.';
+      $('tapNxt').textContent = n ? 'Next: ' + n.text : 'Final line';
+    }
+  }
+  function renderPresetChips() {
+    const box = $('presetGrid'); box.innerHTML = '';
+    CFG.presets.forEach((p) => {
+      const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'preset-chip ' + (p.id === state.presetId ? 'active' : ''); btn.title = p.desc;
+      btn.innerHTML = '<span class="swatch" style="background:linear-gradient(135deg,' + p.bg + ',' + p.accent + ')"></span><span>' + p.name + '</span>';
+      btn.addEventListener('click', () => { state.presetId = p.id; syncUI(); showToast('Preset: ' + p.name); });
+      box.appendChild(btn);
+    });
+  }
+  function renderCueMarkers() {
+    const layer = $('cueMarkers'); layer.innerHTML = ''; const span = Math.max(1, state.trimEnd - state.trimStart);
+    state.cues.forEach((c) => { const pct = ((c.start - state.trimStart) / span) * 100; if (pct >= 0 && pct <= 100) { const sp = document.createElement('span'); sp.className = 'cue-tick'; sp.style.left = pct + '%'; layer.appendChild(sp); } });
+  }
+  function renderCueList() {
+    const list = $('cueList'); list.innerHTML = ''; $('cueSummary').textContent = state.cues.length + ' lines timed · Auto Beat Sync, Tap & SRT'; renderCueMarkers();
+    state.cues.forEach((c, idx) => {
+      const row = document.createElement('div'); row.className = 'cue-row';
+      const num = document.createElement('span'); num.className = 'cue-num'; num.textContent = String(idx + 1).padStart(2, '0');
+      const txt = document.createElement('button'); txt.type = 'button'; txt.className = 'cue-txt'; txt.textContent = c.text;
+      txt.addEventListener('click', () => { state.currentTime = c.start; startPlay(c.start); });
+      const sIn = document.createElement('input'); sIn.type = 'number'; sIn.step = '0.1'; sIn.min = '0'; sIn.value = c.start;
+      sIn.addEventListener('change', () => { c.start = Math.max(0, Number(sIn.value) || 0); renderCueMarkers(); });
+      const eIn = document.createElement('input'); eIn.type = 'number'; eIn.step = '0.1'; eIn.min = '0.2'; eIn.value = c.end;
+      eIn.addEventListener('change', () => { c.end = Math.max(c.start + 0.2, Number(eIn.value) || c.start + 1); renderCueMarkers(); });
+      row.append(num, txt, sIn, eIn); list.appendChild(row);
+    });
+  }
+  function renderImageThumbs() {
+    const row = $('imgThumbs'); row.innerHTML = '';
+    state.images.forEach((item, idx) => {
+      const d = document.createElement('div'); d.className = 'img-thumb ' + (idx === 0 && state.useImageBg ? 'active' : '');
+      const el = document.createElement('img'); el.src = item.url; el.alt = item.name; d.appendChild(el);
+      d.addEventListener('click', () => { if (idx > 0) { const [p] = state.images.splice(idx, 1); state.images.unshift(p); } state.useImageBg = true; $('useImgToggle').checked = true; renderImageThumbs(); });
+      row.appendChild(d);
+    });
+  }
+  function syncUI() {
+    const st = getStyle(); $('activePresetTitle').textContent = st.name; $('activePresetDesc').textContent = st.desc;
+    const dims = getCanvasDims(), cv = $('stageCanvas');
+    if (cv.width !== dims.width || cv.height !== dims.height) { cv.width = dims.width; cv.height = dims.height; }
+    $('viewport').dataset.aspect = state.aspect;
+    document.querySelectorAll('.aspect-btn').forEach((b) => b.classList.toggle('active', b.dataset.aspect === state.aspect));
+    $('trackLabel').textContent = state.isDemoAudio ? 'MP3, WAV, M4A · or drop here (Demo active)' : (state.audioTitle + ' (' + formatTime(state.duration) + ')');
+    $('trimStart').value = state.trimStart; $('trimEnd').value = state.trimEnd; $('useImgToggle').checked = state.useImageBg;
+    const expD = getExportDimensions(state.aspect, state.exportRes);
+    $('exportDims').textContent = expD.width + ' × ' + expD.height + ' · ' + detectSupportedExportCodec().label;
+    renderPresetChips(); renderCueList(); updateTransport();
+  }
+  function loop() {
+    if (state.isPlaying && audioCtx) state.currentTime = Math.min(state.trimEnd, playStartOffset + (audioCtx.currentTime - playStartCtxTime) * state.playbackRate);
+    let beat = 0.22;
+    if (state.isPlaying && analyserNode && freqData) { analyserNode.getByteFrequencyData(freqData); let s = 0; for (let i = 0; i < 12; i++) s += freqData[i]; beat = Math.min(1, (s / (12 * 255)) * 1.45); }
+    else if (state.isPlaying) beat = 0.3 + 0.35 * Math.abs(Math.sin(state.currentTime * 4));
+    const cs = findActiveCueState(state.cues, state.currentTime), cv = $('stageCanvas');
+    renderLyricFrame(cv.getContext('2d'), cv.width, cv.height, {
+      style: getStyle(), time: state.currentTime, cue: cs.cue, nextCue: cs.nextCue, prevCue: cs.prevCue, beat,
+      spectrum: state.isPlaying ? freqData : null,
+      photoCfg: { images: state.images.map((i) => i.img), useImageBg: state.useImageBg, imageMode: state.imageMode, slideshowSec: 6 },
+      custom: state.custom
+    });
+    updateTransport(cs);
+    rafId = requestAnimationFrame(loop);
+  }
+  async function loadAudioFile(file) {
+    if (!file) return;
+    try {
+      showToast('Decoding ' + file.name + '...');
+      const ctx = ensureAudio(), decoded = await ctx.decodeAudioData(await file.arrayBuffer());
+      stopPlay(); state.audioBuffer = decoded; state.audioTitle = file.name; state.isDemoAudio = false;
+      state.duration = decoded.duration; state.trimStart = 0; state.trimEnd = Number(decoded.duration.toFixed(1)); state.currentTime = 0;
+      const txt = $('lyricsBox').value.trim();
+      if (txt) state.cues = autoSyncLyricsWithAudio(decoded, txt, state.trimStart, state.trimEnd);
+      drawWaveform(); syncUI(); showToast('Loaded ' + file.name);
+    } catch (e) { showToast('Could not decode audio. Try MP3, WAV, M4A, or OGG.'); }
+  }
+  function addImages(fileList) {
+    Array.from(fileList || []).filter((f) => f.type.startsWith('image/')).forEach((file) => {
+      const url = URL.createObjectURL(file), img = new Image();
+      img.onload = () => { state.images.unshift({ name: file.name, url, img }); state.useImageBg = true; $('useImgToggle').checked = true; renderImageThumbs(); showToast('Added photo: ' + file.name); };
+      img.src = url;
+    });
+  }
+  function initBuiltinArtworks() {
+    const kinds = CFG.defaultArtKind === 'neon-portrait' ? ['neon-portrait', 'couple-sunset', 'pastel-dusk'] : ['couple-sunset', 'neon-portrait', 'pastel-dusk'];
+    state.images = kinds.map((k, idx) => { const art = createBuiltinArtCanvas(k, idx); return { name: k, url: art.toDataURL('image/png'), img: art }; });
+    renderImageThumbs();
+  }
+  function toggleTap(enable) {
+    state.tapMode = enable; $('tapHud').hidden = !enable;
+    if (enable) {
+      const txt = $('lyricsBox').value.trim(); if (txt) state.cues = distributePlainLines(txt, state.trimStart, state.trimEnd);
+      state.tapIndex = 0; state.tapHistory = []; state.currentTime = state.trimStart; startPlay(state.trimStart);
+      showToast('Tap Space or TAP LINE when each lyric starts!');
+    } else {
+      state.playbackRate = 1; document.querySelectorAll('.speed-btn').forEach((b) => b.classList.toggle('active', b.dataset.rate === '1'));
+      if (state.isPlaying) { stopPlay(); startPlay(state.currentTime); } renderCueList();
+    }
+    updateTransport();
+  }
+  function hitTap() {
+    if (!state.tapMode || state.tapIndex >= state.cues.length) return;
+    let nowT = state.currentTime;
+    if (state.isPlaying && audioCtx) nowT = Math.min(state.trimEnd, playStartOffset + (audioCtx.currentTime - playStartCtxTime) * state.playbackRate);
+    const i = state.tapIndex, t = Number(nowT.toFixed(2));
+    state.tapHistory.push({ i, ps: state.cues[i].start, pe: state.cues[i].end });
+    state.cues[i].start = t;
+    if (i > 0) state.cues[i - 1].end = Number(Math.max(state.cues[i - 1].start + 0.25, t).toFixed(2));
+    state.cues[i].end = i < state.cues.length - 1 ? Number(Math.min(state.trimEnd, t + 3).toFixed(2)) : Number(state.trimEnd.toFixed(2));
+    state.tapIndex++; renderCueList(); updateTransport();
+  }
+  async function downloadThisTemplateFile() {
+    const fname = CFG.slug + '.html';
+    try {
+      if (window.location.protocol.startsWith('http')) {
+        const res = await fetch(window.location.href, { cache: 'no-store' });
+        if (res.ok) { triggerHtmlDownload(await res.text(), fname); return; }
+      }
+    } catch (_) {}
+    const clone = document.documentElement.cloneNode(true);
+    ['presetGrid', 'cueList', 'cueMarkers', 'imgThumbs'].forEach((id) => { const n = clone.querySelector('#' + id); if (n) n.innerHTML = ''; });
+    const lyr = clone.querySelector('#lyricsBox'); if (lyr) lyr.textContent = CFG.defaultLyrics;
+    const vid = clone.querySelector('#exportedVideo'); if (vid) vid.removeAttribute('src');
+    const prog = clone.querySelector('#exportProgress'); if (prog) prog.setAttribute('hidden', '');
+    const resBox = clone.querySelector('#exportResult'); if (resBox) resBox.setAttribute('hidden', '');
+    const startB = clone.querySelector('#startExportBtn'); if (startB) startB.removeAttribute('hidden');
+    triggerHtmlDownload('<!DOCTYPE html>\n' + clone.outerHTML, fname);
+  }
+  function triggerHtmlDownload(html, filename) {
+    const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = filename; a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+    showToast('Downloaded standalone template: ' + filename);
+  }
+
+  $('downloadTemplateBtn').addEventListener('click', downloadThisTemplateFile);
+  $('playBtn').addEventListener('click', togglePlay);
+  $('scrubber').addEventListener('input', (e) => { const t = Number(e.target.value); state.currentTime = t; if (state.isPlaying) startPlay(t); else updateTransport(); });
+  $('volSlider').addEventListener('input', (e) => { state.volume = Number(e.target.value); if (gainNode) gainNode.gain.value = state.volume; });
+  $('pngBtn').addEventListener('click', () => { const a = document.createElement('a'); a.href = $('stageCanvas').toDataURL('image/png'); a.download = CFG.slug + '-' + state.presetId + '.png'; a.click(); showToast('Saved PNG frame!'); });
+  $('stageCanvas').addEventListener('click', () => { const idx = CFG.presets.findIndex((p) => p.id === state.presetId); state.presetId = CFG.presets[(idx + 1) % CFG.presets.length].id; syncUI(); showToast('Look: ' + getStyle().name); });
+  document.querySelectorAll('.aspect-btn').forEach((b) => b.addEventListener('click', () => { state.aspect = b.dataset.aspect; syncUI(); }));
+  $('audioInput').addEventListener('change', (e) => loadAudioFile(e.target.files[0]));
+  const dropZone = $('audioDrop');
+  ['dragenter', 'dragover'].forEach((ev) => dropZone.addEventListener(ev, (e) => { e.preventDefault(); dropZone.classList.add('dragover'); }));
+  ['dragleave', 'drop'].forEach((ev) => dropZone.addEventListener(ev, (e) => { e.preventDefault(); dropZone.classList.remove('dragover'); }));
+  dropZone.addEventListener('drop', (e) => { if (e.dataTransfer?.files?.[0]) loadAudioFile(e.dataTransfer.files[0]); });
+  $('demoBtn').addEventListener('click', () => { initDemoTrack(); startPlay(0); showToast('Demo beat active!'); });
+  $('trimStart').addEventListener('change', (e) => { state.trimStart = Math.max(0, Math.min(state.trimEnd - 1, Number(e.target.value) || 0)); drawWaveform(); syncUI(); });
+  $('trimEnd').addEventListener('change', (e) => { state.trimEnd = Math.min(state.duration, Math.max(state.trimStart + 1, Number(e.target.value) || state.duration)); drawWaveform(); syncUI(); });
+  document.querySelectorAll('.clip-btn').forEach((b) => b.addEventListener('click', () => {
+    document.querySelectorAll('.clip-btn').forEach((x) => x.classList.remove('active')); b.classList.add('active');
+    const clip = b.dataset.clip; state.trimEnd = clip === 'full' ? Number(state.duration.toFixed(1)) : Number(Math.min(state.duration, state.trimStart + Number(clip)).toFixed(1));
+    drawWaveform(); syncUI();
+  }));
+  $('imgInput').addEventListener('change', (e) => addImages(e.target.files));
+  $('useImgToggle').addEventListener('change', (e) => { state.useImageBg = e.target.checked; renderImageThumbs(); });
+  $('imgModeSelect').addEventListener('change', (e) => { state.imageMode = e.target.value; state.useImageBg = true; $('useImgToggle').checked = true; });
+  $('applyLyricsBtn').addEventListener('click', () => { state.cues = distributePlainLines($('lyricsBox').value, state.trimStart, state.trimEnd); renderCueList(); showToast('Applied ' + state.cues.length + ' lines'); });
+  $('splitLyricsBtn').addEventListener('click', () => { const ch = splitLongLinesIntoChunks($('lyricsBox').value, 3); $('lyricsBox').value = ch; state.cues = autoSyncLyricsWithAudio(state.audioBuffer, ch, state.trimStart, state.trimEnd); renderCueList(); showToast('Split into Reels chunks!'); });
+  $('beatSyncBtn').addEventListener('click', () => { const txt = $('lyricsBox').value.trim(); if (!txt) return showToast('Paste lyrics first!'); state.cues = autoSyncLyricsWithAudio(state.audioBuffer, txt, state.trimStart, state.trimEnd); renderCueList(); showToast('Synced lyrics to audio beats!'); });
+  $('srtInput').addEventListener('change', async (e) => { const f = e.target.files[0]; if (!f) return; const parsed = parseSubtitleFile(await f.text(), state.trimEnd); if (parsed.length) { state.cues = parsed; $('lyricsBox').value = cuesToText(parsed); renderCueList(); showToast('Imported ' + parsed.length + ' cues'); } });
+  $('exportSrtBtn').addEventListener('click', () => { const blob = new Blob([exportCuesToSrt(state.cues)], { type: 'text/plain;charset=utf-8' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = CFG.slug + '-lyrics.srt'; a.click(); showToast('Downloaded .SRT'); });
+  $('tapBtn').addEventListener('click', () => toggleTap(!state.tapMode));
+  $('tapHitBtn').addEventListener('click', hitTap);
+  $('tapUndoBtn').addEventListener('click', () => { const last = state.tapHistory.pop(); if (!last) return; state.cues[last.i].start = last.ps; state.cues[last.i].end = last.pe; state.tapIndex = last.i; renderCueList(); updateTransport(); });
+  $('tapDoneBtn').addEventListener('click', () => toggleTap(false));
+  document.querySelectorAll('.speed-btn').forEach((b) => b.addEventListener('click', () => { state.playbackRate = Number(b.dataset.rate); document.querySelectorAll('.speed-btn').forEach((x) => x.classList.toggle('active', x === b)); if (state.isPlaying) startPlay(state.currentTime); }));
+  $('overrideColors').addEventListener('change', (e) => { state.custom.overrideColors = e.target.checked; });
+  $('textColorIn').addEventListener('input', (e) => { state.custom.textColor = e.target.value; state.custom.overrideColors = true; $('overrideColors').checked = true; });
+  $('accentColorIn').addEventListener('input', (e) => { state.custom.accentColor = e.target.value; state.custom.overrideColors = true; $('overrideColors').checked = true; });
+  $('bgColorIn').addEventListener('input', (e) => { state.custom.bgColor = e.target.value; state.custom.overrideColors = true; $('overrideColors').checked = true; });
+  $('fontSelect').addEventListener('change', (e) => { state.custom.font = e.target.value; });
+  $('visSelect').addEventListener('change', (e) => { state.custom.visualizer = e.target.value; });
+  $('creditIn').addEventListener('input', (e) => { state.custom.creditTag = e.target.value; });
+  $('resetCustomBtn').addEventListener('click', () => { state.custom = { overrideColors: false, textColor: '#ffffff', accentColor: '#ff4f70', bgColor: '#0a090c', font: 'auto', fontScale: 1, beatIntensity: 1, visualizer: 'auto', creditTag: '' }; $('overrideColors').checked = false; $('fontSelect').value = 'auto'; $('visSelect').value = 'auto'; $('creditIn').value = ''; showToast('Custom overrides reset'); });
+  document.querySelectorAll('.res-btn').forEach((b) => b.addEventListener('click', () => { state.exportRes = Number(b.dataset.res); document.querySelectorAll('.res-btn').forEach((x) => x.classList.toggle('active', x === b)); syncUI(); }));
+  $('startExportBtn').addEventListener('click', async () => {
+    stopPlay(); if (state.lastExportUrl) { URL.revokeObjectURL(state.lastExportUrl); state.lastExportUrl = null; }
+    $('exportProgress').hidden = false; $('exportResult').hidden = true; $('startExportBtn').hidden = true; $('progFill').style.width = '0%'; $('progPct').textContent = '0%';
+    state.exportAbort = new AbortController(); const st = getStyle();
+    try {
+      const res = await exportLyricVideo({
+        audioBuffer: state.audioBuffer, trimStart: state.trimStart, trimEnd: state.trimEnd, cues: state.cues, style: st,
+        photoCfg: { images: state.images.map((i) => i.img), useImageBg: state.useImageBg, imageMode: state.imageMode, slideshowSec: 6 },
+        custom: state.custom, aspect: state.aspect, resolution: state.exportRes, monitorAudio: $('monAudioCheck').checked, signal: state.exportAbort.signal,
+        onProgress: (pct, el, rem) => { $('progFill').style.width = pct.toFixed(1) + '%'; $('progPct').textContent = Math.round(pct) + '%'; $('progEta').textContent = el.toFixed(1) + 's rendered · ' + rem.toFixed(1) + 's left'; }
+      });
+      state.lastExportUrl = res.url; $('exportProgress').hidden = true; $('exportResult').hidden = false; $('exportedVideo').src = res.url;
+      const dl = $('dlVideoLink'); dl.href = res.url; dl.download = CFG.slug + '-' + st.id + '-' + state.aspect.replace(':', 'x') + '.' + res.ext;
+      showToast('Export ready! (' + res.width + '×' + res.height + ')');
+    } catch (err) {
+      $('exportProgress').hidden = true; $('startExportBtn').hidden = false;
+      showToast(err.name === 'AbortError' ? 'Export cancelled' : ('Export failed: ' + (err.message || 'Browser encoder error')));
+    } finally { state.exportAbort = null; }
+  });
+  $('cancelExportBtn').addEventListener('click', () => { if (state.exportAbort) state.exportAbort.abort(); });
+  $('exportAgainBtn').addEventListener('click', () => { $('exportResult').hidden = true; $('startExportBtn').hidden = false; });
+  window.addEventListener('keydown', (e) => {
+    const t = (e.target?.tagName || '').toLowerCase(); if (t === 'input' || t === 'textarea' || t === 'select') return;
+    if (e.code === 'Space') { e.preventDefault(); if (state.tapMode) hitTap(); else togglePlay(); }
+  });
+
+  $('lyricsBox').value = CFG.defaultLyrics;
+  state.cues = distributePlainLines(CFG.defaultLyrics, 0, 24);
+  initBuiltinArtworks();
+  initDemoTrack();
+  syncUI();
+  rafId = requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

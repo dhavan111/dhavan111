@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Standalone HTML/Canvas Lyric Video Templates</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23FF4F70'/%3E%3Cpath d='M11 8.5L24 16L11 23.5V8.5Z' fill='white'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+Devanagari:wght@600;800&family=Permanent+Marker&family=Playfair+Display:ital,wght@0,700;1,700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg:#0A090C; --s1:#121015; --s2:#18161E; --t1:#F4F1EC; --t2:#CFCAD6; --muted:#928B9C; --pink:#FF4F70; --mint:#3BE899; --border:rgba(255,255,255,0.12); }
+    * { box-sizing: border-box; }
+    body { margin:0; background:var(--bg); color:var(--t1); font-family:'Inter',system-ui,sans-serif; }
+    .wrap { max-width:1260px; margin:0 auto; padding:28px 22px 64px; }
+    .hero { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:18px; padding-bottom:24px; border-bottom:1px solid var(--border); margin-bottom:28px; }
+    .eyebrow { font-family:'JetBrains Mono',monospace; font-size:0.74rem; color:var(--mint); letter-spacing:0.08em; margin:0 0 8px; }
+    h1 { font-family:'Bricolage Grotesque',sans-serif; font-size:clamp(1.75rem,3.6vw,2.75rem); margin:0 0 10px; line-height:1.1; }
+    .sub { color:var(--t2); max-width:740px; margin:0; font-size:0.95rem; }
+    .hero-actions { display:flex; gap:10px; flex-wrap:wrap; }
+    .btn-primary { padding:11px 20px; border-radius:999px; border:0; background:var(--pink); color:#fff; font-weight:700; font-size:0.88rem; cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; gap:7px; }
+    .btn-outline { padding:10px 18px; border-radius:999px; border:1px solid rgba(255,255,255,0.22); background:transparent; color:var(--t1); font-weight:600; font-size:0.86rem; cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; gap:7px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(340px, 1fr)); gap:18px; }
+    .card { background:var(--s1); border:1px solid var(--border); border-radius:18px; overflow:hidden; display:flex; flex-direction:column; transition:transform 0.18s ease, border-color 0.18s ease; }
+    .card:hover { transform:translateY(-3px); border-color:rgba(255,79,112,0.5); }
+    .preview-box { position:relative; aspect-ratio:16/9; background:#050507; overflow:hidden; cursor:pointer; }
+    .preview-box canvas { width:100%; height:100%; display:block; }
+    .badge { position:absolute; top:10px; left:10px; font-family:'JetBrains Mono',monospace; font-size:0.68rem; font-weight:700; padding:3px 9px; border-radius:999px; background:rgba(10,9,12,0.82); color:var(--mint); border:1px solid rgba(59,232,153,0.4); }
+    .aspect-tag { position:absolute; top:10px; right:10px; font-family:'JetBrains Mono',monospace; font-size:0.68rem; padding:3px 8px; border-radius:999px; background:rgba(10,9,12,0.82); color:#fff; border:1px solid rgba(255,255,255,0.2); }
+    .card-body { padding:16px; display:flex; flex-direction:column; flex:1; gap:10px; }
+    .card-body h2 { font-family:'Bricolage Grotesque',sans-serif; font-size:1.08rem; margin:0; }
+    .card-body p { margin:0; font-size:0.84rem; color:var(--muted); flex:1; }
+    .chips { display:flex; flex-wrap:wrap; gap:5px; }
+    .chip { font-size:0.72rem; padding:2px 8px; border-radius:999px; background:var(--s2); border:1px solid var(--border); color:var(--t2); }
+    .card-actions { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:4px; }
+    .toast { position:fixed; bottom:20px; left:50%; transform:translateX(-50%); background:#1E1B24; border:1px solid var(--pink); color:#fff; padding:9px 18px; border-radius:999px; font-size:0.85rem; z-index:99; }
+    [hidden] { display:none !important; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">100% FREE · 11 STANDALONE HTML/CANVAS TEMPLATES (64 PRESET LOOKS) · ZERO CREDITS</p>
+        <h1>Standalone Lyric Video Templates</h1>
+        <p class="sub">
+          Har template ek independent, self-contained <code>.html</code> file hai. Download karke seedhe browser me (offline ya online) open karein,
+          apna gaana, lyrics ya photo daalein aur <strong>720p HD / 1080p Full HD</strong> video free export karein.
+        </p>
+      </div>
+      <div class="hero-actions">
+        <button type="button" class="btn-primary" id="downloadZipBtn">⬇ Download All 11 Templates (.zip)</button>
+        <a href="../index.html" class="btn-outline">Open Full Studio App</a>
+      </div>
+    </header>
+
+    <section class="grid" id="cardsGrid"></section>
+  </div>
+  <div class="toast" id="hubToast" hidden></div>
+
+  <script>
+function createBuiltinArtCanvas(kind, seed = 0) {
+  const c = document.createElement('canvas');
+  c.width = 960;
+  c.height = 960;
+  const ctx = c.getContext('2d');
+  const w = c.width, h = c.height;
+
+  if (kind === 'couple-sunset') {
+    const sky = ctx.createLinearGradient(0, 0, 0, h);
+    sky.addColorStop(0, '#1B1035');
+    sky.addColorStop(0.45, '#9E2A5B');
+    sky.addColorStop(0.75, '#FF7B47');
+    sky.addColorStop(1, '#FFD27D');
+    ctx.fillStyle = sky;
+    ctx.fillRect(0, 0, w, h);
+
+    const sun = ctx.createRadialGradient(w * 0.5, h * 0.58, 12, w * 0.5, h * 0.58, w * 0.34);
+    sun.addColorStop(0, 'rgba(255,248,214,0.95)');
+    sun.addColorStop(0.4, 'rgba(255,180,92,0.55)');
+    sun.addColorStop(1, 'rgba(255,100,80,0)');
+    ctx.fillStyle = sun;
+    ctx.fillRect(0, 0, w, h);
+
+    ctx.fillStyle = '#1E1128';
+    ctx.beginPath();
+    ctx.moveTo(0, h * 0.72);
+    ctx.quadraticCurveTo(w * 0.25, h * 0.58, w * 0.52, h * 0.69);
+    ctx.quadraticCurveTo(w * 0.78, h * 0.8, w, h * 0.64);
+    ctx.lineTo(w, h); ctx.lineTo(0, h); ctx.closePath(); ctx.fill();
+
+    ctx.fillStyle = '#0D0714';
+    ctx.beginPath();
+    ctx.moveTo(0, h * 0.82);
+    ctx.quadraticCurveTo(w * 0.38, h * 0.72, w * 0.72, h * 0.83);
+    ctx.lineTo(w, h * 0.78); ctx.lineTo(w, h); ctx.lineTo(0, h); ctx.closePath(); ctx.fill();
+  } else if (kind === 'neon-portrait') {
+    const bg = ctx.createLinearGradient(0, 0, w, h);
+    bg.addColorStop(0, '#090717');
+    bg.addColorStop(0.5, '#2A0D3D');
+    bg.addColorStop(1, '#FF2E7E');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, w, h);
+
+    const aura = ctx.createRadialGradient(w * 0.5, h * 0.44, 20, w * 0.5, h * 0.44, w * 0.38);
+    aura.addColorStop(0, '#00F0FF');
+    aura.addColorStop(0.5, 'rgba(255,79,112,0.45)');
+    aura.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = aura;
+    ctx.fillRect(0, 0, w, h);
+
+    ctx.strokeStyle = 'rgba(255,255,255,0.7)';
+    ctx.lineWidth = 10;
+    ctx.beginPath();
+    ctx.arc(w * 0.5, h * 0.45, w * 0.25, 0, Math.PI * 2);
+    ctx.stroke();
+
+    ctx.fillStyle = '#0B0812';
+    ctx.beginPath();
+    ctx.arc(w * 0.5, h * 0.41, w * 0.11, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.ellipse(w * 0.5, h * 0.72, w * 0.22, h * 0.2, 0, Math.PI, Math.PI * 2);
+    ctx.lineTo(w * 0.72, h); ctx.lineTo(w * 0.28, h); ctx.closePath(); ctx.fill();
+  } else {
+    const bg = ctx.createLinearGradient(0, 0, w, h);
+    bg.addColorStop(0, '#0E243B');
+    bg.addColorStop(0.5, '#1D5C75');
+    bg.addColorStop(1, '#FFAE70');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = 'rgba(255,255,255,0.12)';
+    for (let i = 0; i < 6; i++) {
+      ctx.beginPath();
+      ctx.arc(w * (0.2 + i * 0.13), h * (0.35 + (i % 2) * 0.2), 70 + i * 18, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+  return c;
+}
+
+const ROUND_CAP = (ctx, x, y, w, h, r) => {
+  const rr = Math.min(r, w / 2, h / 2);
+  ctx.beginPath();
+  ctx.moveTo(x + rr, y);
+  ctx.arcTo(x + w, y, x + w, y + h, rr);
+  ctx.arcTo(x + w, y + h, x, y + h, rr);
+  ctx.arcTo(x, y + h, x, y, rr);
+  ctx.arcTo(x, y, x + w, y, rr);
+  ctx.closePath();
+};
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const easeOutBack = (t) => {
+  const x = clamp(t, 0, 1);
+  return 1 + 2.70158 * Math.pow(x - 1, 3) + 1.70158 * Math.pow(x - 1, 2);
+};
+const easeOutCubic = (t) => 1 - Math.pow(1 - clamp(t, 0, 1), 3);
+
+function isImageReady(img) {
+  if (!img) return false;
+  if (img instanceof HTMLCanvasElement) return img.width > 0 && img.height > 0;
+  return Boolean(img.complete && img.naturalWidth > 0);
+}
+function getImgDims(img) {
+  if (img instanceof HTMLCanvasElement) return { w: img.width, h: img.height };
+  return { w: img.naturalWidth || 1, h: img.naturalHeight || 1 };
+}
+function wrapTextLines(ctx, text, maxWidth) {
+  const clean = (text || '').trim();
+  if (!clean) return [''];
+  const words = clean.split(/\s+/);
+  const lines = [];
+  let line = words[0];
+  for (let i = 1; i < words.length; i++) {
+    const test = line + ' ' + words[i];
+    if (ctx.measureText(test).width <= maxWidth) line = test;
+    else { lines.push(line); line = words[i]; }
+  }
+  lines.push(line);
+  return lines;
+}
+function fitTextBlock(ctx, text, baseSize, maxWidth, fontFamily, weight = '800', italic = false) {
+  let size = baseSize;
+  const fullStack = fontFamily + ", 'Noto Sans Devanagari', sans-serif";
+  const prefix = (italic ? 'italic ' : '') + weight + ' ';
+  while (size > 16) {
+    ctx.font = prefix + Math.round(size) + 'px ' + fullStack;
+    const lines = wrapTextLines(ctx, text, maxWidth);
+    const widest = Math.max(...lines.map((l) => ctx.measureText(l).width), 0);
+    if (widest <= maxWidth && lines.length <= 3) return { size: Math.round(size), lines, fullFont: ctx.font };
+    size *= 0.88;
+  }
+  ctx.font = prefix + Math.round(size) + 'px ' + fullStack;
+  return { size: Math.round(size), lines: wrapTextLines(ctx, text, maxWidth), fullFont: ctx.font };
+}
+function drawCoverImage(ctx, img, w, h, zoom = 1, panX = 0, panY = 0, blurPx = 0, opacity = 1) {
+  if (!isImageReady(img)) return;
+  const d = getImgDims(img);
+  ctx.save();
+  ctx.globalAlpha = opacity;
+  if (blurPx > 0) ctx.filter = 'blur(' + blurPx + 'px)';
+  const imgRatio = d.w / d.h;
+  const boxRatio = w / h;
+  let drawW, drawH;
+  if (imgRatio > boxRatio) { drawH = h * zoom; drawW = drawH * imgRatio; }
+  else { drawW = w * zoom; drawH = drawW / imgRatio; }
+  ctx.drawImage(img, (w - drawW) / 2 + panX * w, (h - drawH) / 2 + panY * h, drawW, drawH);
+  ctx.restore();
+}
+function drawImageCoverRect(ctx, img, rx, ry, rw, rh, zoom = 1) {
+  if (!isImageReady(img)) return;
+  const d = getImgDims(img);
+  const imgRatio = d.w / d.h;
+  const boxRatio = rw / rh;
+  let drawW, drawH;
+  if (imgRatio > boxRatio) { drawH = rh * zoom; drawW = drawH * imgRatio; }
+  else { drawW = rw * zoom; drawH = drawW / imgRatio; }
+  ctx.drawImage(img, rx + (rw - drawW) / 2, ry + (rh - drawH) / 2, drawW, drawH);
+}
+function drawVisualizerOverlay(ctx, w, h, time, spectrum, mode, accent) {
+  if (!mode || mode === 'none') return;
+  ctx.save();
+  if (mode === 'bars') {
+    const bars = 36, gap = w * 0.008, totalW = w * 0.68, barW = (totalW - gap * (bars - 1)) / bars;
+    const startX = (w - totalW) / 2, baseY = h * 0.94;
+    ctx.fillStyle = accent;
+    for (let i = 0; i < bars; i++) {
+      const val = spectrum && spectrum.length ? spectrum[Math.floor((i / bars) * spectrum.length)] / 255 : 0.22 + 0.55 * Math.abs(Math.sin(time * 4.5 + i * 0.45));
+      const bh = Math.max(4, val * h * 0.085);
+      ctx.globalAlpha = 0.35 + val * 0.5;
+      ROUND_CAP(ctx, startX + i * (barW + gap), baseY - bh, barW, bh, barW / 2);
+      ctx.fill();
+    }
+  } else if (mode === 'wave') {
+    ctx.strokeStyle = accent; ctx.lineWidth = Math.max(2, h * 0.005); ctx.globalAlpha = 0.65;
+    ctx.beginPath();
+    const pts = 72;
+    for (let i = 0; i <= pts; i++) {
+      const pct = i / pts, x = w * 0.1 + pct * w * 0.8;
+      const sVal = spectrum && spectrum.length ? (spectrum[Math.floor(pct * (spectrum.length - 1))] - 128) / 128 : Math.sin(time * 5 + i * 0.35) * 0.6;
+      const y = h * 0.88 + sVal * Math.sin(pct * Math.PI) * h * 0.045;
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+  } else if (mode === 'ring') {
+    const r = Math.min(w, h) * 0.34;
+    ctx.translate(w / 2, h / 2); ctx.strokeStyle = accent; ctx.lineWidth = Math.max(2, Math.min(w, h) * 0.005); ctx.globalAlpha = 0.34;
+    ctx.beginPath();
+    for (let i = 0; i <= 64; i++) {
+      const ang = (i / 64) * Math.PI * 2;
+      const val = spectrum && spectrum.length ? spectrum[i % spectrum.length] / 255 : 0.3 + 0.4 * Math.sin(time * 4 + i * 0.6);
+      const rad = r + val * Math.min(w, h) * 0.055;
+      if (i === 0) ctx.moveTo(Math.cos(ang) * rad, Math.sin(ang) * rad);
+      else ctx.lineTo(Math.cos(ang) * rad, Math.sin(ang) * rad);
+    }
+    ctx.closePath(); ctx.stroke();
+  } else if (mode === 'particles') {
+    ctx.fillStyle = accent;
+    for (let i = 0; i < 24; i++) {
+      const seed = i * 19.37;
+      const px = ((Math.sin(seed + time * 0.32) * 0.5 + 0.5) * 0.92 + 0.04) * w;
+      const py = (((1 - ((time * 0.08 + i * 0.13) % 1))) * 0.9 + 0.05) * h;
+      const rad = (1.5 + (i % 4) * 1.1) * (w / 900);
+      ctx.globalAlpha = 0.22 + 0.38 * Math.abs(Math.sin(time * 2 + seed));
+      ctx.beginPath(); ctx.arc(px, py, Math.max(1.5, rad), 0, Math.PI * 2); ctx.fill();
+    }
+  }
+  ctx.restore();
+}
+
+function renderLyricFrame(ctx, w, h, st) {
+  const { style, time = 0, cue = null, nextCue = null, prevCue = null, beat = 0.3, spectrum = null, photoCfg = null, custom = {} } = st;
+  const lineText = cue ? cue.text : (style.sampleWord || 'TU MIL JAAE');
+  const lineAge = Math.max(0, time - (cue ? cue.start : 0));
+  const useCustom = Boolean(custom.overrideColors);
+  const bg = useCustom ? custom.bgColor : style.bg;
+  const bg2 = style.bg2 && !useCustom ? style.bg2 : bg;
+  const accent = useCustom ? custom.accentColor : style.accent;
+  const textColor = useCustom ? custom.textColor : style.text;
+  const font = custom.font && custom.font !== 'auto' ? custom.font : style.font;
+  const fontScale = custom.fontScale || 1;
+  const energy = beat * (custom.beatIntensity ?? 1);
+  const visMode = custom.visualizer && custom.visualizer !== 'auto' ? custom.visualizer : style.visualizer;
+
+  ctx.save();
+  ctx.clearRect(0, 0, w, h);
+
+  const baseGrad = ctx.createLinearGradient(0, 0, w, h);
+  baseGrad.addColorStop(0, bg);
+  baseGrad.addColorStop(1, bg2);
+  ctx.fillStyle = baseGrad;
+  ctx.fillRect(0, 0, w, h);
+
+  const imgs = (photoCfg && photoCfg.images) || [];
+  const shouldShowPhoto = Boolean((photoCfg && photoCfg.useImageBg) || style.usesPhotoCard) && imgs.length > 0;
+  let activeImg = null;
+  let hasFullPhotoBackdrop = false;
+  if (shouldShowPhoto) {
+    activeImg = imgs[Math.floor(time / Math.max(2, (photoCfg && photoCfg.slideshowSec) || 6)) % imgs.length];
+    const mode = photoCfg && photoCfg.imageMode && photoCfg.imageMode !== 'auto'
+      ? photoCfg.imageMode
+      : (style.variant.startsWith('photo-') ? style.variant.replace('photo-', '') : (style.usesPhotoCard ? 'card-only' : 'backdrop'));
+
+    if (mode === 'backdrop' || mode === 'depth-layer' || mode === 'behind-text') {
+      drawCoverImage(ctx, activeImg, w, h, 1.05 + 0.04 * Math.sin(time * 0.45) + energy * 0.025, Math.sin(time * 0.25) * 0.015, 0, 0, 0.92);
+      ctx.fillStyle = 'rgba(10,9,12,0.3)';
+      ctx.fillRect(0, 0, w, h);
+      hasFullPhotoBackdrop = true;
+    } else if (mode === 'ken-burns' || mode === 'cinema-sub') {
+      const cyc = (time % 10) / 10;
+      drawCoverImage(ctx, activeImg, w, h, 1.05 + cyc * 0.16, (cyc - 0.5) * -0.05, -0.01, 0, 0.95);
+      ctx.fillStyle = 'rgba(8,8,12,0.28)';
+      ctx.fillRect(0, 0, w, h);
+      hasFullPhotoBackdrop = true;
+    } else if (mode === 'beat-pulse') {
+      drawCoverImage(ctx, activeImg, w, h, 1.06 + energy * 0.12, 0, 0, 0, 0.95);
+      ctx.fillStyle = 'rgba(10,9,12,0.28)';
+      ctx.fillRect(0, 0, w, h);
+      hasFullPhotoBackdrop = true;
+    } else if (mode !== 'card-only') {
+      drawCoverImage(ctx, activeImg, w, h, 1.15, 0, 0, 14, 0.45);
+      ctx.fillStyle = 'rgba(10,9,12,0.45)';
+      ctx.fillRect(0, 0, w, h);
+    }
+  }
+
+  const minDim = Math.min(w, h);
+  const baseFontSize = minDim * 0.14 * fontScale;
+  const maxTextW = w * 0.84;
+  const v = style.variant;
+
+  // ==================== 1. FLARE ====================
+  if (v.startsWith('flare-')) {
+    if (!hasFullPhotoBackdrop) {
+      if (v === 'flare-aditya') {
+        const orb = ctx.createRadialGradient(w * (0.5 + 0.2 * Math.sin(time)), h * 0.35, 10, w * 0.5, h * 0.4, minDim * 0.8);
+        orb.addColorStop(0, 'rgba(255, 65, 210, 0.72)'); orb.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = orb; ctx.fillRect(0, 0, w, h);
+      } else if (v === 'flare-flash' || v === 'flare-voltage') {
+        const flashA = Math.max(0, Math.sin(time * 8)) * energy * 0.28;
+        ctx.fillStyle = 'rgba(0, 240, 255, ' + flashA + ')'; ctx.fillRect(0, 0, w, h);
+        ctx.strokeStyle = accent; ctx.lineWidth = Math.max(2, minDim * 0.006); ctx.globalAlpha = 0.7;
+        for (let b = 0; b < 2; b++) {
+          ctx.beginPath();
+          let lx = 0, ly = (b === 0 ? h * 0.18 : h * 0.82); ctx.moveTo(lx, ly);
+          for (let s = 1; s <= 10; s++) {
+            lx = (s / 10) * w; ly = (b === 0 ? h * 0.18 : h * 0.82) + Math.sin(time * 24 + s * 2.3 + b) * minDim * 0.05;
+            ctx.lineTo(lx, ly);
+          }
+          ctx.stroke();
+        }
+        ctx.globalAlpha = 1;
+      } else if (v === 'flare-noor' || v === 'flare-ujala' || v === 'flare-prakash') {
+        ctx.save();
+        ctx.translate(w * 0.5, v === 'flare-prakash' ? h * 0.5 : h * 0.05);
+        for (let r = 0; r < 8; r++) {
+          ctx.save(); ctx.rotate((r / 8) * Math.PI * 2 + time * 0.22);
+          const rg = ctx.createLinearGradient(0, 0, w, 0);
+          rg.addColorStop(0, accent); rg.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.globalAlpha = 0.14 + energy * 0.08; ctx.fillStyle = rg;
+          ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(w * 1.2, -minDim * 0.09); ctx.lineTo(w * 1.2, minDim * 0.09); ctx.closePath(); ctx.fill();
+          ctx.restore();
+        }
+        ctx.restore();
+      } else if (v === 'flare-supernova') {
+        for (let r = 0; r < 4; r++) {
+          const prog = ((time * 0.65 + r * 0.25) % 1);
+          ctx.strokeStyle = accent; ctx.lineWidth = Math.max(2, minDim * 0.008 * (1 - prog)); ctx.globalAlpha = (1 - prog) * 0.55;
+          ctx.beginPath(); ctx.arc(w / 2, h / 2, prog * Math.max(w, h) * 0.65, 0, Math.PI * 2); ctx.stroke();
+        }
+        ctx.globalAlpha = 1;
+      } else if (v === 'flare-ignite') {
+        const fg = ctx.createRadialGradient(w / 2, h * 0.85, 10, w / 2, h * 0.75, minDim * 0.9);
+        fg.addColorStop(0, 'rgba(255, 110, 20, 0.72)'); fg.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = fg; ctx.fillRect(0, 0, w, h);
+      }
+    }
+    const { size, lines } = fitTextBlock(ctx, lineText.toUpperCase(), baseFontSize * 1.1, maxTextW, font, '800');
+    const pop = easeOutBack(lineAge * 3);
+    ctx.save(); ctx.translate(w / 2, h / 2);
+    ctx.scale(0.84 + 0.16 * pop + energy * 0.055, 0.84 + 0.16 * pop + energy * 0.055);
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    if (v === 'flare-ujala') {
+      const pw = Math.min(w * 0.86, Math.max(w * 0.48, Math.max(...lines.map((l) => ctx.measureText(l).width)) + size * 1.2));
+      const ph = lines.length * size * 1.16 + size * 0.6;
+      ctx.fillStyle = 'rgba(255,255,255,0.92)'; ROUND_CAP(ctx, -pw / 2, -ph / 2, pw, ph, ph / 2); ctx.fill();
+    }
+    lines.forEach((ln, i) => {
+      const ly = (i - (lines.length - 1) / 2) * size * 1.1;
+      if (v === 'flare-aditya' || v === 'flare-ignite') {
+        for (let d = 10; d >= 1; d--) { ctx.fillStyle = v === 'flare-aditya' ? '#092B0E' : '#4A0E04'; ctx.fillText(ln, d * minDim * 0.0028, ly + d * minDim * 0.0038); }
+        ctx.lineWidth = Math.max(2, size * 0.05); ctx.strokeStyle = '#08070B'; ctx.strokeText(ln, 0, ly);
+      } else if (v === 'flare-prakash' || v === 'flare-flash') {
+        ctx.fillStyle = '#00F0FF'; ctx.fillText(ln, -size * 0.05, ly);
+        ctx.fillStyle = '#FF2E7E'; ctx.fillText(ln, size * 0.05, ly);
+      }
+      ctx.shadowColor = accent; ctx.shadowBlur = v === 'flare-ujala' ? 0 : 24 + energy * 20;
+      ctx.fillStyle = textColor; ctx.fillText(ln, 0, ly);
+    });
+    ctx.restore();
+
+  // ==================== 2. 3D TYPOGRAPHY ====================
+  } else if (v.startsWith('3d-')) {
+    if (v === '3d-luca' && !hasFullPhotoBackdrop) {
+      ctx.save(); ctx.strokeStyle = 'rgba(46, 232, 200, 0.18)'; ctx.lineWidth = 1.5;
+      const horizonY = h * 0.52;
+      for (let i = -8; i <= 8; i++) { ctx.beginPath(); ctx.moveTo(w / 2 + i * w * 0.04, horizonY); ctx.lineTo(w / 2 + i * w * 0.22, h); ctx.stroke(); }
+      for (let r = 0; r < 7; r++) {
+        const py = horizonY + Math.pow(((r + (time * 0.8) % 1) / 7), 1.8) * (h - horizonY);
+        ctx.beginPath(); ctx.moveTo(0, py); ctx.lineTo(w, py); ctx.stroke();
+      }
+      ctx.restore();
+    } else if (v === '3d-rohan' && !hasFullPhotoBackdrop) {
+      const sp = ctx.createRadialGradient(w / 2, h * 0.45, 10, w / 2, h * 0.5, minDim * 0.65);
+      sp.addColorStop(0, 'rgba(247, 201, 72, 0.28)'); sp.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = sp; ctx.fillRect(0, 0, w, h);
+    }
+    if (v === '3d-echo' || v === '3d-cascade') {
+      const { size, lines } = fitTextBlock(ctx, v === '3d-cascade' ? lineText : lineText.toUpperCase(), baseFontSize * 0.94, maxTextW, font, '800', v === '3d-cascade');
+      ctx.save(); ctx.translate(w / 2, h / 2);
+      ctx.rotate(v === '3d-cascade' ? -0.05 : Math.sin(time * 0.8) * 0.02);
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      [-2.1, -1.05, 1.05, 2.1].forEach((off) => {
+        ctx.globalAlpha = Math.max(0.08, 0.38 - Math.abs(off) * 0.12); ctx.fillStyle = accent;
+        const sc = 1 - Math.abs(off) * 0.07;
+        ctx.font = (v === '3d-cascade' ? 'italic ' : '') + '800 ' + Math.round(size * sc) + "px " + font + ", 'Noto Sans Devanagari', sans-serif";
+        lines.forEach((ln, i) => ctx.fillText(ln, 0, off * size * 1.04 + (i - (lines.length - 1) / 2) * size * 1.02));
+      });
+      ctx.globalAlpha = 1; ctx.shadowColor = accent; ctx.shadowBlur = 22 + energy * 18; ctx.fillStyle = textColor;
+      ctx.font = (v === '3d-cascade' ? 'italic ' : '') + '800 ' + size + "px " + font + ", 'Noto Sans Devanagari', sans-serif";
+      lines.forEach((ln, i) => ctx.fillText(ln, 0, (i - (lines.length - 1) / 2) * size * 1.05));
+      ctx.restore();
+    } else {
+      const layers = v === '3d-monument' ? 18 : 14;
+      const { size, lines } = fitTextBlock(ctx, lineText.toUpperCase(), baseFontSize * 1.04, maxTextW, font, '800');
+      const pop = easeOutBack(lineAge * 2.5);
+      ctx.save(); ctx.translate(w / 2, h / 2 + Math.sin(time * 2) * minDim * 0.016);
+      ctx.rotate(Math.sin(time * 1.1) * 0.03);
+      ctx.scale(0.84 + 0.16 * pop + energy * 0.045, 0.84 + 0.16 * pop + energy * 0.045);
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      lines.forEach((ln, i) => {
+        const ly = (i - (lines.length - 1) / 2) * size * 1.1;
+        for (let d = layers; d >= 1; d--) {
+          ctx.fillStyle = accent; ctx.globalAlpha = 0.09 + (1 - d / layers) * 0.25;
+          ctx.fillText(ln, d * minDim * 0.0023, ly + d * minDim * 0.0034);
+        }
+        ctx.globalAlpha = 1; ctx.shadowColor = accent; ctx.shadowBlur = 20 + energy * 20;
+        ctx.fillStyle = textColor; ctx.fillText(ln, 0, ly);
+      });
+      ctx.restore();
+    }
+
+  // ==================== 3. 3D LIGHT ====================
+  } else if (v.startsWith('light-')) {
+    if (!hasFullPhotoBackdrop) {
+      ctx.save();
+      for (let s = 0; s < 32; s++) {
+        const sx = ((s * 0.371) % 1) * w, sy = ((s * 0.619) % 0.62) * h;
+        ctx.globalAlpha = 0.25 + 0.55 * Math.abs(Math.sin(time * 2 + s)); ctx.fillStyle = '#FFFFFF';
+        ctx.beginPath(); ctx.arc(sx, sy, 1.2 + (s % 3) * 0.8, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.restore();
+      if (v === 'light-aurora') {
+        ctx.save();
+        for (let a = 0; a < 3; a++) {
+          const ag = ctx.createLinearGradient(0, h * 0.1, 0, h * 0.55);
+          ag.addColorStop(0, 'rgba(0,0,0,0)'); ag.addColorStop(0.5, accent); ag.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.globalAlpha = 0.24; ctx.fillStyle = ag; ctx.beginPath(); ctx.moveTo(0, h * 0.45);
+          for (let x = 0; x <= w; x += w / 16) ctx.lineTo(x, h * (0.22 + a * 0.06) + Math.sin(x * 0.008 + time * (0.7 + a * 0.2) + a) * h * 0.09);
+          ctx.lineTo(w, h * 0.6); ctx.lineTo(0, h * 0.6); ctx.closePath(); ctx.fill();
+        }
+        ctx.restore();
+      } else if (v === 'light-bokeh') {
+        for (let i = 0; i < 10; i++) {
+          const bx = ((i * 0.16 + time * 0.025) % 1.15 - 0.08) * w;
+          const by = (0.15 + 0.55 * Math.abs(Math.sin(i * 1.9 + time * 0.22))) * h;
+          const br = minDim * (0.07 + (i % 3) * 0.035 + energy * 0.02);
+          const g = ctx.createRadialGradient(bx, by, 2, bx, by, br);
+          g.addColorStop(0, accent); g.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.globalAlpha = 0.26; ctx.fillStyle = g; ctx.beginPath(); ctx.arc(bx, by, br, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+      }
+      for (let layer = 0; layer < 3; layer++) {
+        ctx.fillStyle = layer === 0 ? 'rgba(18,12,32,0.45)' : (layer === 1 ? 'rgba(12,8,24,0.72)' : 'rgba(6,4,12,0.94)');
+        ctx.beginPath(); ctx.moveTo(0, h);
+        const baseY = h * (0.64 + layer * 0.09);
+        for (let x = 0; x <= w; x += w / 24) ctx.lineTo(x, baseY + Math.sin(x * 0.006 + time * (0.15 + layer * 0.1) + layer * 2.1) * h * 0.05);
+        ctx.lineTo(w, h); ctx.closePath(); ctx.fill();
+      }
+    }
+    if (isImageReady(activeImg) && (photoCfg?.useImageBg ?? true)) {
+      const cw = Math.min(w * 0.64, minDim * 0.6), ch = Math.min(h * 0.38, cw * 0.92);
+      const cx = (w - cw) / 2, cy = h * 0.23 + Math.sin(time * 1.4) * minDim * 0.01;
+      ctx.save(); ctx.shadowColor = accent; ctx.shadowBlur = 32 + energy * 18;
+      ROUND_CAP(ctx, cx, cy, cw, ch, 22); ctx.clip();
+      drawImageCoverRect(ctx, activeImg, cx, cy, cw, ch, 1.05 + energy * 0.04); ctx.restore();
+      ctx.strokeStyle = 'rgba(255,255,255,0.34)'; ctx.lineWidth = 2.5;
+      ROUND_CAP(ctx, cx, cy, cw, ch, 22); ctx.stroke();
+    }
+    const { size, lines } = fitTextBlock(ctx, lineText, baseFontSize * 0.92, maxTextW, font, '800');
+    const textY = isImageReady(activeImg) && (photoCfg?.useImageBg ?? true) ? h * 0.77 : h * 0.48;
+    ctx.save(); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.globalAlpha = easeOutCubic(lineAge * 2.2); ctx.shadowColor = accent; ctx.shadowBlur = 24 + energy * 16;
+    ctx.fillStyle = textColor;
+    lines.forEach((ln, i) => ctx.fillText(ln, w / 2, textY + (i - (lines.length - 1) / 2) * size * 1.12));
+    ctx.restore();
+
+  // ==================== 4. KINETIC ====================
+  } else if (v.startsWith('kinetic-')) {
+    const { size, lines } = fitTextBlock(ctx, lineText, baseFontSize * 1.06, maxTextW, font, '800');
+    if (v === 'kinetic-elevator') {
+      ctx.save(); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      if (prevCue) { ctx.globalAlpha = 0.28; ctx.font = '700 ' + Math.round(size * 0.56) + "px " + font + ", 'Noto Sans Devanagari', sans-serif"; ctx.fillStyle = textColor; ctx.fillText(prevCue.text, w / 2, h * 0.24); }
+      ctx.globalAlpha = 1; ctx.fillStyle = accent; ctx.font = '800 ' + size + "px " + font + ", 'Noto Sans Devanagari', sans-serif";
+      lines.forEach((ln, i) => ctx.fillText(ln, w / 2, h / 2 + (i - (lines.length - 1) / 2) * size * 1.1));
+      if (nextCue) { ctx.globalAlpha = 0.34; ctx.font = '600 ' + Math.round(size * 0.56) + "px " + font + ", 'Noto Sans Devanagari', sans-serif"; ctx.fillStyle = textColor; ctx.fillText(nextCue.text, w / 2, h * 0.76); }
+      ctx.restore();
+    } else if (v === 'kinetic-cascade') {
+      const words = lineText.trim().split(/\s+/);
+      ctx.save(); ctx.translate(w / 2, h / 2); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.font = '800 ' + size + "px " + font + ", 'Noto Sans Devanagari', sans-serif";
+      words.forEach((wd, idx) => {
+        const wProg = easeOutBack((lineAge - idx * 0.14) * 3.5);
+        if (wProg <= 0.02) return;
+        const wy = (idx - (words.length - 1) / 2) * size * 1.05;
+        ctx.save(); ctx.translate(0, wy); ctx.scale(0.6 + 0.4 * wProg, 0.6 + 0.4 * wProg);
+        ctx.globalAlpha = clamp(wProg, 0, 1);
+        ctx.fillStyle = idx % 2 === 0 ? textColor : accent;
+        ctx.fillText(wd.toUpperCase(), 0, 0);
+        ctx.restore();
+      });
+      ctx.restore();
+    } else {
+      const slam = easeOutBack(lineAge * 3.5);
+      ctx.save(); ctx.translate(w / 2, h / 2);
+      ctx.scale((1.35 - 0.35 * slam) + energy * 0.06, (1.35 - 0.35 * slam) + energy * 0.06);
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      if (v === 'kinetic-marquee') {
+        ctx.font = '700 ' + Math.round(minDim * 0.05) + "px " + font + ", 'Noto Sans Devanagari', sans-serif";
+        ctx.fillStyle = 'rgba(255,255,255,0.12)'; const off = (time * 95) % w;
+        ctx.fillText(lineText + '  •  ' + lineText + '  •  ' + lineText, -w / 2 + off, -h * 0.34);
+        ctx.fillText(lineText + '  •  ' + lineText + '  •  ' + lineText, w / 2 - off, h * 0.34);
+      }
+      ctx.font = '800 ' + size + "px " + font + ", 'Noto Sans Devanagari', sans-serif";
+      lines.forEach((ln, i) => {
+        const ly = (i - (lines.length - 1) / 2) * size * 1.12;
+        if (v === 'kinetic-wipe') {
+          const bw = ctx.measureText(ln).width + size * 0.7;
+          ctx.fillStyle = accent; ROUND_CAP(ctx, -bw / 2, ly - size * 0.62, bw * easeOutCubic(lineAge * 4), size * 1.24, size * 0.16); ctx.fill();
+          ctx.fillStyle = '#FFFFFF';
+        } else if (v === 'kinetic-pear') { ctx.fillStyle = i % 2 === 0 ? accent : textColor; }
+        else { ctx.fillStyle = textColor; }
+        ctx.fillText(ln, 0, ly);
+      });
+      ctx.restore();
+    }
+
+  // ==================== 5. GRAPHIC ====================
+  } else if (v.startsWith('graphic-')) {
+    if (!hasFullPhotoBackdrop) {
+      if (v === 'graphic-kai') {
+        ctx.fillStyle = '#00C48C';
+        ctx.beginPath(); ctx.moveTo(w * 0.58, 0); ctx.lineTo(w, 0); ctx.lineTo(w, h); ctx.lineTo(w * 0.32, h); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = 'rgba(232,255,82,0.22)';
+        for (let gx = 0; gx < 6; gx++) for (let gy = 0; gy < 4; gy++) { ctx.beginPath(); ctx.arc(w * (0.1 + gx * 0.08), h * (0.15 + gy * 0.22), minDim * 0.02, 0, Math.PI * 2); ctx.fill(); }
+      } else if (v === 'graphic-ivy') {
+        ctx.fillStyle = '#FFFFFF';
+        ctx.beginPath(); ctx.moveTo(w * 0.64, 0); ctx.lineTo(w, 0); ctx.lineTo(w, h); ctx.lineTo(w * 0.25, h); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = '#00D9FF';
+        ctx.beginPath(); ctx.moveTo(w * 0.4, h * 0.72); ctx.lineTo(w * 0.49, h * 0.51); ctx.lineTo(w * 0.58, h * 0.69); ctx.closePath(); ctx.fill();
+      } else if (v === 'graphic-uma') {
+        ctx.fillStyle = '#14FB34'; ctx.fillRect(0, 0, w, h);
+        ctx.save(); ctx.translate(w / 2, h / 2); ctx.rotate(-0.32 + Math.sin(time * 1.2) * 0.02);
+        ctx.fillStyle = '#0E0E12'; ctx.fillRect(-w * 0.9, -minDim * 0.16, w * 1.8, minDim * 0.32); ctx.restore();
+      } else if (v === 'graphic-amara') {
+        ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, w, h); ctx.fillStyle = 'rgba(222,210,240,0.4)';
+        for (let i = 0; i < 10; i++) {
+          const bh = h * (0.28 + 0.25 * Math.abs(Math.sin(i * 1.1 + time * 1.4)));
+          ROUND_CAP(ctx, (i + 0.2) * (w / 10), -minDim * 0.04, w / 14, bh, w / 28); ctx.fill();
+        }
+      } else if (v === 'graphic-bruno') {
+        ctx.fillStyle = '#2AE858'; ctx.fillRect(0, 0, w, h); ctx.strokeStyle = 'rgba(255,255,255,0.65)'; ctx.lineWidth = Math.max(2, minDim * 0.01);
+        [[0.18, 0.24, 0.22], [0.82, 0.26, 0.24], [0.25, 0.78, 0.22], [0.78, 0.76, 0.2]].forEach(([wx, wy, wr]) => { ctx.beginPath(); ctx.arc(wx * w, wy * h, wr * minDim, 0, Math.PI * 2); ctx.stroke(); });
+      } else if (v === 'graphic-liv') {
+        ctx.save(); ctx.translate(w / 2, h / 2); ctx.rotate(-0.18);
+        ctx.strokeStyle = '#9D13A8'; ctx.lineWidth = minDim * 0.045; ROUND_CAP(ctx, -w * 0.4, -h * 0.36, w * 0.8, h * 0.72, h * 0.36); ctx.stroke();
+        ctx.fillStyle = 'rgba(157,19,168,0.72)'; ROUND_CAP(ctx, -w * 0.33, -h * 0.27, w * 0.66, h * 0.54, h * 0.27); ctx.fill(); ctx.restore();
+      } else if (v === 'graphic-maeve') {
+        ctx.fillStyle = '#121216'; ctx.fillRect(0, 0, w, h); ctx.fillStyle = '#EEFF00';
+        ctx.beginPath(); ctx.moveTo(w * 0.16, h); ctx.lineTo(w * 0.65, 0); ctx.lineTo(w, 0); ctx.lineTo(w, h); ctx.closePath(); ctx.fill();
+        ctx.save(); ctx.translate(w / 2, h * 0.55); ctx.rotate(-0.14); ctx.fillStyle = '#121216'; ctx.fillRect(-w * 0.46, -h * 0.24, w * 0.92, h * 0.44); ctx.restore();
+      } else if (v === 'graphic-arya') {
+        ctx.fillStyle = '#E82128'; ctx.fillRect(0, 0, w, h);
+        ctx.save(); ctx.translate(w / 2, h * 0.52); ctx.rotate(-0.08); ctx.fillStyle = '#FFFFFF';
+        ctx.beginPath(); ctx.moveTo(-w * 0.42, -h * 0.24); ctx.quadraticCurveTo(0, -h * 0.04, w * 0.42, -h * 0.22);
+        ctx.lineTo(w * 0.36, h * 0.24); ctx.quadraticCurveTo(0, h * 0.36, -w * 0.36, h * 0.22); ctx.closePath(); ctx.fill(); ctx.restore();
+      }
+    }
+    const { size, lines } = fitTextBlock(ctx, v === 'graphic-uma' || v === 'graphic-arya' ? lineText.toLowerCase() : lineText.toUpperCase(), baseFontSize * 0.95, maxTextW * 0.85, font, '800');
+    const pop = easeOutBack(lineAge * 2.8);
+    ctx.save(); ctx.translate(w / 2, h / 2);
+    ctx.rotate(v === 'graphic-ivy' || v === 'graphic-liv' ? -0.16 : (v === 'graphic-uma' ? -0.32 : 0));
+    ctx.scale(0.86 + 0.14 * pop + energy * 0.04, 0.86 + 0.14 * pop + energy * 0.04);
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    if (v === 'graphic-ivy' || v === 'graphic-bruno' || v === 'graphic-kai') {
+      const pw = Math.min(w * 0.8, Math.max(w * 0.4, Math.max(...lines.map((l) => ctx.measureText(l).width)) + size * 1.2));
+      const ph = lines.length * size * 1.15 + size * 0.6;
+      ctx.fillStyle = v === 'graphic-ivy' ? 'rgba(248,248,255,0.92)' : (v === 'graphic-kai' ? '#E8FF52' : 'rgba(20,26,22,0.86)');
+      ROUND_CAP(ctx, -pw / 2, -ph / 2, pw, ph, ph / 2); ctx.fill();
+    }
+    lines.forEach((ln, i) => {
+      const ly = (i - (lines.length - 1) / 2) * size * 1.1;
+      if (v === 'graphic-amara') {
+        for (let d = 8; d >= 1; d--) { ctx.fillStyle = 'rgba(98,70,118,0.14)'; ctx.fillText(ln, d * 2, ly + d * 3); }
+        const g = ctx.createLinearGradient(-w * 0.3, ly, w * 0.3, ly + size * 0.4);
+        g.addColorStop(0, '#9688E2'); g.addColorStop(0.5, '#DC7BB0'); g.addColorStop(1, '#F19290');
+        ctx.fillStyle = g;
+      } else { ctx.fillStyle = textColor; }
+      ctx.fillText(ln, 0, ly);
+    });
+    ctx.restore();
+
+  // ==================== 6. POP & COMIC ====================
+  } else if (v.startsWith('pop-') || v.startsWith('comic-')) {
+    if (!hasFullPhotoBackdrop && (v === 'pop-whoosh' || v === 'pop-starburst')) {
+      ctx.save(); ctx.translate(w / 2, h / 2); ctx.rotate(time * 0.22); ctx.fillStyle = 'rgba(255,255,255,0.22)';
+      for (let i = 0; i < 16; i++) {
+        ctx.rotate((Math.PI * 2) / 16); ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(w * 0.85, -minDim * 0.045); ctx.lineTo(w * 0.85, minDim * 0.045); ctx.closePath(); ctx.fill();
+      }
+      ctx.restore();
+    }
+    if (v === 'pop-zine' && !hasFullPhotoBackdrop) {
+      ctx.save(); ctx.translate(w / 2, h / 2); ctx.rotate(-0.04); ctx.fillStyle = '#FAF6EE';
+      ROUND_CAP(ctx, -w * 0.36, -h * 0.24, w * 0.72, h * 0.48, 8); ctx.fill();
+      ctx.fillStyle = '#FF4F70'; ctx.fillRect(-w * 0.14, -h * 0.28, w * 0.28, h * 0.07); ctx.restore();
+    }
+    const { size, lines } = fitTextBlock(ctx, lineText, baseFontSize * 1.04, maxTextW, font, '800');
+    const bounce = easeOutBack(lineAge * 3);
+    ctx.save(); ctx.translate(w / 2, h / 2); ctx.rotate(Math.sin(time * 2.4) * 0.035);
+    ctx.scale(0.84 + 0.16 * bounce + energy * 0.05, 0.84 + 0.16 * bounce + energy * 0.05);
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    lines.forEach((ln, i) => {
+      const ly = (i - (lines.length - 1) / 2) * size * 1.15;
+      if (v === 'pop-risograph') {
+        const sh = size * 0.065 + energy * size * 0.05;
+        ctx.fillStyle = '#00E5FF'; ctx.fillText(ln, -sh, ly - sh * 0.5);
+        ctx.fillStyle = '#FF2A85'; ctx.fillText(ln, sh, ly + sh * 0.5);
+        ctx.fillStyle = '#111115'; ctx.fillText(ln, 0, ly);
+      } else if (v === 'comic-snowy' || v === 'comic-balloon' || v === 'comic-sticker') {
+        ctx.lineJoin = 'round'; ctx.strokeStyle = '#101424'; ctx.lineWidth = size * 0.24; ctx.strokeText(ln, 0, ly);
+        ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = size * 0.13; ctx.strokeText(ln, 0, ly);
+        ctx.fillStyle = v === 'comic-snowy' ? '#7CE8FF' : accent; ctx.fillText(ln, 0, ly);
+      } else if (v === 'comic-clay') {
+        ctx.shadowColor = 'rgba(0,0,0,0.45)'; ctx.shadowBlur = 16; ctx.shadowOffsetY = 8;
+        ctx.lineJoin = 'round'; ctx.strokeStyle = '#331D4F'; ctx.lineWidth = size * 0.16; ctx.strokeText(ln, 0, ly);
+        ctx.shadowBlur = 0; ctx.shadowOffsetY = 0; ctx.fillStyle = textColor; ctx.fillText(ln, 0, ly);
+      } else if (v === 'comic-toy') {
+        for (let d = 8; d >= 1; d--) { ctx.fillStyle = d % 2 === 0 ? '#FF3B5C' : '#08205E'; ctx.fillText(ln, d * 2.5, ly + d * 2.5); }
+        ctx.lineJoin = 'round'; ctx.strokeStyle = '#081845'; ctx.lineWidth = size * 0.1; ctx.strokeText(ln, 0, ly);
+        ctx.fillStyle = accent; ctx.fillText(ln, 0, ly);
+      } else {
+        ctx.fillStyle = '#111115'; ctx.fillText(ln, size * 0.08, ly + size * 0.09);
+        ctx.lineJoin = 'round'; ctx.strokeStyle = '#111115'; ctx.lineWidth = size * 0.11; ctx.strokeText(ln, 0, ly);
+        ctx.fillStyle = textColor; ctx.fillText(ln, 0, ly);
+      }
+    });
+    ctx.restore();
+
+  // ==================== 7. ACOUSTIC ====================
+  } else if (v === 'acoustic-strings') {
+    if (!hasFullPhotoBackdrop) {
+      ctx.save(); const holeR = minDim * 0.24;
+      const hg = ctx.createRadialGradient(w / 2, h / 2, 10, w / 2, h / 2, holeR * 1.2);
+      hg.addColorStop(0, 'rgba(0,0,0,0.65)'); hg.addColorStop(0.75, 'rgba(0,0,0,0.25)'); hg.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = hg; ctx.beginPath(); ctx.arc(w / 2, h / 2, holeR * 1.2, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = accent; ctx.globalAlpha = 0.22; ctx.lineWidth = minDim * 0.014;
+      ctx.beginPath(); ctx.arc(w / 2, h / 2, holeR, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
+    }
+    const topY = h * 0.28, stepY = (h * 0.44) / 5;
+    const pluck = Math.max(0.15, (1 - clamp(lineAge * 1.2, 0, 1)) * 0.95 + energy * 0.85);
+    ctx.save();
+    for (let s = 0; s < 6; s++) {
+      const sy = topY + s * stepY;
+      ctx.strokeStyle = accent; ctx.globalAlpha = 0.45 + (s === 2 ? 0.35 : 0); ctx.lineWidth = Math.max(1.4, minDim * 0.0026 * (1 + s * 0.16));
+      ctx.beginPath();
+      for (let x = 0; x <= w; x += w / 26) {
+        const wave = Math.sin((x / w) * Math.PI) * Math.sin(time * (28 - s * 2) + s) * minDim * 0.025 * pluck;
+        if (x === 0) ctx.moveTo(x, sy + wave); else ctx.lineTo(x, sy + wave);
+      }
+      ctx.stroke();
+    }
+    ctx.restore();
+    const { size, lines } = fitTextBlock(ctx, lineText, baseFontSize * 0.9, maxTextW, font, '700');
+    ctx.save(); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillStyle = textColor; ctx.shadowColor = 'rgba(0,0,0,0.65)'; ctx.shadowBlur = 14;
+    lines.forEach((ln, i) => ctx.fillText(ln, w / 2, h * 0.5 + (i - (lines.length - 1) / 2) * size * 1.15));
+    ctx.restore();
+
+  // ==================== 8. EMOJI ====================
+  } else if (v === 'emoji-orbit') {
+    const emojis = style.emojis || ['🎵', '✨', '❤️', '💫'];
+    ctx.save();
+    for (let i = 0; i < 12; i++) {
+      const ang = (i / 12) * Math.PI * 2 + time * 0.52, depth = 0.72 + 0.36 * Math.sin(ang);
+      const ex = w / 2 + Math.cos(ang) * w * (0.34 + (i % 2) * 0.08);
+      const ey = h / 2 + Math.sin(ang) * h * (0.32 + ((i + 1) % 2) * 0.07) + Math.sin(time * 3 + i) * minDim * 0.02;
+      ctx.font = Math.round(minDim * (0.068 + energy * 0.02) * depth) + 'px sans-serif';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.globalAlpha = 0.45 + 0.5 * depth;
+      ctx.fillText(emojis[i % emojis.length], ex, ey);
+    }
+    ctx.restore();
+    const { size, lines } = fitTextBlock(ctx, lineText, baseFontSize, maxTextW, font, '800');
+    const pop = easeOutBack(lineAge * 2.8);
+    ctx.save(); ctx.translate(w / 2, h / 2); ctx.scale(0.86 + 0.14 * pop + energy * 0.045, 0.86 + 0.14 * pop + energy * 0.045);
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.shadowColor = accent; ctx.shadowBlur = 22; ctx.fillStyle = textColor;
+    lines.forEach((ln, i) => ctx.fillText(ln, 0, (i - (lines.length - 1) / 2) * size * 1.14));
+    ctx.restore();
+
+  // ==================== 9. 3D BOOK ====================
+  } else if (v === 'book-magic') {
+    const bw = Math.min(w * 0.84, h * 1.28), bh = bw * 0.65, bx = (w - bw) / 2, by = (h - bh) / 2;
+    ctx.save(); ctx.shadowColor = 'rgba(0,0,0,0.75)'; ctx.shadowBlur = 38;
+    const pageGrad = ctx.createLinearGradient(bx, by, bx + bw, by);
+    if (style.lightPages) {
+      pageGrad.addColorStop(0, '#E7D8C1'); pageGrad.addColorStop(0.49, '#F7EFE2'); pageGrad.addColorStop(0.5, '#C4AE91'); pageGrad.addColorStop(0.52, '#FAF3E7'); pageGrad.addColorStop(1, '#E2D0B6');
+    } else {
+      pageGrad.addColorStop(0, '#3C2319'); pageGrad.addColorStop(0.49, '#6C4736'); pageGrad.addColorStop(0.5, '#1D100B'); pageGrad.addColorStop(0.52, '#7B5443'); pageGrad.addColorStop(1, '#3D241B');
+    }
+    ctx.fillStyle = pageGrad; ROUND_CAP(ctx, bx, by, bw, bh, 14); ctx.fill(); ctx.shadowBlur = 0;
+    if (lineAge < 0.7) {
+      const p = clamp(lineAge / 0.7, 0, 1), flipX = w / 2 + (0.5 - p) * bw * 0.86;
+      ctx.fillStyle = style.lightPages ? 'rgba(255,250,240,0.65)' : 'rgba(247,215,116,0.18)';
+      ctx.beginPath(); ctx.moveTo(w / 2, by + 6); ctx.quadraticCurveTo(flipX, by - bh * 0.08, flipX, by + bh - 6); ctx.lineTo(w / 2, by + bh - 6); ctx.closePath(); ctx.fill();
+    }
+    ctx.strokeStyle = style.lightPages ? 'rgba(70,45,30,0.28)' : 'rgba(255,255,255,0.14)'; ctx.lineWidth = minDim * 0.012;
+    ctx.beginPath(); ctx.moveTo(w / 2 + bw * 0.08, by + bh); ctx.quadraticCurveTo(w / 2 + bw * 0.25, by + bh * 0.45, w / 2 + bw * 0.4, by + bh * 0.14); ctx.stroke();
+    const initial = (lineText.trim()[0] || 'D').toUpperCase();
+    ctx.fillStyle = accent; ctx.shadowColor = accent; ctx.shadowBlur = 18;
+    ctx.font = '800 ' + Math.round(bh * 0.42) + "px 'Bebas Neue', 'Noto Sans Devanagari', sans-serif";
+    ctx.textAlign = 'center'; ctx.fillText(initial, w / 2 - bw * 0.04, by + bh * 0.43); ctx.shadowBlur = 0;
+    const { size, lines } = fitTextBlock(ctx, lineText, minDim * 0.072 * fontScale, bw * 0.42, font, '700');
+    ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillStyle = textColor;
+    lines.forEach((ln, i) => ctx.fillText(ln, bx + bw * 0.07, by + bh * 0.65 + i * size * 1.15));
+    ctx.restore();
+
+  // ==================== 10. PHOTO 3D ====================
+  } else if (v.startsWith('photo-')) {
+    const { size, lines } = fitTextBlock(ctx, lineText, baseFontSize * 0.96, maxTextW, font, '800');
+    if (v === 'photo-depth-layer') {
+      ctx.save(); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.font = '800 ' + Math.round(size * 1.2) + "px " + font + ", 'Noto Sans Devanagari', sans-serif";
+      ctx.fillStyle = 'rgba(255,255,255,0.28)'; ctx.fillText(lineText.toUpperCase(), w / 2, h * 0.34);
+      if (isImageReady(activeImg)) {
+        const cw = Math.min(w * 0.62, minDim * 0.56), ch = Math.min(h * 0.46, cw * 0.86);
+        const cx = (w - cw) / 2, cy = h * 0.22 + Math.sin(time * 1.5) * minDim * 0.012;
+        ctx.save(); ctx.shadowColor = accent; ctx.shadowBlur = 28 + energy * 18; ROUND_CAP(ctx, cx, cy, cw, ch, 18); ctx.clip();
+        drawImageCoverRect(ctx, activeImg, cx, cy, cw, ch, 1.06 + energy * 0.04); ctx.restore();
+        ctx.strokeStyle = 'rgba(255,255,255,0.32)'; ctx.lineWidth = 2; ROUND_CAP(ctx, cx, cy, cw, ch, 18); ctx.stroke();
+      }
+      ctx.shadowColor = 'rgba(0,0,0,0.85)'; ctx.shadowBlur = 24; ctx.fillStyle = textColor;
+      ctx.font = '800 ' + size + "px " + font + ", 'Noto Sans Devanagari', sans-serif";
+      lines.forEach((ln, i) => ctx.fillText(ln, w / 2, h * 0.78 + i * size * 1.06));
+      ctx.restore();
+    } else if (v === 'photo-vinyl') {
+      const discR = minDim * 0.27, cx = w > h ? w * 0.32 : w * 0.5, cy = w > h ? h * 0.5 : h * 0.38;
+      ctx.save(); ctx.translate(cx, cy); ctx.rotate(time * 1.15);
+      ctx.fillStyle = '#0E0E12'; ctx.beginPath(); ctx.arc(0, 0, discR, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = 'rgba(255,255,255,0.12)'; ctx.lineWidth = 1.5;
+      for (let r = discR * 0.55; r < discR * 0.94; r += discR * 0.08) { ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2); ctx.stroke(); }
+      if (isImageReady(activeImg)) {
+        ctx.save(); ctx.beginPath(); ctx.arc(0, 0, discR * 0.44, 0, Math.PI * 2); ctx.clip();
+        drawImageCoverRect(ctx, activeImg, -discR * 0.44, -discR * 0.44, discR * 0.88, discR * 0.88, 1.02); ctx.restore();
+      }
+      ctx.fillStyle = '#0A090C'; ctx.beginPath(); ctx.arc(0, 0, discR * 0.06, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+      const tx = w > h ? w * 0.7 : w * 0.5, ty = w > h ? h * 0.5 : h * 0.77;
+      const tFit = fitTextBlock(ctx, lineText, baseFontSize * 0.86, w > h ? w * 0.42 : maxTextW, font, '800');
+      ctx.save(); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = textColor;
+      ctx.font = '800 ' + tFit.size + "px " + font + ", 'Noto Sans Devanagari', sans-serif";
+      tFit.lines.forEach((ln, i) => ctx.fillText(ln, tx, ty + (i - (tFit.lines.length - 1) / 2) * tFit.size * 1.14)); ctx.restore();
+    } else if (v === 'photo-polaroid') {
+      const cardW = minDim * 0.54, cardH = cardW * 1.14;
+      ctx.save(); ctx.translate(w / 2, h * 0.48); ctx.rotate(Math.sin(time * 0.9) * 0.06);
+      ctx.fillStyle = '#FAF7F2'; ctx.shadowColor = 'rgba(0,0,0,0.55)'; ctx.shadowBlur = 28; ROUND_CAP(ctx, -cardW / 2, -cardH / 2, cardW, cardH, 10); ctx.fill(); ctx.shadowBlur = 0;
+      if (isImageReady(activeImg)) {
+        const pad = cardW * 0.07; ctx.save(); ROUND_CAP(ctx, -cardW / 2 + pad, -cardH / 2 + pad, cardW - pad * 2, cardW - pad * 2, 4); ctx.clip();
+        drawImageCoverRect(ctx, activeImg, -cardW / 2 + pad, -cardH / 2 + pad, cardW - pad * 2, cardW - pad * 2, 1.04); ctx.restore();
+      }
+      ctx.fillStyle = '#241E22'; ctx.font = 'italic 700 ' + Math.round(minDim * 0.048) + "px " + font + ", 'Noto Sans Devanagari', sans-serif";
+      ctx.textAlign = 'center'; ctx.fillText(lineText, 0, cardH * 0.39); ctx.restore();
+    } else if (v === 'photo-halo-ring') {
+      const rad = minDim * 0.22, cy = h * 0.42;
+      ctx.save(); ctx.beginPath(); ctx.arc(w / 2, cy, rad + energy * minDim * 0.04, 0, Math.PI * 2);
+      ctx.strokeStyle = accent; ctx.lineWidth = minDim * 0.015; ctx.shadowColor = accent; ctx.shadowBlur = 30 + energy * 24; ctx.stroke();
+      if (isImageReady(activeImg)) {
+        ctx.save(); ctx.beginPath(); ctx.arc(w / 2, cy, rad, 0, Math.PI * 2); ctx.clip();
+        drawImageCoverRect(ctx, activeImg, w / 2 - rad, cy - rad, rad * 2, rad * 2, 1.04); ctx.restore();
+      }
+      ctx.shadowColor = 'rgba(0,0,0,0.8)'; ctx.shadowBlur = 16; ctx.fillStyle = textColor; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.font = '800 ' + Math.round(size * 0.85) + "px " + font + ", 'Noto Sans Devanagari', sans-serif";
+      lines.forEach((ln, i) => ctx.fillText(ln, w / 2, h * 0.8 + i * size * 0.95)); ctx.restore();
+    } else {
+      ctx.fillStyle = '#000'; ctx.fillRect(0, 0, w, h * 0.11); ctx.fillRect(0, h * 0.89, w, h * 0.11);
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.shadowColor = 'rgba(0,0,0,0.9)'; ctx.shadowBlur = 14;
+      ctx.fillStyle = textColor; ctx.font = '700 ' + Math.round(size * 0.66) + "px " + font + ", 'Noto Sans Devanagari', sans-serif";
+      lines.forEach((ln, i) => ctx.fillText(ln, w / 2, h * 0.77 + i * size * 0.8));
+    }
+  }
+
+  drawVisualizerOverlay(ctx, w, h, time, spectrum, visMode, accent);
+
+  if (custom.creditTag && custom.creditTag.trim()) {
+    ctx.save();
+    ctx.font = '600 ' + Math.round(minDim * 0.026) + "px 'JetBrains Mono', monospace";
+    ctx.fillStyle = 'rgba(255,255,255,0.74)'; ctx.textAlign = 'right';
+    ctx.shadowColor = 'rgba(0,0,0,0.6)'; ctx.shadowBlur = 6;
+    ctx.fillText(custom.creditTag.trim(), w * 0.96, h * 0.95);
+    ctx.restore();
+  }
+  ctx.restore();
+}
+</script>
+  <script>
+    const HUB_DATA = [{"slug":"flare-vertical-reels","file":"flare-vertical-reels.html","title":"Flare · Vertical Reels & Shorts","badge":"FLARE · 9:16 REELS","defaultAspect":"9:16","defaultArtKind":"couple-sunset","enableDefaultPhoto":false,"tagline":"8 high-voltage vertical flare looks (aditya2, Flash, Ignite, Noor, Ujala, Prakash, Supernova, Voltage) for Reels & Shorts.","presets":[{"id":"aditya2","name":"aditya2","desc":"Magenta-violet plasma & neon lime 3D pop","bg":"#8C00C8","bg2":"#FF1493","accent":"#18FA35","text":"#18FA35","font":"'Bricolage Grotesque'","variant":"flare-aditya","sampleWord":"ISE KAUN","visualizer":"none"},{"id":"flash","name":"Flash","desc":"High-voltage cyan strobe & electric streaks","bg":"#050814","bg2":"#0E2447","accent":"#00F0FF","text":"#FFFFFF","font":"'Syne'","variant":"flare-flash","sampleWord":"EK PAL","visualizer":"bars"},{"id":"ignite","name":"Ignite","desc":"Molten ember flare & fiery 3D block","bg":"#160604","bg2":"#5C1309","accent":"#FF6B1A","text":"#FFE082","font":"'Bebas Neue'","variant":"flare-ignite","sampleWord":"AAG LAGI","visualizer":"particles"},{"id":"noor","name":"Noor","desc":"Royal amber light beams & golden glow","bg":"#0D0804","bg2":"#3B230B","accent":"#FFD166","text":"#FFF7E6","font":"'Playfair Display'","variant":"flare-noor","sampleWord":"NOOR","visualizer":"particles"},{"id":"ujala","name":"Ujala","desc":"Sunrise cyan-gold rays & frosted glass pill","bg":"#091A2E","bg2":"#1C5B7A","accent":"#FFE55C","text":"#12131A","font":"'Bricolage Grotesque'","variant":"flare-ujala","sampleWord":"UJALA","visualizer":"wave"},{"id":"prakash","name":"Prakash","desc":"Rotating prism rays & chromatic 3D edges","bg":"#09070F","bg2":"#27123D","accent":"#FF4F70","text":"#FFFFFF","font":"'Syne'","variant":"flare-prakash","sampleWord":"PRAKASH","visualizer":"ring"},{"id":"supernova","name":"Supernova","desc":"Shockwave rings & cosmic starburst core","bg":"#070514","bg2":"#2B0D45","accent":"#7DF9FF","text":"#FFFFFF","font":"'Bricolage Grotesque'","variant":"flare-supernova","sampleWord":"DHAMAKA","visualizer":"ring"},{"id":"voltage","name":"Voltage","desc":"Indigo electric arcs & neon flicker","bg":"#09061A","bg2":"#261466","accent":"#B86BFF","text":"#5CFFFA","font":"'Bebas Neue'","variant":"flare-voltage","sampleWord":"VOLTAGE","visualizer":"bars"}]},{"slug":"3d-typography-studio","file":"3d-typography-studio.html","title":"3D Typography · Cinematic Depth","badge":"3D TYPOGRAPHY","defaultAspect":"16:9","defaultArtKind":"couple-sunset","enableDefaultPhoto":false,"tagline":"Floating extruded 3D perspective words gliding through cinematic space (Luca, Rohan, Navya, Zayn, Saanvi, Yasmin, Katrina, Thaddeus).","presets":[{"id":"luca","name":"Luca","desc":"Perspective cyan-emerald 3D horizon & floating blocks","bg":"#040C10","bg2":"#0B2B36","accent":"#2EE8C8","text":"#F2FFFD","font":"'Bricolage Grotesque'","variant":"3d-luca","sampleWord":"LUCA SKY","visualizer":"particles"},{"id":"rohan","name":"Rohan","desc":"Obsidian spotlight & metallic gold 3D extrusion","bg":"#070709","bg2":"#241B0D","accent":"#F7C948","text":"#FFF8E7","font":"'Syne'","variant":"3d-rohan","sampleWord":"ROHAN","visualizer":"none"},{"id":"navya","name":"Navya","desc":"Velvet rose perspective echo planes","bg":"#10050C","bg2":"#3B0E2A","accent":"#FF6BA8","text":"#FFF0F6","font":"'Bricolage Grotesque'","variant":"3d-echo","sampleWord":"NAVYA","visualizer":"particles"},{"id":"zayn","name":"Zayn","desc":"Tilted silver-white italic cascade in dark","bg":"#050507","bg2":"#1C1D24","accent":"#D8DCE6","text":"#FFFFFF","font":"'Bricolage Grotesque'","variant":"3d-cascade","sampleWord":"Ro Raha Hai Dil","visualizer":"none"},{"id":"saanvi","name":"Saanvi","desc":"Soft pastel lavender-pink glossy 3D extrusion","bg":"#140E21","bg2":"#36214F","accent":"#FF9AD5","text":"#FFF5FB","font":"'Bricolage Grotesque'","variant":"3d-extrude","sampleWord":"SAANVI","visualizer":"particles"},{"id":"yasmin","name":"Yasmin","desc":"Stacked perspective planes in warm amber fog","bg":"#080504","bg2":"#2B170B","accent":"#FFB066","text":"#FFF2E6","font":"'Bricolage Grotesque'","variant":"3d-echo","sampleWord":"HO TERI","visualizer":"particles"},{"id":"katrina","name":"Katrina","desc":"Violet-purple 3D block floating in starry night","bg":"#06040D","bg2":"#1C0E36","accent":"#B36BFF","text":"#D2A6FF","font":"'Bebas Neue'","variant":"3d-extrude","sampleWord":"Hum Seh Nahi","visualizer":"particles"},{"id":"thaddeus","name":"Thaddeus","desc":"Monumental worm-eye extruded sky blocks","bg":"#0B121C","bg2":"#1E3C5C","accent":"#FF9E44","text":"#FFF2E6","font":"'Bebas Neue'","variant":"3d-monument","sampleWord":"ISE KAUN","visualizer":"none"}]},{"slug":"3d-light-couple","file":"3d-light-couple.html","title":"3D Light · Layered Worlds & Couple Photo","badge":"3D LIGHT · PHOTO","defaultAspect":"9:16","defaultArtKind":"couple-sunset","enableDefaultPhoto":true,"tagline":"Layered parallax skies, hills, aurora & glowing lights with your couple/portrait photo (Aldebaran, Mizar, Alcor, Polaris, Bellatrix, Betelgeuse, Arcturus, Capella).","presets":[{"id":"aldebaran","name":"Aldebaran","desc":"Sunset layered hills, glowing lanterns & photo spotlight","bg":"#160B1E","bg2":"#7A2848","accent":"#FFAE52","text":"#FFF7ED","font":"'Bricolage Grotesque'","variant":"light-hills","sampleWord":"TERE SANG","visualizer":"particles","usesPhotoCard":true},{"id":"mizar","name":"Mizar","desc":"Twilight rose-violet hills & starlight mist","bg":"#090918","bg2":"#2C1B47","accent":"#FF7EB6","text":"#FFF7FB","font":"'Bricolage Grotesque'","variant":"light-hills","sampleWord":"SITAARE","visualizer":"particles","usesPhotoCard":true},{"id":"alcor","name":"Alcor","desc":"Moonlit indigo peaks & silver floating orbs","bg":"#060B1A","bg2":"#172E59","accent":"#8CC8FF","text":"#F4F9FF","font":"'Playfair Display'","variant":"light-hills","sampleWord":"CHAAND","visualizer":"particles","usesPhotoCard":true},{"id":"polaris","name":"Polaris","desc":"Golden volumetric sunbeams & warm bokeh","bg":"#120D0A","bg2":"#3D2614","accent":"#FFBE6B","text":"#FFF8ED","font":"'Playfair Display'","variant":"light-bokeh","sampleWord":"UMMEED","visualizer":"particles","usesPhotoCard":true},{"id":"bellatrix","name":"Bellatrix","desc":"Sweeping emerald aurora borealis ribbons","bg":"#050E16","bg2":"#0F3D3E","accent":"#4CF7C8","text":"#F2FFFC","font":"'Syne'","variant":"light-aurora","sampleWord":"AASMAAN","visualizer":"wave","usesPhotoCard":true},{"id":"betelgeuse","name":"Betelgeuse","desc":"Crimson nebula glow over calm horizon","bg":"#12060B","bg2":"#4A1025","accent":"#FF4F70","text":"#FFF2F5","font":"'Bricolage Grotesque'","variant":"light-hills","sampleWord":"SHAAM","visualizer":"wave","usesPhotoCard":true},{"id":"arcturus","name":"Arcturus","desc":"Warm dawn peach mist & golden halo","bg":"#1F0F14","bg2":"#6B2C39","accent":"#FFD08A","text":"#FFF9F0","font":"'Bricolage Grotesque'","variant":"light-bokeh","sampleWord":"SUBAH","visualizer":"particles","usesPhotoCard":true},{"id":"capella","name":"Capella","desc":"Sapphire starry sky & crystalline peaks","bg":"#050A18","bg2":"#13315C","accent":"#5CE1E6","text":"#FFFFFF","font":"'Syne'","variant":"light-aurora","sampleWord":"ROSHNI","visualizer":"ring","usesPhotoCard":true}]},{"slug":"kinetic-beat-sync","file":"kinetic-beat-sync.html","title":"Kinetic Typography · Beat-Synced Hooks","badge":"KINETIC","defaultAspect":"16:9","defaultArtKind":"couple-sunset","enableDefaultPhoto":false,"tagline":"Bold lyrics that punch in right on the beat — made for viral hooks (Korean Giant Pear, Tummel Berry, Damson Plum, Chompoo Longan, Crimson Fig, Golden Yuzu).","presets":[{"id":"korean-giant-pear","name":"Korean Giant Pear","desc":"High-impact beat slam & snap flash accent","bg":"#0D0C10","bg2":"#23192D","accent":"#D4FF38","text":"#FFFFFF","font":"'Syne'","variant":"kinetic-pear","sampleWord":"HOOK DROP","visualizer":"bars"},{"id":"tummel-berry","name":"Tummel Berry","desc":"Spring slam & neon coral beat pulse","bg":"#110D14","bg2":"#4A1221","accent":"#FF4F70","text":"#F7F3EF","font":"'Bricolage Grotesque'","variant":"kinetic-slam","sampleWord":"EK PAL","visualizer":"bars"},{"id":"damson-plum","name":"Damson Plum","desc":"Diagonal marquee stream + center punch","bg":"#1A0B1E","bg2":"#461257","accent":"#FF70A6","text":"#FFF7FA","font":"'Syne'","variant":"kinetic-marquee","sampleWord":"BEKHUDI","visualizer":"none"},{"id":"chompoo-longan","name":"Chompoo Longan","desc":"Smooth 3-line lyric elevator stack","bg":"#0D1014","bg2":"#1A242F","accent":"#3BE899","text":"#FFFFFF","font":"'Bricolage Grotesque'","variant":"kinetic-elevator","sampleWord":"DHEERE DHEERE","visualizer":"wave"},{"id":"crimson-fig","name":"Crimson Fig","desc":"High-contrast box-wipe editorial reveal","bg":"#F4F1EC","bg2":"#E4DDD2","accent":"#FF3B5C","text":"#0E0D11","font":"'Bricolage Grotesque'","variant":"kinetic-wipe","sampleWord":"BAARISH","visualizer":"none"},{"id":"golden-yuzu","name":"Golden Yuzu","desc":"Elastic word cascade in bright citrus gold","bg":"#11120D","bg2":"#2B2B10","accent":"#FFE14D","text":"#FFFCE6","font":"'Syne'","variant":"kinetic-cascade","sampleWord":"CHALTE CHALTE","visualizer":"bars"}]},{"slug":"graphic-poster-art","file":"graphic-poster-art.html","title":"Graphic Typography · Designer Poster Art","badge":"GRAPHIC","defaultAspect":"16:9","defaultArtKind":"couple-sunset","enableDefaultPhoto":false,"tagline":"Shapes, color & type collide like a designer poster in motion (Kai Malachite, Ivy Fire Opal, Uma Emerald, Amara Lepidolite, Bruno Jade, Liv Amber, Maeve Tsavorite, Arya Beryl).","presets":[{"id":"kai-malachite","name":"Kai Malachite","desc":"Malachite emerald blocks, halftone grid & cyan cut","bg":"#062E26","bg2":"#00C48C","accent":"#E8FF52","text":"#071E19","font":"'Syne'","variant":"graphic-kai","sampleWord":"MALACHITE","visualizer":"none"},{"id":"ivy-fire-opal","name":"Ivy Fire Opal","desc":"Magenta diagonal cut, cyan prism & frosted pill","bg":"#F20089","bg2":"#FAF8FA","accent":"#00D9FF","text":"#111018","font":"'Bricolage Grotesque'","variant":"graphic-ivy","sampleWord":"KABHI TO.","visualizer":"none"},{"id":"uma-emerald","name":"Uma Emerald","desc":"Electric neon lime & tilted black 2-tone ribbon","bg":"#14FB34","bg2":"#0E0E12","accent":"#FFFFFF","text":"#14FB34","font":"'Bricolage Grotesque'","variant":"graphic-uma","sampleWord":"tu mil","visualizer":"none"},{"id":"amara-lepidolite","name":"Amara Lepidolite","desc":"Pure white studio & 3D pastel candy gradient","bg":"#FFFFFF","bg2":"#EFEAF6","accent":"#D966A3","text":"#C072B8","font":"'Bricolage Grotesque'","variant":"graphic-amara","sampleWord":"TU MIL JAAE","visualizer":"none"},{"id":"bruno-jade","name":"Bruno Jade","desc":"Citrus wheel lime backdrop & glass capsules","bg":"#2AE858","bg2":"#BDFECC","accent":"#111613","text":"#FFFFFF","font":"'Bricolage Grotesque'","variant":"graphic-bruno","sampleWord":"kabhi jane","visualizer":"none"},{"id":"liv-amber","name":"Liv Amber","desc":"Concentric sunset magenta-orange tilted stadium","bg":"#FF5E1E","bg2":"#9E13A8","accent":"#FFE53B","text":"#FFE53B","font":"'Bricolage Grotesque'","variant":"graphic-liv","sampleWord":"ONE MORE TIME","visualizer":"none"},{"id":"maeve-tsavorite","name":"Maeve Tsavorite","desc":"Acid yellow rays, mint triangle & chunky slam","bg":"#131318","bg2":"#EEFF00","accent":"#26E7B5","text":"#EEFF00","font":"'Bricolage Grotesque'","variant":"graphic-maeve","sampleWord":"SUKOON","visualizer":"none"},{"id":"arya-beryl","name":"Arya Beryl","desc":"Crimson red & curved cream ribbon arch","bg":"#E82128","bg2":"#FFFFFF","accent":"#E82128","text":"#E82128","font":"'Bricolage Grotesque'","variant":"graphic-arya","sampleWord":"kahin","visualizer":"none"}]},{"slug":"pop-gig-poster","file":"pop-gig-poster.html","title":"Pop Typography · Gig Poster & Zine","badge":"POP","defaultAspect":"16:9","defaultArtKind":"couple-sunset","enableDefaultPhoto":false,"tagline":"Torn paper, sunbursts, risograph offset & sticker-bold type for party & hype tracks (Whoosh, Snap, Thwack, Pang, Boom).","presets":[{"id":"whoosh","name":"Whoosh","desc":"Gig poster torn paper, sunburst & bold slam","bg":"#FF3B1D","bg2":"#FFE500","accent":"#00E5FF","text":"#111115","font":"'Syne'","variant":"pop-whoosh","sampleWord":"WHOOSH!","visualizer":"none"},{"id":"snap","name":"Snap","desc":"Comic starburst & crisp offset ink shadow","bg":"#FFE600","bg2":"#FF4F70","accent":"#00C2FF","text":"#111111","font":"'Permanent Marker'","variant":"pop-starburst","sampleWord":"SNAP!","visualizer":"none"},{"id":"thwack","name":"Thwack","desc":"Torn zine paper collage & taped sticker card","bg":"#1B191E","bg2":"#FAF6EE","accent":"#FF4F70","text":"#151318","font":"'Bricolage Grotesque'","variant":"pop-zine","sampleWord":"THWACK","visualizer":"none"},{"id":"pang","name":"Pang","desc":"Risograph cyan-magenta beat split offset","bg":"#FBF9F5","bg2":"#EBE6DC","accent":"#00E5FF","text":"#FF2A85","font":"'Syne'","variant":"pop-risograph","sampleWord":"PANG","visualizer":"wave"},{"id":"boom","name":"Boom","desc":"Action-burst speed lines & comic boom","bg":"#FF3B5C","bg2":"#12080E","accent":"#FFEA00","text":"#FFFFFF","font":"'Bebas Neue'","variant":"pop-starburst","sampleWord":"BOOM!","visualizer":"none"}]},{"slug":"comic-cartoon-type","file":"comic-cartoon-type.html","title":"Comic Typography · Cartoon & Balloon","badge":"COMIC","defaultAspect":"16:9","defaultArtKind":"couple-sunset","enableDefaultPhoto":false,"tagline":"Playful balloon, clay, sticker & toy-block letters bouncing on every beat (Snowy, Patrick Star, Finn Clay, Mighty Toy, Sticker Bounce).","presets":[{"id":"snowy","name":"Snowy","desc":"Frosted glossy sky-blue balloon letters & snow sparkles","bg":"#102C57","bg2":"#3E8EDE","accent":"#7CE8FF","text":"#FFFFFF","font":"'Bricolage Grotesque'","variant":"comic-snowy","sampleWord":"SNOWY","visualizer":"particles"},{"id":"patrick-star","name":"Patrick Star","desc":"Glossy inflated pastel pink-cyan balloon lettering","bg":"#7CE8FF","bg2":"#FFB8E0","accent":"#FF5C8A","text":"#FFFDF9","font":"'Bricolage Grotesque'","variant":"comic-balloon","sampleWord":"CHILL","visualizer":"none"},{"id":"finn-clay","name":"Finn Clay","desc":"Soft matte claymation wobble blocks","bg":"#241B35","bg2":"#402B63","accent":"#FFBE55","text":"#FFE7B3","font":"'Bricolage Grotesque'","variant":"comic-clay","sampleWord":"PYAAR","visualizer":"particles"},{"id":"mighty-toy","name":"Mighty Toy","desc":"Bold primary toy-block 3D extrusions","bg":"#1357E8","bg2":"#0B2F87","accent":"#FFD93D","text":"#FFFFFF","font":"'Syne'","variant":"comic-toy","sampleWord":"DHOOM","visualizer":"none"},{"id":"sticker-bounce","name":"Sticker Bounce","desc":"Die-cut glossy sticker contour bounce","bg":"#1E1A26","bg2":"#381B33","accent":"#63F5B5","text":"#FF5E99","font":"'Permanent Marker'","variant":"comic-sticker","sampleWord":"VIBE HAI","visualizer":"particles"}]},{"slug":"acoustic-guitar-strings","file":"acoustic-guitar-strings.html","title":"Acoustic Typography · 3D Guitar Strings","badge":"ACOUSTIC · FREE","defaultAspect":"16:9","defaultArtKind":"couple-sunset","enableDefaultPhoto":false,"tagline":"Lyrics resting on 6 resonant vibrating guitar strings for soulful unplugged & indie ballads (Interlaken, Grindelwald, Montreux, Zermatt).","presets":[{"id":"interlaken","name":"Interlaken","desc":"Campfire embers & glowing golden guitar strings","bg":"#170B08","bg2":"#3E1B11","accent":"#FF8C42","text":"#FFF4E6","font":"'Bricolage Grotesque'","variant":"acoustic-strings","sampleWord":"SANGAM","visualizer":"particles"},{"id":"grindelwald","name":"Grindelwald","desc":"Warm cedar wood & 6 vibrating bronze strings","bg":"#1A0F0A","bg2":"#382015","accent":"#E8A856","text":"#FFF6E8","font":"'Playfair Display'","variant":"acoustic-strings","sampleWord":"UNPLUGGED","visualizer":"none"},{"id":"montreux","name":"Montreux","desc":"Midnight jazz stage with silver resonant strings","bg":"#0C0D12","bg2":"#1F2333","accent":"#8ECAE6","text":"#F4F7FA","font":"'Bricolage Grotesque'","variant":"acoustic-strings","sampleWord":"MEHFIL","visualizer":"none"},{"id":"zermatt","name":"Zermatt","desc":"Crisp alpine ivory studio with copper strings","bg":"#F4EFE6","bg2":"#E6DCCD","accent":"#B56328","text":"#211913","font":"'Playfair Display'","variant":"acoustic-strings","sampleWord":"ALFAZ","visualizer":"none"}]},{"slug":"emoji-3d-world","file":"emoji-3d-world.html","title":"Emoji Typography · Animated Emoji World","badge":"EMOJI","defaultAspect":"16:9","defaultArtKind":"couple-sunset","enableDefaultPhoto":false,"tagline":"Every line floats through an animated 3D world with expressive beat-reactive emojis (Wagtail, Kingfisher, Firefly, Cuckoo, Monarch).","presets":[{"id":"wagtail","name":"Wagtail","desc":"3D orbiting hearts, stars & musical sparkles","bg":"#120A24","bg2":"#34164E","accent":"#FF6EC7","text":"#FFFFFF","font":"'Bricolage Grotesque'","variant":"emoji-orbit","emojis":["✨","💜","🎶","🦋","💫"],"sampleWord":"WAGTAIL","visualizer":"particles"},{"id":"kingfisher","name":"Kingfisher","desc":"Floating melody notes & sparkles on beat","bg":"#0C1624","bg2":"#162F4A","accent":"#4CC9F0","text":"#FFFFFF","font":"'Bricolage Grotesque'","variant":"emoji-orbit","emojis":["🎵","✨","🎧","💫"],"sampleWord":"SANGEET","visualizer":"particles"},{"id":"firefly","name":"Firefly","desc":"Romantic twilight hearts, moon & roses","bg":"#160B1E","bg2":"#3B1536","accent":"#FF6B9D","text":"#FFF4FA","font":"'Playfair Display'","variant":"emoji-orbit","emojis":["❤️","🌙","✨","🌹"],"sampleWord":"ISHQ","visualizer":"particles"},{"id":"cuckoo","name":"Cuckoo","desc":"High-energy bass fire & lightning bursts","bg":"#170B08","bg2":"#42170C","accent":"#FF7A00","text":"#FFFBE6","font":"'Syne'","variant":"emoji-orbit","emojis":["🔥","⚡","💥","🎶"],"sampleWord":"AAG","visualizer":"bars"},{"id":"monarch","name":"Monarch","desc":"Golden breeze butterflies & warm petals","bg":"#1A1308","bg2":"#3D2B10","accent":"#FFD166","text":"#FFF9EB","font":"'Bricolage Grotesque'","variant":"emoji-orbit","emojis":["🦋","🌸","☀️","✨"],"sampleWord":"SUBAH","visualizer":"particles"}]},{"slug":"3d-magic-book","file":"3d-magic-book.html","title":"3D Book · Magic Turning Pages","badge":"3D BOOK · FREE","defaultAspect":"16:9","defaultArtKind":"couple-sunset","enableDefaultPhoto":false,"tagline":"Your lyrics written inside a magic 3D book — pages turn on cue, light shifts, and 3D drop-caps pop off the spine (Velvet Chapter, Moonlight Diary, Parchment Tale, Crimson Ballad).","presets":[{"id":"velvet-chapter","name":"Velvet Chapter","desc":"Warm mahogany hardcover, turning vellum page & pop-up initial","bg":"#120C0A","bg2":"#3B2319","accent":"#F7D774","text":"#F5EFE6","font":"'Playfair Display'","variant":"book-magic","sampleWord":"Dil ye mera kehta hai","visualizer":"particles"},{"id":"moonlight-diary","name":"Moonlight Diary","desc":"Midnight indigo starlit pages & glowing silver-cyan ink","bg":"#070B19","bg2":"#1A264A","accent":"#7CE8FF","text":"#EEF7FF","font":"'Playfair Display'","variant":"book-magic","sampleWord":"Raat ki kahaani","visualizer":"particles"},{"id":"parchment-tale","name":"Parchment Tale","desc":"Sunlit cream parchment pages & antique crimson calligraphy","bg":"#231912","bg2":"#4A3628","accent":"#E89B48","text":"#2A1B12","font":"'Playfair Display'","variant":"book-magic","sampleWord":"Safar suhana hai","visualizer":"none","lightPages":true},{"id":"crimson-ballad","name":"Crimson Ballad","desc":"Deep velvet burgundy book with golden embossed chapter type","bg":"#1A070E","bg2":"#451224","accent":"#FF7096","text":"#FFF4F7","font":"'Playfair Display'","variant":"book-magic","sampleWord":"Ishq ki kitaab","visualizer":"particles"}]},{"slug":"photo-3d-world","file":"photo-3d-world.html","title":"Photo 3D · Living Photo Music World","badge":"PHOTO 3D · FREE","defaultAspect":"16:9","defaultArtKind":"neon-portrait","enableDefaultPhoto":true,"tagline":"Upload your own portrait, couple photo or cover art — giant 3D lyrics glow behind you, or spin on 33RPM Vinyl & Polaroid (Depth Layer, Halo Portrait, Vinyl Spin, Polaroid Drift, Cinema Parallax).","presets":[{"id":"depth-layer","name":"Depth Layer","desc":"Giant glowing words behind your floating photo card","bg":"#0E0B14","bg2":"#231530","accent":"#FF4F70","text":"#FFF7F2","font":"'Bricolage Grotesque'","variant":"photo-depth-layer","sampleWord":"TU MIL JAAE","visualizer":"particles","usesPhotoCard":true},{"id":"halo-portrait","name":"Halo Portrait","desc":"Beat-reactive neon halo ring around your portrait","bg":"#0B0A10","bg2":"#291321","accent":"#FF4F70","text":"#FFFFFF","font":"'Bricolage Grotesque'","variant":"photo-halo-ring","sampleWord":"SUKOON","visualizer":"ring","usesPhotoCard":true},{"id":"vinyl-spin","name":"Vinyl Spin","desc":"Rotating 33RPM vinyl disc with custom cover art label","bg":"#0B0B0F","bg2":"#221721","accent":"#FF4F70","text":"#F4F1EC","font":"'Bricolage Grotesque'","variant":"photo-vinyl","sampleWord":"VINYL VIBES","visualizer":"bars","usesPhotoCard":true},{"id":"polaroid-drift","name":"Polaroid Drift","desc":"Swaying instant album polaroid synced to the beat","bg":"#141118","bg2":"#251D2B","accent":"#F7D774","text":"#F9F6F0","font":"'Playfair Display'","variant":"photo-polaroid","sampleWord":"YAADEIN","visualizer":"wave","usesPhotoCard":true},{"id":"cinema-parallax","name":"Cinema Parallax","desc":"Widescreen Ken Burns zoom & film subtitles","bg":"#08080A","bg2":"#1C1618","accent":"#F7D774","text":"#FFFDF7","font":"'Inter'","variant":"photo-cinema-sub","sampleWord":"Har lamha tere sang","visualizer":"none","usesPhotoCard":true}]}];
+    const artCouple = createBuiltinArtCanvas('couple-sunset', 0);
+    const artPortrait = createBuiltinArtCanvas('neon-portrait', 1);
+
+    function showToast(msg) {
+      const t = document.getElementById('hubToast');
+      t.textContent = msg; t.hidden = false;
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => { t.hidden = true; }, 3200);
+    }
+
+    const grid = document.getElementById('cardsGrid');
+    const items = [];
+    HUB_DATA.forEach((tpl) => {
+      const card = document.createElement('article');
+      card.className = 'card';
+      card.innerHTML =
+        '<div class="preview-box">' +
+          '<canvas width="480" height="270"></canvas>' +
+          '<span class="badge">' + tpl.badge + '</span>' +
+          '<span class="aspect-tag">' + tpl.defaultAspect + '</span>' +
+        '</div>' +
+        '<div class="card-body">' +
+          '<h2>' + tpl.title + '</h2>' +
+          '<p>' + tpl.tagline + '</p>' +
+          '<div class="chips">' + tpl.presets.slice(0, 6).map((p) => '<span class="chip">' + p.name + '</span>').join('') + (tpl.presets.length > 6 ? '<span class="chip">+' + (tpl.presets.length - 6) + '</span>' : '') + '</div>' +
+          '<div class="card-actions">' +
+            '<a class="btn-outline" href="./' + tpl.file + '">Open Live</a>' +
+            '<a class="btn-primary" href="./' + tpl.file + '" download="' + tpl.file + '">⬇ Download .html</a>' +
+          '</div>' +
+        '</div>';
+      const cv = card.querySelector('canvas');
+      card.querySelector('.preview-box').addEventListener('click', () => { window.location.href = './' + tpl.file; });
+      items.push({ cv, tpl });
+      grid.appendChild(card);
+    });
+
+    function animHub(now) {
+      const t = (now / 1000) % 24;
+      const beat = 0.25 + 0.35 * Math.pow(Math.abs(Math.sin(t * Math.PI * 1.5)), 3);
+      items.forEach(({ cv, tpl }) => {
+        const p = tpl.presets[0];
+        const art = tpl.defaultArtKind === 'neon-portrait' ? artPortrait : artCouple;
+        renderLyricFrame(cv.getContext('2d'), cv.width, cv.height, {
+          style: p,
+          time: t,
+          cue: { start: 0, end: 3, text: p.sampleWord },
+          prevCue: { start: -3, end: 0, text: 'KABHI' },
+          nextCue: { start: 3, end: 6, text: 'SUKOON' },
+          beat,
+          spectrum: null,
+          photoCfg: { images: [art], useImageBg: tpl.enableDefaultPhoto, imageMode: 'auto', slideshowSec: 6 },
+          custom: {}
+        });
+      });
+      requestAnimationFrame(animHub);
+    }
+    requestAnimationFrame(animHub);
+
+    function crc32(buf) {
+      let c = -1;
+      for (let i = 0; i < buf.length; i++) { c ^= buf[i]; for (let k = 0; k < 8; k++) c = (c >>> 1) ^ (0xEDB88320 & -(c & 1)); }
+      return (c ^ -1) >>> 0;
+    }
+    function buildStoreZip(entries) {
+      const enc = new TextEncoder(), parts = [], central = [];
+      let offset = 0;
+      entries.forEach(({ name, data }) => {
+        const nb = enc.encode(name), crc = crc32(data), len = data.length;
+        const lh = new Uint8Array(30 + nb.length), lv = new DataView(lh.buffer);
+        lv.setUint32(0, 0x04034b50, true); lv.setUint16(4, 20, true); lv.setUint16(8, 0, true);
+        lv.setUint32(14, crc, true); lv.setUint32(18, len, true); lv.setUint32(22, len, true);
+        lv.setUint16(26, nb.length, true); lh.set(nb, 30); parts.push(lh, data);
+        const ch = new Uint8Array(46 + nb.length), cv = new DataView(ch.buffer);
+        cv.setUint32(0, 0x02014b50, true); cv.setUint16(4, 20, true); cv.setUint16(6, 20, true);
+        cv.setUint32(16, crc, true); cv.setUint32(20, len, true); cv.setUint32(24, len, true);
+        cv.setUint16(28, nb.length, true); cv.setUint32(42, offset, true); ch.set(nb, 46); central.push(ch);
+        offset += lh.length + len;
+      });
+      const cLen = central.reduce((a, b) => a + b.length, 0), eocd = new Uint8Array(22), ev = new DataView(eocd.buffer);
+      ev.setUint32(0, 0x06054b50, true); ev.setUint16(8, entries.length, true); ev.setUint16(10, entries.length, true);
+      ev.setUint32(12, cLen, true); ev.setUint32(16, offset, true);
+      return new Blob([...parts, ...central, eocd], { type: 'application/zip' });
+    }
+
+    document.getElementById('downloadZipBtn').addEventListener('click', async () => {
+      if (!window.location.protocol.startsWith('http')) {
+        showToast('Local file:// detected — use individual Download .html buttons below.');
+        return;
+      }
+      try {
+        showToast('Packing all 11 standalone templates...');
+        const entries = await Promise.all(HUB_DATA.map(async (t) => {
+          const res = await fetch('./' + t.file);
+          return { name: t.file, data: new Uint8Array(await res.arrayBuffer()) };
+        }));
+        const zipBlob = buildStoreZip(entries);
+        const a = document.createElement('a'); a.href = URL.createObjectURL(zipBlob);
+        a.download = 'theflicker-free-standalone-templates.zip'; a.click();
+        showToast('Downloaded all 11 templates (.zip)!');
+      } catch (e) { showToast('Could not pack ZIP — download individual .html files below.'); }
+    });
+  </script>
+</body>
+</html>
