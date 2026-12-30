@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SwarFlick — Free Music & Image to Lyrics Video Studio</title>
-  <meta name="description" content="Create stunning 3D, Graphic, Kinetic, and Photo lyric videos from any song or image for free. No fees, no credits, no watermark — export 16:9, 1:1, and 9:16 HD videos directly in your browser." />
+  <title>DEKHO.free | SwarFlick — Free Music & Image to Lyrics Video App</title>
+  <meta name="description" content="SUNO nahi, DEKHO bhi. Make 3D, Graphic, Kinetic, and Photo lyric videos from any song or image for free — 720p & Full HD with zero credits and zero watermarks." />
   <meta name="theme-color" content="#0A090C" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -13,30 +13,30 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23FF4F70'/%3E%3Cpath d='M11 8.5L24 16L11 23.5V8.5Z' fill='white'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Devanagari:wght@500;700;800&family=Permanent+Marker&family=Playfair+Display:ital,wght@0,700;1,700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Caveat:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Devanagari:wght@500;700;800&family=Permanent+Marker&family=Playfair+Display:ital,wght@0,700;1,700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/main.css" />
 </head>
 <body>
   <div class="ambient-glow" aria-hidden="true"></div>
 
-  <!-- Top Navigation -->
+  <!-- Top Navigation matching DEKHO.uk | Powered by ▶ theflicker.app -->
   <header class="site-header" id="siteHeader">
     <div class="nav-inner">
       <a href="#home" class="brand-link" id="navBrand" data-nav="home">
-        <span class="brand-mark" aria-hidden="true">
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-            <path d="M3.5 2.4L13.5 8L3.5 13.6V2.4Z" fill="currentColor" />
+        <span class="brand-wordmark">DEKHO<small>.free</small></span>
+        <span class="brand-sep" aria-hidden="true">|</span>
+        <span class="brand-powered">Free by</span>
+        <span class="brand-play-pill" aria-hidden="true">
+          <svg width="11" height="11" viewBox="0 0 16 16" fill="none">
+            <path d="M4 2.8L13 8L4 13.2V2.8Z" fill="currentColor" />
           </svg>
         </span>
-        <span class="brand-name">SwarFlick</span>
-        <span class="brand-sep" aria-hidden="true">|</span>
-        <span class="brand-sub">100% FREE STUDIO</span>
+        <span class="brand-subname">SwarFlick.app</span>
       </a>
 
       <nav class="nav-links" aria-label="Main navigation">
-        <button type="button" class="nav-item" data-nav="home" id="navHome">Home</button>
         <button type="button" class="nav-item" data-nav="styles" id="navStyles">
-          Styles <span class="nav-pill-new">FREE</span>
+          Styles <span class="nav-pill-new">NEW</span>
         </button>
         <button type="button" class="nav-item" data-nav="studio" id="navStudio">Studio</button>
         <button type="button" class="nav-item" data-nav="image-lyrics" id="navImageLyrics">Image to Lyrics</button>
@@ -44,9 +44,8 @@
       </nav>
 
       <div class="nav-actions">
-        <button type="button" class="btn-outline-pill btn-sm" id="installAppBtn" title="Install SwarFlick App on phone or desktop">Install App</button>
-        <span class="free-badge-pill" title="Zero cost, zero watermarks, unlimited HD exports">₹0 · Unlimited HD</span>
-        <button type="button" class="btn-primary-pill" id="navOpenStudioBtn">Open Studio</button>
+        <button type="button" class="btn-outline-pill" id="installAppBtn">Install App</button>
+        <button type="button" class="btn-primary-pill" id="navGetStartedBtn">Get started</button>
         <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false">
           <span></span><span></span><span></span>
         </button>
@@ -55,156 +54,156 @@
 
     <div class="mobile-drawer" id="mobileDrawer" hidden>
       <button type="button" class="mobile-nav-item" data-nav="home">Home</button>
-      <button type="button" class="mobile-nav-item" data-nav="styles">Styles (54 Free)</button>
+      <button type="button" class="mobile-nav-item" data-nav="styles">Styles</button>
       <button type="button" class="mobile-nav-item" data-nav="studio">Studio</button>
       <button type="button" class="mobile-nav-item" data-nav="image-lyrics">Image to Lyrics</button>
       <button type="button" class="mobile-nav-item" data-nav="guide">Guide</button>
-      <button type="button" class="mobile-nav-item" id="mobileInstallBtn">Install App on Device</button>
+      <button type="button" class="mobile-nav-item" id="mobileInstallBtn">Install App</button>
     </div>
   </header>
 
   <main id="appMain">
-    <!-- ==================== VIEW 1: HOME ==================== -->
+    <!-- ==================== VIEW 1: HOME (Exact match to reference Home) ==================== -->
     <section id="view-home" class="page-view" hidden>
       <div class="container">
-        <div class="hero-block home-hero">
-          <p class="mono-eyebrow">MUSIC TO LYRICS · IMAGE TO LYRICS · 100% FREE FOREVER</p>
-          <h1 class="display-h1">
-            SUNO nahi, <span class="hero-italic">DEKHO bhi.</span>
-          </h1>
-          <p class="hero-lead">
-            Turn any audio track or photo into an animated 3D, Graphic, or Kinetic lyric video right in your browser.
-            Zero credits, zero subscriptions, zero watermarks — export 16:9, 1:1, and 9:16 in Full HD for free.
-          </p>
+        <div class="home-hero-grid">
+          <div class="home-hero-left">
+            <h1 class="home-hero-title">
+              <span class="hero-line-1">SUNO <span class="muted">nahi,</span></span>
+              <span class="hero-line-2"><span class="d-pink">D</span>EKHO <span class="pink">bhi.</span></span>
+            </h1>
 
-          <div class="hero-cta-row">
-            <button type="button" class="btn-primary-pill btn-lg" id="homeCreateBtn">Create Free Video</button>
-            <button type="button" class="btn-outline-pill btn-lg" id="homeStylesBtn">Explore 54 Graphic &amp; 3D Styles</button>
-            <button type="button" class="btn-ghost-pill btn-lg" id="homeImageBtn">Try Image to Lyrics</button>
+            <div class="hero-script-wrap">
+              <span class="hero-script-pink">Lyrical Video</span>
+              <svg class="hero-script-underline" viewBox="0 0 240 14" fill="none" aria-hidden="true">
+                <path d="M2 10C65 4 175 2 238 6" stroke="#FF4F70" stroke-width="3.2" stroke-linecap="round" />
+              </svg>
+            </div>
+
+            <p class="hero-handwritten">100% free · ₹0 forever · no watermark</p>
+
+            <p class="hero-desc">
+              Made a song on Suno or have a favourite photo? Now give it a video. Upload your track or image,
+              pick a cinematic 3D or Graphic style, and watch your song come alive.
+            </p>
+
+            <div class="hero-cta-row">
+              <button type="button" class="btn-primary-pill btn-lg" id="homePickStyleBtn">
+                Pick a style, make your video &nbsp;›
+              </button>
+              <button type="button" class="btn-outline-pill btn-lg" id="homeImageModeBtn">
+                Image to Lyrics
+              </button>
+            </div>
+          </div>
+
+          <!-- Right: Available Sizes with 3 stepped glowing video mockups -->
+          <div class="home-hero-right">
+            <div class="sizes-head">
+              <span class="nav-pill-new">NEW</span>
+              <h2 class="sizes-title">Available Sizes</h2>
+              <p class="sizes-sub">Create your lyrical video in the perfect format for every platform.</p>
+            </div>
+
+            <div class="sizes-mockups-stage">
+              <div class="size-mockup-item m-16-9" data-launch-style="aditya2" data-launch-aspect="16:9">
+                <div class="mockup-screen">
+                  <canvas class="live-showcase-canvas" data-style="aditya2" data-aspect="16:9"></canvas>
+                  <div class="mockup-bar">
+                    <span>❚❚</span><span class="bar-line"><i style="width:36%"></i></span><span>0:01</span>
+                  </div>
+                </div>
+                <div class="mockup-caption">
+                  <strong>▶ 16:9</strong>
+                  <span>YouTube</span>
+                </div>
+              </div>
+
+              <div class="size-mockup-item m-1-1" data-launch-style="aditya2" data-launch-aspect="1:1">
+                <div class="mockup-screen">
+                  <canvas class="live-showcase-canvas" data-style="aditya2" data-aspect="1:1"></canvas>
+                  <div class="mockup-bar">
+                    <span>❚❚</span><span class="bar-line"><i style="width:45%"></i></span><span>0:01</span>
+                  </div>
+                </div>
+                <div class="mockup-caption">
+                  <strong>▣ 1:1</strong>
+                  <span>Instagram Posts</span>
+                </div>
+              </div>
+
+              <div class="size-mockup-item m-9-16" data-launch-style="aditya2" data-launch-aspect="9:16">
+                <div class="mockup-screen">
+                  <canvas class="live-showcase-canvas" data-style="aditya2" data-aspect="9:16"></canvas>
+                  <div class="mockup-bar">
+                    <span>❚❚</span><span class="bar-line"><i style="width:52%"></i></span><span>0:01</span>
+                  </div>
+                </div>
+                <div class="mockup-caption">
+                  <strong>▮ 9:16</strong>
+                  <span>Reels • Shorts</span>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
 
-        <!-- 3 Aspect Ratio Live Preview Showcase -->
-        <div class="formats-showcase" aria-label="Live aspect ratio previews">
-          <div class="format-preview-card format-16-9" data-launch-style="ivy-fire-opal" data-launch-aspect="16:9">
-            <div class="format-label-top">
-              <span class="mono-chip">16:9 YOUTUBE</span>
-              <span class="mono-chip free">FREE HD</span>
-            </div>
-            <canvas class="live-showcase-canvas" data-style="ivy-fire-opal" data-aspect="16:9"></canvas>
-            <div class="format-hover-cta">Open 16:9 Studio →</div>
+        <!-- Home Step 2: Your song. A new lyric video every click. -->
+        <section class="home-interactive-section">
+          <h2 class="home-sec-h2">Your song. <span class="pink">A new lyric video</span> every click.</h2>
+          <p class="home-sec-sub">Drop your song or photo, pick the style, then click the preview for a new look until you love it.</p>
+
+          <div class="home-steps-pills">
+            <span class="step-chip active"><i>1</i> Drop your song</span>
+            <span class="step-chip"><i>2</i> Pick or sync lyrics</span>
+            <span class="step-chip"><i>3</i> Click video for a new look</span>
+            <span class="step-chip"><i>4</i> Export Free HD</span>
           </div>
 
-          <div class="format-preview-card format-1-1" data-launch-style="aurora-depth" data-launch-aspect="1:1">
-            <div class="format-label-top">
-              <span class="mono-chip">1:1 IMAGE + LYRICS</span>
-              <span class="mono-chip free">FREE HD</span>
-            </div>
-            <canvas class="live-showcase-canvas" data-style="aurora-depth" data-aspect="1:1"></canvas>
-            <div class="format-hover-cta">Open 1:1 Photo Studio →</div>
-          </div>
-
-          <div class="format-preview-card format-9-16" data-launch-style="uma-emerald" data-launch-aspect="9:16">
-            <div class="format-label-top">
-              <span class="mono-chip">9:16 REELS / SHORTS</span>
-              <span class="mono-chip free">FREE HD</span>
-            </div>
-            <canvas class="live-showcase-canvas" data-style="uma-emerald" data-aspect="9:16"></canvas>
-            <div class="format-hover-cta">Open 9:16 Reels →</div>
-          </div>
-        </div>
-
-        <!-- Interactive 4-Step Quick Dropper -->
-        <div class="quick-workflow-panel">
-          <div class="quick-workflow-head">
-            <div>
-              <p class="mono-eyebrow">INSTANT START · NO LOGIN REQUIRED</p>
-              <h2 class="section-h2">Drop a song or photo to start right now</h2>
-            </div>
-            <button type="button" class="btn-outline-pill" id="homeDemoTrackBtn">Load Demo Song + Artwork</button>
-          </div>
-
-          <div class="quick-drop-grid">
-            <label class="quick-drop-box" id="homeAudioDrop">
+          <div class="home-dropzone-card" id="homeMainDrop">
+            <label class="drop-circle-wrap" for="homeAudioInput">
               <input type="file" id="homeAudioInput" accept="audio/*,.mp3,.wav,.m4a,.ogg,.aac" hidden />
-              <span class="step-num">01</span>
-              <h3>Drop Music Track</h3>
-              <p>MP3, WAV, M4A, or OGG — stays 100% private on your device.</p>
-              <span class="drop-pill">Choose Audio File</span>
+              <span class="rainbow-music-circle" aria-hidden="true">♫</span>
+              <strong>Drop your song here</strong>
+              <span class="drop-sub">MP3, M4A, WAV, or OGG — 100% free &amp; private</span>
             </label>
 
-            <label class="quick-drop-box" id="homeImageDrop">
-              <input type="file" id="homeImageInput" accept="image/*" multiple hidden />
-              <span class="step-num">02</span>
-              <h3>Drop Photo / Album Art</h3>
-              <p>Upload 1 or multiple photos for Image-to-Lyrics &amp; Photo 3D.</p>
-              <span class="drop-pill">Choose Image(s)</span>
-            </label>
-
-            <div class="quick-drop-box clickable" id="homeOpenGraphicBtn">
-              <span class="step-num">03</span>
-              <h3>Pick Any of 54 Styles</h3>
-              <p>Graphic, 3D, Kinetic, Pop, Comic, Acoustic Strings &amp; Photo 3D.</p>
-              <span class="drop-pill accent">Browse Graphic Styles →</span>
-            </div>
-
-            <div class="quick-drop-box clickable" id="homeExportInfoBtn">
-              <span class="step-num">04</span>
-              <h3>Sync &amp; Export Free HD</h3>
-              <p>Auto Beat Sync, Lyric Tap, or SRT — export 720p/1080p free.</p>
-              <span class="drop-pill">Open Studio →</span>
+            <div class="home-drop-actions">
+              <label class="btn-outline-pill">
+                <input type="file" id="homeImageInput" accept="image/*" multiple hidden />
+                Upload Photo (Image to Lyrics)
+              </label>
+              <button type="button" class="btn-primary-pill" id="homeDemoTrackBtn">Try Built-in Demo Song →</button>
             </div>
           </div>
-        </div>
+        </section>
 
-        <!-- Curated Home Collection Strips -->
-        <section class="home-collection-section">
-          <div class="collection-header">
+        <!-- Featured Graphic & Photo Strips -->
+        <section class="home-strip-section">
+          <div class="strip-head">
             <div>
-              <p class="mono-eyebrow">12 PRESETS · BOLD POSTER &amp; VECTOR MOTION</p>
+              <p class="mono-eyebrow">16 STYLES · POSTER &amp; MOTION TYPOGRAPHY</p>
               <h2 class="section-h2">Graphic Typography</h2>
             </div>
-            <button type="button" class="btn-outline-pill" data-open-cat="graphic">See all Graphic styles →</button>
+            <button type="button" class="btn-outline-pill" data-open-cat="graphic">Explore Graphic styles →</button>
           </div>
           <div class="cs-collage" id="homeGraphicStrip"></div>
-        </section>
-
-        <section class="home-collection-section">
-          <div class="collection-header">
-            <div>
-              <p class="mono-eyebrow">6 PRESETS · ALBUM ART, PORTRAITS &amp; SLIDESHOWS</p>
-              <h2 class="section-h2">Image to Lyrics &amp; Photo 3D</h2>
-            </div>
-            <button type="button" class="btn-outline-pill" data-open-cat="photo">See all Photo styles →</button>
-          </div>
-          <div class="cs-collage" id="homePhotoStrip"></div>
-        </section>
-
-        <section class="home-collection-section">
-          <div class="collection-header">
-            <div>
-              <p class="mono-eyebrow">36 MORE PRESETS · 3D, KINETIC, ACOUSTIC &amp; BOOK</p>
-              <h2 class="section-h2">Explore every mood</h2>
-            </div>
-            <button type="button" class="btn-outline-pill" data-open-cat="all">View all 54 styles →</button>
-          </div>
-          <div class="cs-collage" id="homeMixedStrip"></div>
         </section>
       </div>
     </section>
 
-    <!-- ==================== VIEW 2: STYLES GALLERY ==================== -->
+    <!-- ==================== VIEW 2: STYLES GALLERY (/styles?cat=graphic) ==================== -->
     <section id="view-styles" class="page-view" hidden>
       <div class="container">
-        <div class="hero-block styles-hero">
-          <p class="mono-eyebrow" id="stylesEyebrow">54 STYLES · 100% FREE FOREVER · NO WATERMARK</p>
+        <div class="styles-hero">
+          <p class="mono-eyebrow" id="stylesEyebrow">52 STYLES · 100% FREE FOREVER</p>
           <h1 class="display-h1">Find the look of your song.</h1>
           <p class="hero-lead">
-            Watch a style move, then click it to make your video. Every style works with any song or uploaded photo —
-            both 720p HD and Full HD 1080p exports are completely free.
+            Watch a style move, then tap it to make your video. Every style works with any song or photo.
+            Both 720p HD and Full HD 1080p exports are completely free — zero credits needed.
           </p>
 
-          <!-- Format Callout Card matching reference -->
+          <!-- Format Callout Card matching screenshot -->
           <div class="format-callout-card">
             <div class="format-callout-icon" aria-hidden="true">
               <svg width="88" height="36" viewBox="0 0 88 36" fill="none">
@@ -216,18 +215,18 @@
             <div class="format-callout-text">
               <p class="callout-title">Previews play in 16:9. Your video can be 16:9, 1:1 or 9:16.</p>
               <p class="callout-desc">
-                Pick the size in the Studio before you export. Export full songs or trimmed Reels &amp; Shorts clips with zero fees,
-                using either music audio or custom background images.
+                Pick the size in the Studio before you export. Export full songs or trimmed clips for Reels and Shorts —
+                supports Music-to-Lyrics and custom Photo/Image-to-Lyrics.
               </p>
             </div>
           </div>
         </div>
 
-        <!-- Category Filter Chips & Search -->
+        <!-- Exact 11 Category Chips + Clean Search Bar -->
         <div class="styles-toolbar">
-          <div class="category-pills" id="categoryPills" role="tablist" aria-label="Sort styles by category"></div>
+          <div class="category-pills" id="categoryPills" role="tablist" aria-label="Sort styles"></div>
 
-          <div class="search-meta-row">
+          <div class="search-row-clean">
             <div class="search-input-wrap">
               <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <circle cx="11" cy="11" r="8"></circle>
@@ -236,473 +235,332 @@
               <input type="search" id="styleSearchInput" placeholder="Search styles by name" autocomplete="off" />
               <button type="button" id="styleSearchClear" class="search-clear-btn" hidden aria-label="Clear search">×</button>
             </div>
-
-            <div class="gallery-controls-right">
-              <div class="preview-lang-toggle" role="group" aria-label="Preview sample lyrics language">
-                <button type="button" class="lang-chip active" data-sample-lang="hinglish">Tu Mil / Hindi</button>
-                <button type="button" class="lang-chip" data-sample-lang="english">English</button>
-              </div>
-              <span class="mono-meta" id="stylesResultMeta">Showing 12 styles</span>
-            </div>
           </div>
         </div>
 
-        <!-- 4-Column Seamless Collage -->
+        <!-- Spotlight Card (shown on 3D Book / Photo 3D / Photo 3D Typography like reference) -->
+        <div id="spotlightContainer" class="spotlight-card" hidden></div>
+
+        <!-- 4-Column Seamless Collage Grid -->
         <div id="stylesGrid" class="styles-collage-wrapper"></div>
 
         <div id="stylesEmptyState" class="empty-state-box" hidden>
           <p class="empty-title">No style with that name yet.</p>
-          <p class="empty-sub">Try clearing the search or switching back to All Styles or Graphic Typography.</p>
+          <p class="empty-sub">Try clearing the search or picking Graphic Typography.</p>
           <button type="button" class="btn-outline-pill" id="resetFiltersBtn">Show Graphic Typography</button>
         </div>
       </div>
     </section>
 
-    <!-- ==================== VIEW 3: STUDIO ==================== -->
+    <!-- ==================== VIEW 3: STUDIO (Exact clean split card layout) ==================== -->
     <section id="view-studio" class="page-view" hidden>
       <div class="container studio-container">
-        <!-- Studio Top Ribbon -->
-        <div class="studio-topbar">
-          <div class="studio-topbar-left">
-            <button type="button" class="studio-style-pill" id="studioActiveStyleBtn" title="Change animation style">
-              <span class="style-dot" id="studioStyleDot"></span>
-              <span id="studioStyleName">Ivy Fire Opal</span>
-              <span class="style-cat-tag" id="studioStyleCat">Graphic</span>
-            </button>
-            <button type="button" class="btn-ghost-sm" id="studioShuffleStyleBtn" title="Shuffle style (Shortcut: S)">Shuffle Look</button>
+        <div class="studio-page-header">
+          <div>
+            <h1 class="studio-h1">Studio <span class="studio-style-slug" id="studioStyleSlug">ivy-fire-opal</span></h1>
+            <p class="studio-sub-copy">See how the Studio works — upload your song or photo and export free HD video with zero credits.</p>
           </div>
-
-          <div class="studio-topbar-center">
-            <div class="aspect-switcher" id="studioAspectSwitcher" role="group" aria-label="Video aspect ratio">
-              <button type="button" class="aspect-btn active" data-aspect="16:9">16:9 YouTube</button>
-              <button type="button" class="aspect-btn" data-aspect="1:1">1:1 Square</button>
-              <button type="button" class="aspect-btn" data-aspect="9:16">9:16 Reels</button>
-            </div>
-          </div>
-
-          <div class="studio-topbar-right">
-            <button type="button" class="btn-ghost-sm" id="studioDemoPresetBtn">Demo Song &amp; Art</button>
-            <button type="button" class="btn-primary-pill btn-sm" id="studioQuickExportBtn">Export Free HD</button>
+          <div class="studio-header-links">
+            <button type="button" class="btn-ghost-sm" id="studioDemoPresetBtn">↻ Demo Song</button>
+            <button type="button" class="btn-link-coral" data-nav="guide">How to use the Studio ↗</button>
           </div>
         </div>
 
-        <!-- Split Workspace -->
-        <div class="studio-workspace">
-          <!-- Left: Live Preview Stage & Transport -->
-          <div class="studio-stage-col">
-            <div class="stage-viewport" id="stageViewport" data-aspect="16:9">
-              <canvas id="studioCanvas" width="1280" height="720"></canvas>
+        <div class="studio-main-card">
+          <div class="studio-card-toprow">
+            <div class="studio-step-pill"><span class="step-dot">1</span> <span id="studioStepTitle">Drop your song or photo</span></div>
 
-              <!-- Tap Mode Live Overlay -->
-              <div class="tap-hud" id="tapHud" hidden>
-                <div class="tap-hud-head">
-                  <span class="mono-chip coral">LYRIC TAP ACTIVE</span>
-                  <div class="tap-speed-group">
-                    <button type="button" class="speed-btn active" data-rate="1">1.0×</button>
-                    <button type="button" class="speed-btn" data-rate="0.75">0.75×</button>
-                  </div>
-                </div>
-                <div class="tap-hud-lines">
-                  <p class="tap-current" id="tapCurrentLabel">Press Space or Tap when ready...</p>
-                  <p class="tap-next" id="tapNextLabel">Next line</p>
-                </div>
-                <div class="tap-hud-actions">
-                  <button type="button" class="btn-primary-pill" id="tapHitBtn">TAP LINE (Space)</button>
-                  <button type="button" class="btn-outline-pill" id="tapUndoBtn">Undo</button>
-                  <button type="button" class="btn-ghost-sm" id="tapFinishBtn">Done</button>
-                </div>
-              </div>
+            <div class="aspect-switcher" id="studioAspectSwitcher" role="group" aria-label="Video aspect ratio">
+              <button type="button" class="aspect-btn active" data-aspect="16:9">16:9</button>
+              <button type="button" class="aspect-btn" data-aspect="1:1">1:1</button>
+              <button type="button" class="aspect-btn" data-aspect="9:16">9:16</button>
             </div>
 
-            <!-- Playback Transport -->
-            <div class="transport-bar">
-              <button type="button" class="transport-play-btn" id="playPauseBtn" aria-label="Play or pause preview">
-                <svg id="playIcon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M6 4l15 8-15 8V4z"></path>
-                </svg>
-                <svg id="pauseIcon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" hidden>
-                  <rect x="6" y="4" width="4" height="16"></rect>
-                  <rect x="14" y="4" width="4" height="16"></rect>
-                </svg>
-              </button>
-
-              <div class="transport-timeline">
-                <div class="timeline-labels">
-                  <span id="currentTimeLabel" class="mono-time">00:00.0</span>
-                  <span id="activeLyricMini" class="active-lyric-mini">Ready to play</span>
-                  <span id="totalTimeLabel" class="mono-time">00:24.0</span>
-                </div>
-                <div class="scrubber-wrap">
-                  <input type="range" id="scrubberInput" min="0" max="24" step="0.02" value="0" aria-label="Audio playback position" />
-                  <div class="cue-markers" id="cueMarkersLayer" aria-hidden="true"></div>
-                </div>
-              </div>
-
-              <div class="transport-extras">
-                <input type="range" id="volumeSlider" min="0" max="1" step="0.05" value="0.85" title="Volume" aria-label="Playback volume" />
-                <button type="button" class="btn-ghost-sm" id="saveFramePngBtn" title="Download current frame as PNG">PNG</button>
-              </div>
+            <div class="studio-top-right-btns">
+              <button type="button" class="btn-ghost-sm" id="studioShuffleStyleBtn">Click look: <strong id="studioStyleName">Ivy Fire Opal</strong></button>
             </div>
           </div>
 
-          <!-- Right: 4-Tab Control Drawer -->
-          <aside class="studio-controls-col">
-            <div class="studio-tabs" role="tablist">
-              <button type="button" class="studio-tab active" data-tab="media" id="tabBtnMedia">1. Media</button>
-              <button type="button" class="studio-tab" data-tab="lyrics" id="tabBtnLyrics">2. Lyrics</button>
-              <button type="button" class="studio-tab" data-tab="style" id="tabBtnStyle">3. Style</button>
-              <button type="button" class="studio-tab" data-tab="export" id="tabBtnExport">4. Export</button>
-            </div>
+          <div class="studio-workspace">
+            <!-- Left: Live Preview Stage & Transport -->
+            <div class="studio-stage-col">
+              <div class="stage-viewport" id="stageViewport" data-aspect="16:9">
+                <canvas id="studioCanvas" width="1280" height="720" title="Click canvas to shuffle style"></canvas>
 
-            <div class="studio-tab-body">
-              <!-- TAB 1: MEDIA (MUSIC + IMAGES) -->
-              <div class="tab-pane active" id="pane-media">
-                <div class="control-card">
-                  <div class="card-head-row">
-                    <h3>Music Track</h3>
-                    <span class="mono-badge" id="audioStatusBadge">Demo Synth Active</span>
-                  </div>
-
-                  <label class="upload-drop-area" id="studioAudioDrop">
-                    <input type="file" id="studioAudioInput" accept="audio/*,.mp3,.wav,.m4a,.ogg,.aac" hidden />
-                    <span class="upload-main">Drop MP3, WAV, M4A, or OGG here</span>
-                    <span class="upload-sub">or click to choose audio from device (100% private)</span>
-                  </label>
-
-                  <div class="track-meta-row">
-                    <span id="studioTrackName" class="track-name">SwarFlick Chill Synth (Demo).wav</span>
-                    <button type="button" class="btn-link-coral" id="restoreDemoAudioBtn">Use Demo Song</button>
-                  </div>
-
-                  <canvas id="waveformCanvas" width="420" height="54" class="waveform-canvas"></canvas>
-
-                  <div class="trim-controls">
-                    <div class="trim-head">
-                      <span>Clip Trim Window</span>
-                      <div class="quick-clip-btns">
-                        <button type="button" class="mini-pill" data-clip="15">15s</button>
-                        <button type="button" class="mini-pill" data-clip="30">30s</button>
-                        <button type="button" class="mini-pill" data-clip="60">60s</button>
-                        <button type="button" class="mini-pill active" data-clip="full">Full</button>
-                      </div>
+                <!-- Tap Mode Live HUD -->
+                <div class="tap-hud" id="tapHud" hidden>
+                  <div class="tap-hud-head">
+                    <span class="mono-chip coral">LYRIC TAP ACTIVE</span>
+                    <div class="tap-speed-group">
+                      <button type="button" class="speed-btn active" data-rate="1">1.0×</button>
+                      <button type="button" class="speed-btn" data-rate="0.75">0.75×</button>
                     </div>
-                    <div class="two-col-inputs">
-                      <label class="field-label">
-                        Start (s)
-                        <input type="number" id="trimStartInput" min="0" step="0.5" value="0" />
-                      </label>
-                      <label class="field-label">
-                        End (s)
-                        <input type="number" id="trimEndInput" min="1" step="0.5" value="24" />
-                      </label>
-                    </div>
+                  </div>
+                  <div class="tap-hud-lines">
+                    <p class="tap-current" id="tapCurrentLabel">Press Space or Tap when ready...</p>
+                    <p class="tap-next" id="tapNextLabel">Next line</p>
+                  </div>
+                  <div class="tap-hud-actions">
+                    <button type="button" class="btn-primary-pill" id="tapHitBtn">TAP LINE (Space)</button>
+                    <button type="button" class="btn-outline-pill" id="tapUndoBtn">Undo</button>
+                    <button type="button" class="btn-ghost-sm" id="tapFinishBtn">Done</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Transport Bar -->
+              <div class="transport-bar">
+                <button type="button" class="transport-play-btn" id="playPauseBtn" aria-label="Play or pause preview">
+                  <svg id="playIcon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M6 4l15 8-15 8V4z"></path>
+                  </svg>
+                  <svg id="pauseIcon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" hidden>
+                    <rect x="6" y="4" width="4" height="16"></rect>
+                    <rect x="14" y="4" width="4" height="16"></rect>
+                  </svg>
+                </button>
+
+                <div class="transport-timeline">
+                  <div class="timeline-labels">
+                    <span id="currentTimeLabel" class="mono-time">00:00.0</span>
+                    <span id="activeLyricMini" class="active-lyric-mini">Ready</span>
+                    <span id="totalTimeLabel" class="mono-time">00:24.0</span>
+                  </div>
+                  <div class="scrubber-wrap">
+                    <input type="range" id="scrubberInput" min="0" max="24" step="0.02" value="0" aria-label="Audio playback position" />
+                    <div class="cue-markers" id="cueMarkersLayer" aria-hidden="true"></div>
                   </div>
                 </div>
 
-                <!-- Image to Lyrics Card -->
-                <div class="control-card">
-                  <div class="card-head-row">
-                    <h3>Background Image(s) · Image to Lyrics</h3>
+                <div class="transport-extras">
+                  <input type="range" id="volumeSlider" min="0" max="1" step="0.05" value="0.85" title="Volume" aria-label="Playback volume" />
+                  <button type="button" class="btn-ghost-sm" id="saveFramePngBtn" title="Download frame PNG">PNG</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Clean Progressive Cards matching Studio screenshot -->
+            <aside class="studio-controls-col">
+              <!-- Step 1: Dashed Upload Card + Image to Lyrics -->
+              <div class="studio-step-box">
+                <label class="dashed-upload-card" id="studioAudioDrop">
+                  <input type="file" id="studioAudioInput" accept="audio/*,.mp3,.wav,.m4a,.ogg,.aac" hidden />
+                  <span class="pink-circle-icon" aria-hidden="true">♫</span>
+                  <span class="upload-title">Upload your song</span>
+                  <span class="upload-sub" id="studioTrackName">MP3, WAV or M4A · or drop it here (Demo active)</span>
+                </label>
+
+                <canvas id="waveformCanvas" width="420" height="44" class="waveform-canvas"></canvas>
+
+                <div class="trim-bar-row">
+                  <div class="quick-clip-btns">
+                    <button type="button" class="mini-pill" data-clip="15">15s</button>
+                    <button type="button" class="mini-pill" data-clip="30">30s</button>
+                    <button type="button" class="mini-pill" data-clip="60">60s</button>
+                    <button type="button" class="mini-pill active" data-clip="full">Full</button>
+                  </div>
+                  <div class="trim-inputs-inline">
+                    <input type="number" id="trimStartInput" min="0" step="0.5" value="0" aria-label="Trim start seconds" />
+                    <span>–</span>
+                    <input type="number" id="trimEndInput" min="1" step="0.5" value="24" aria-label="Trim end seconds" />
+                    <span>s</span>
+                  </div>
+                </div>
+
+                <!-- Image to Lyrics toggle & drop -->
+                <div class="image-toggle-panel">
+                  <div class="card-head-row compact">
+                    <span class="panel-label">Background Photo · Image to Lyrics</span>
                     <label class="toggle-switch">
                       <input type="checkbox" id="useImageBgToggle" />
                       <span class="toggle-slider"></span>
                     </label>
                   </div>
 
-                  <label class="upload-drop-area compact" id="studioImageDrop">
-                    <input type="file" id="studioImageInput" accept="image/*" multiple hidden />
-                    <span class="upload-main">Upload Photo, Couple Pic, or Album Cover</span>
-                    <span class="upload-sub">Supports JPG, PNG, WEBP · Multi-image slideshow ready</span>
-                  </label>
-
-                  <div class="image-gallery-strip" id="imageThumbsRow"></div>
-
-                  <div class="two-col-inputs">
-                    <label class="field-label">
-                      Photo Motion Effect
-                      <select id="imageModeSelect">
+                  <div class="image-controls-collapse" id="imageControlsBody">
+                    <div class="image-gallery-strip" id="imageThumbsRow"></div>
+                    <div class="image-actions-row">
+                      <label class="btn-ghost-sm file-btn" id="studioImageDrop">
+                        <input type="file" id="studioImageInput" accept="image/*" multiple hidden />
+                        + Add Photo(s)
+                      </label>
+                      <select id="imageModeSelect" class="compact-select" aria-label="Photo motion effect">
                         <option value="auto">Style Default</option>
                         <option value="backdrop">Full Bleed Backdrop</option>
                         <option value="behind-text">Photo 3D Depth Layer</option>
-                        <option value="ken-burns">Cinema Ken Burns Zoom</option>
-                        <option value="beat-pulse">Beat-Reactive Pulse</option>
-                        <option value="vinyl">Spinning Vinyl Record</option>
-                        <option value="polaroid">Floating Polaroid Card</option>
-                        <option value="split-card">Editorial Split Frame</option>
+                        <option value="ken-burns">Cinema Ken Burns</option>
+                        <option value="beat-pulse">Beat Pulse Zoom</option>
+                        <option value="vinyl">Spinning Vinyl</option>
+                        <option value="polaroid">Floating Polaroid</option>
                       </select>
-                    </label>
-                    <label class="field-label">
-                      Slideshow Switch (s)
-                      <input type="number" id="slideshowIntervalInput" min="2" max="30" step="1" value="6" />
-                    </label>
-                  </div>
-
-                  <div class="sliders-stack">
-                    <label class="slider-row">
-                      <span>Photo Opacity</span>
-                      <input type="range" id="imgOpacitySlider" min="0.15" max="1" step="0.05" value="0.95" />
-                    </label>
-                    <label class="slider-row">
-                      <span>Backdrop Blur</span>
-                      <input type="range" id="imgBlurSlider" min="0" max="18" step="1" value="0" />
-                    </label>
-                    <label class="slider-row">
-                      <span>Dark Contrast Dim</span>
-                      <input type="range" id="imgDimSlider" min="0" max="0.8" step="0.05" value="0.28" />
-                    </label>
+                    </div>
                   </div>
                 </div>
               </div>
 
-              <!-- TAB 2: LYRICS & SYNC -->
-              <div class="tab-pane" id="pane-lyrics" hidden>
-                <div class="control-card">
-                  <div class="card-head-row">
-                    <h3>Song Lyrics</h3>
-                    <div class="inline-btn-group">
-                      <label class="btn-ghost-sm file-btn">
-                        Import .SRT / .LRC
-                        <input type="file" id="srtFileInput" accept=".srt,.lrc,.txt" hidden />
-                      </label>
-                      <button type="button" class="btn-ghost-sm" id="exportSrtBtn">Download .SRT</button>
+              <!-- Step 2: Lyrics Accordion Card -->
+              <details class="studio-accordion" id="lyricsAccordion" open>
+                <summary class="accordion-head">
+                  <div class="acc-title-wrap">
+                    <span class="acc-ring"></span>
+                    <div>
+                      <strong>Lyrics</strong>
+                      <small id="cueCountLabel">8 lines timed · Auto Beat Sync, Tap &amp; SRT</small>
                     </div>
                   </div>
-
-                  <textarea id="lyricsTextarea" rows="6" placeholder="Paste your Hindi, Hinglish, Punjabi, or English lyrics — one line per phrase..."></textarea>
-
+                  <span class="acc-chevron">▾</span>
+                </summary>
+                <div class="accordion-body">
+                  <textarea id="lyricsTextarea" rows="4" placeholder="Paste your Hindi, Hinglish, Punjabi, or English lyrics..."></textarea>
                   <div class="lyrics-actions-grid">
                     <button type="button" class="btn-outline-pill btn-sm" id="applyLyricsBtn">Apply Text</button>
-                    <button type="button" class="btn-outline-pill btn-sm" id="splitLinesBtn">Split Short Chunks</button>
+                    <button type="button" class="btn-outline-pill btn-sm" id="splitLinesBtn">Reels Chunks</button>
                     <button type="button" class="btn-primary-pill btn-sm" id="autoBeatSyncBtn">Auto Beat Sync</button>
-                    <button type="button" class="btn-gold-pill btn-sm" id="startTapModeBtn">Lyric Tap Sync</button>
+                    <button type="button" class="btn-gold-pill btn-sm" id="startTapModeBtn">Lyric Tap (Space)</button>
                   </div>
-                </div>
-
-                <div class="control-card">
-                  <div class="card-head-row">
-                    <h3>Timed Cue List</h3>
-                    <span class="mono-meta" id="cueCountLabel">8 lines timed</span>
+                  <div class="srt-row">
+                    <label class="btn-ghost-sm file-btn">
+                      Import .SRT / .LRC
+                      <input type="file" id="srtFileInput" accept=".srt,.lrc,.txt" hidden />
+                    </label>
+                    <button type="button" class="btn-ghost-sm" id="exportSrtBtn">Download .SRT</button>
                   </div>
                   <div class="cue-list" id="cueListContainer"></div>
                 </div>
-              </div>
+              </details>
 
-              <!-- TAB 3: STYLE & CUSTOMIZER -->
-              <div class="tab-pane" id="pane-style" hidden>
-                <div class="control-card">
-                  <div class="card-head-row">
-                    <h3>Preset Look</h3>
-                    <select id="studioCatSelect" class="compact-select" aria-label="Filter studio style presets"></select>
+              <!-- Step 3: Style & Customize Accordion -->
+              <details class="studio-accordion" id="styleAccordion">
+                <summary class="accordion-head">
+                  <div class="acc-title-wrap">
+                    <span class="acc-ring"></span>
+                    <div>
+                      <strong>Style &amp; Colors</strong>
+                      <small>Switch all 52 presets, fonts, or custom handle tag</small>
+                    </div>
+                  </div>
+                  <span class="acc-chevron">▾</span>
+                </summary>
+                <div class="accordion-body">
+                  <div class="card-head-row compact">
+                    <select id="studioCatSelect" class="compact-select" aria-label="Filter style category"></select>
+                    <button type="button" class="btn-link-coral" id="resetCustomStyleBtn">Reset</button>
                   </div>
                   <div class="studio-mini-styles" id="studioStyleMiniGrid"></div>
-                </div>
-
-                <div class="control-card">
-                  <div class="card-head-row">
-                    <h3>Customize Look</h3>
-                    <button type="button" class="btn-link-coral" id="resetCustomStyleBtn">Reset Defaults</button>
-                  </div>
-
                   <div class="color-pickers-row">
-                    <label class="color-chip">
-                      <span>Text</span>
-                      <input type="color" id="customTextColor" value="#ffffff" />
-                    </label>
-                    <label class="color-chip">
-                      <span>Accent</span>
-                      <input type="color" id="customAccentColor" value="#ff4f70" />
-                    </label>
-                    <label class="color-chip">
-                      <span>Backdrop</span>
-                      <input type="color" id="customBgColor" value="#0a090c" />
-                    </label>
-                    <label class="toggle-inline">
-                      <input type="checkbox" id="overrideColorsCheck" />
-                      <span>Use custom colors</span>
-                    </label>
+                    <label class="color-chip"><span>Text</span><input type="color" id="customTextColor" value="#ffffff" /></label>
+                    <label class="color-chip"><span>Accent</span><input type="color" id="customAccentColor" value="#ff4f70" /></label>
+                    <label class="color-chip"><span>Bg</span><input type="color" id="customBgColor" value="#0a090c" /></label>
+                    <label class="toggle-inline"><input type="checkbox" id="overrideColorsCheck" /><span>Custom</span></label>
                   </div>
-
                   <div class="two-col-inputs">
-                    <label class="field-label">
-                      Typography Font
-                      <select id="customFontSelect">
-                        <option value="auto">Style Default</option>
-                        <option value="'Bricolage Grotesque', sans-serif">Bricolage Grotesque</option>
-                        <option value="'Syne', sans-serif">Syne Display</option>
-                        <option value="'Bebas Neue', sans-serif">Bebas Neue</option>
-                        <option value="'Playfair Display', serif">Playfair Editorial</option>
-                        <option value="'Permanent Marker', cursive">Marker Street</option>
-                        <option value="'Noto Sans Devanagari', sans-serif">Hindi / Devanagari Clean</option>
-                      </select>
-                    </label>
-                    <label class="field-label">
-                      Visualizer Overlay
-                      <select id="visualizerModeSelect">
-                        <option value="auto">Style Default</option>
-                        <option value="none">Clean (No Bars)</option>
-                        <option value="bars">Bottom Spectrum Bars</option>
-                        <option value="ring">Center Pulse Halo</option>
-                        <option value="wave">Smooth Audio Wave</option>
-                        <option value="particles">Beat Ember Sparks</option>
-                      </select>
-                    </label>
+                    <select id="customFontSelect" class="compact-select" aria-label="Custom font">
+                      <option value="auto">Style Font</option>
+                      <option value="'Bricolage Grotesque', sans-serif">Bricolage Grotesque</option>
+                      <option value="'Syne', sans-serif">Syne Display</option>
+                      <option value="'Bebas Neue', sans-serif">Bebas Neue</option>
+                      <option value="'Playfair Display', serif">Playfair Serif</option>
+                      <option value="'Permanent Marker', cursive">Marker Street</option>
+                      <option value="'Noto Sans Devanagari', sans-serif">Hindi Devanagari</option>
+                    </select>
+                    <select id="visualizerModeSelect" class="compact-select" aria-label="Visualizer overlay">
+                      <option value="auto">Default Visualizer</option>
+                      <option value="none">Clean</option>
+                      <option value="bars">Spectrum Bars</option>
+                      <option value="ring">Center Halo</option>
+                      <option value="wave">Audio Wave</option>
+                      <option value="particles">Beat Sparks</option>
+                    </select>
                   </div>
-
-                  <div class="sliders-stack">
-                    <label class="slider-row">
-                      <span>Lyric Size</span>
-                      <input type="range" id="fontScaleSlider" min="0.65" max="1.45" step="0.05" value="1" />
-                    </label>
-                    <label class="slider-row">
-                      <span>Beat Motion Energy</span>
-                      <input type="range" id="beatIntensitySlider" min="0" max="1.8" step="0.1" value="1" />
-                    </label>
-                  </div>
-
-                  <label class="field-label">
-                    Optional Song Title / @Handle Tag (Leave blank for no watermark)
-                    <input type="text" id="creditTagInput" maxlength="48" placeholder="e.g. Tu Mil Jaae · @yourhandle" />
-                  </label>
+                  <input type="text" id="creditTagInput" class="credit-input" maxlength="48" placeholder="Optional credit tag (leave blank for zero watermark)" />
                 </div>
-              </div>
+              </details>
 
-              <!-- TAB 4: FREE VIDEO EXPORT -->
-              <div class="tab-pane" id="pane-export" hidden>
-                <div class="control-card export-hero-card">
-                  <div class="card-head-row">
-                    <h3>Free HD Video Export</h3>
-                    <span class="mono-chip free">₹0 · NO WATERMARK</span>
-                  </div>
-                  <p class="export-note">
-                    Renders your exact animated canvas synced cleanly with your music directly inside your browser.
-                    No server queue, no credits, no paid watermark removal.
-                  </p>
-
-                  <div class="export-options-grid">
-                    <div class="option-group">
-                      <span class="option-label">Quality</span>
-                      <div class="pill-choice-row" id="exportResChoices">
-                        <button type="button" class="choice-pill active" data-res="720">720p HD · Free</button>
-                        <button type="button" class="choice-pill" data-res="1080">1080p Full HD · Free</button>
-                      </div>
-                    </div>
-
-                    <div class="option-group">
-                      <span class="option-label">Frame Rate</span>
-                      <div class="pill-choice-row" id="exportFpsChoices">
-                        <button type="button" class="choice-pill active" data-fps="30">30 FPS</button>
-                        <button type="button" class="choice-pill" data-fps="60">60 FPS</button>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div class="export-summary-strip">
-                    <span>Output: <strong id="exportDimsSummary">1280 × 720</strong></span>
-                    <span>Duration: <strong id="exportDurationSummary">24.0s</strong></span>
-                    <span>Codec: <strong id="exportCodecSummary">Detecting...</strong></span>
-                  </div>
-
-                  <label class="toggle-inline">
-                    <input type="checkbox" id="exportMonitorAudioCheck" checked />
-                    <span>Play audio monitor while rendering</span>
-                  </label>
-
-                  <button type="button" class="btn-primary-pill btn-full btn-lg" id="startExportBtn">
-                    Render &amp; Download Free Video
+              <!-- Step 4: Resolution Cards (720p HD | Full HD 1080p) & Export CTA matching screenshot -->
+              <div class="export-cards-box">
+                <div class="res-cards-grid" id="exportResChoices">
+                  <button type="button" class="res-card active" data-res="720">
+                    <strong>720p HD</strong>
+                    <span>₹0 · Free</span>
                   </button>
+                  <button type="button" class="res-card" data-res="1080">
+                    <strong>Full HD 1080p</strong>
+                    <span>₹0 · Free</span>
+                  </button>
+                </div>
 
-                  <!-- Progress Panel -->
-                  <div class="export-progress-panel" id="exportProgressPanel" hidden>
-                    <div class="progress-head">
-                      <span id="exportProgressStatus">Rendering audio + frames...</span>
-                      <span id="exportProgressPct" class="mono-time">0%</span>
-                    </div>
-                    <div class="progress-track">
-                      <div class="progress-fill" id="exportProgressFill"></div>
-                    </div>
-                    <div class="progress-foot">
-                      <span id="exportProgressEta" class="mono-meta">Keep tab visible while recording</span>
-                      <button type="button" class="btn-ghost-sm" id="cancelExportBtn">Cancel</button>
-                    </div>
+                <div class="export-meta-inline">
+                  <span id="exportDimsSummary">1280 × 720</span>
+                  <span>·</span>
+                  <span id="exportCodecSummary">MP4 / WebM</span>
+                  <label class="toggle-inline compact">
+                    <input type="checkbox" id="exportMonitorAudioCheck" checked />
+                    <span>Monitor audio</span>
+                  </label>
+                </div>
+
+                <button type="button" class="btn-primary-pill btn-full btn-lg" id="startExportBtn">
+                  Export your video (Free)
+                </button>
+
+                <div class="export-progress-panel" id="exportProgressPanel" hidden>
+                  <div class="progress-head">
+                    <span id="exportProgressStatus">Rendering audio + HD frames...</span>
+                    <span id="exportProgressPct" class="mono-time">0%</span>
                   </div>
+                  <div class="progress-track">
+                    <div class="progress-fill" id="exportProgressFill"></div>
+                  </div>
+                  <div class="progress-foot">
+                    <span id="exportProgressEta" class="mono-meta">Keep tab visible while rendering</span>
+                    <button type="button" class="btn-ghost-sm" id="cancelExportBtn">Cancel</button>
+                  </div>
+                </div>
 
-                  <!-- Output Video Result -->
-                  <div class="export-result-panel" id="exportResultPanel" hidden>
-                    <p class="result-ready-title">Your free lyric video is ready!</p>
-                    <video id="exportedVideoPreview" controls playsinline></video>
-                    <div class="result-actions">
-                      <a id="downloadExportLink" class="btn-primary-pill" download="swarflick-lyric-video.webm">Download Video</a>
-                      <button type="button" class="btn-outline-pill" id="exportAgainBtn">Render Another</button>
-                    </div>
+                <div class="export-result-panel" id="exportResultPanel" hidden>
+                  <p class="result-ready-title">Your free lyric video is ready!</p>
+                  <video id="exportedVideoPreview" controls playsinline></video>
+                  <div class="result-actions">
+                    <a id="downloadExportLink" class="btn-primary-pill" download="swarflick-video.webm">Download Video</a>
+                    <button type="button" class="btn-outline-pill" id="exportAgainBtn">Render Another</button>
                   </div>
                 </div>
               </div>
-            </div>
-          </aside>
+            </aside>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== VIEW 4: STUDIO GUIDE ==================== -->
+    <!-- ==================== VIEW 4: GUIDE ==================== -->
     <section id="view-guide" class="page-view" hidden>
-      <div class="container guide-container">
-        <div class="hero-block">
+      <div class="container">
+        <div class="styles-hero">
           <p class="mono-eyebrow">STUDIO GUIDE · 100% FREE WORKFLOW</p>
-          <h1 class="display-h1">Make a lyric video in 3 minutes.</h1>
-          <p class="hero-lead">
-            Everything runs right inside your browser with Web Audio API and Canvas — meaning zero server cost,
-            zero paid credits, and complete privacy for unreleased songs and personal photos.
-          </p>
+          <h1 class="display-h1">Make a lyric video in 60 seconds.</h1>
+          <p class="hero-lead">Everything renders directly inside your browser — zero server cost, zero paid credits, zero watermarks.</p>
         </div>
-
         <div class="guide-grid">
           <article class="guide-card">
             <span class="step-num">01</span>
             <h2>Music to Lyrics</h2>
-            <p>
-              Drop any MP3, WAV, M4A, or OGG track into the Studio (or test instantly with our built-in demo song).
-              Use the Clip Trim inputs for quick 15s, 30s, or 60s Instagram Reels &amp; YouTube Shorts cuts.
-            </p>
+            <p>Drop any MP3, WAV, M4A, or OGG song into the Studio and use Clip Trim (<code>15s</code>, <code>30s</code>, <code>60s</code>, <code>Full</code>) for Reels, Shorts, or full YouTube tracks.</p>
           </article>
-
           <article class="guide-card">
             <span class="step-num">02</span>
             <h2>Image to Lyrics</h2>
-            <p>
-              Upload your album cover, portrait, couple photo, or aesthetic wallpaper in <strong>Media → Background Image</strong>.
-              Switch between <em>Photo 3D Depth Layer</em>, <em>Spinning Vinyl</em>, <em>Floating Polaroid</em>, or multi-photo <em>Cinema Ken Burns</em> slideshows.
-            </p>
+            <p>Turn on <strong>Background Photo · Image to Lyrics</strong>, upload 1 or more photos, and pick <em>Photo 3D Depth Layer</em>, <em>Spinning Vinyl</em>, <em>Polaroid</em>, or <em>Ken Burns</em>.</p>
           </article>
-
           <article class="guide-card">
             <span class="step-num">03</span>
-            <h2>Three Ways to Time Lyrics</h2>
-            <p>
-              <strong>Auto Beat Sync</strong> scans your song's vocal &amp; beat energy to auto-place lines.
-              <strong>Lyric Tap</strong> lets you tap <code>Spacebar</code> in rhythm at <code>0.75×</code> or <code>1×</code> speed.
-              Or import/export standard <code>.srt</code> &amp; <code>.lrc</code> files!
-            </p>
+            <h2>Free Lyric Timing</h2>
+            <p>Use <strong>Auto Beat Sync</strong> for instant RMS energy peak timing, <strong>Lyric Tap</strong> (press <code>Space</code> in rhythm at <code>1×</code> or <code>0.75×</code>), or import/export <code>.srt</code> / <code>.lrc</code>.</p>
           </article>
-
           <article class="guide-card">
             <span class="step-num">04</span>
-            <h2>Free HD Export &amp; Shortcuts</h2>
-            <p>
-              Choose <strong>16:9</strong>, <strong>1:1</strong>, or <strong>9:16</strong> at 720p or 1080p Full HD with no watermark.
-              Shortcuts in Studio: <code>Space</code> Play/Pause (or Tap line during Tap mode), <code>← / →</code> seek 2 seconds, <code>S</code> shuffle style.
-            </p>
+            <h2>Installable Free App</h2>
+            <p>Click <strong>Install App</strong> in the top bar (or Chrome's <em>Add to Home screen</em>) to use SwarFlick offline like a native app on phone or desktop.</p>
           </article>
-        </div>
-
-        <div class="guide-cta-banner">
-          <div>
-            <h3>Ready to make your first video?</h3>
-            <p>Pick from 54 Graphic, 3D, Kinetic, Pop, Comic, Acoustic &amp; Photo styles — totally free.</p>
-          </div>
-          <div class="hero-cta-row">
-            <button type="button" class="btn-primary-pill" data-nav="styles">Browse Styles</button>
-            <button type="button" class="btn-outline-pill" data-nav="studio">Open Studio</button>
-          </div>
         </div>
       </div>
     </section>
@@ -711,12 +569,12 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-brand">
-        <strong>SwarFlick</strong>
-        <span>Free Music &amp; Image to Lyrics Video Studio — 54 Animated Styles, 0 Credits, 0 Watermarks.</span>
+        <strong>DEKHO.free | SwarFlick</strong>
+        <span>Free Music &amp; Image to Lyrics Video Maker — 0 Credits, 0 Watermarks.</span>
       </div>
       <div class="footer-links">
         <button type="button" class="footer-link" data-open-cat="graphic">Graphic Typography</button>
-        <button type="button" class="footer-link" data-open-cat="photo">Image to Lyrics</button>
+        <button type="button" class="footer-link" data-open-cat="photo">Photo 3D</button>
         <button type="button" class="footer-link" data-nav="studio">Studio</button>
         <button type="button" class="footer-link" data-nav="guide">Guide</button>
       </div>

@@ -3,7 +3,6 @@ import {
   STYLES,
   BUILTIN_ARTWORKS,
   SAMPLE_LYRICS_HINGLISH,
-  SAMPLE_LYRICS_ENGLISH,
   getStyleById
 } from './styles-catalog.js';
 import { renderLyricFrame } from './canvas-renderer.js';
@@ -29,12 +28,9 @@ const state = {
   view: 'home',
   category: 'graphic',
   search: '',
-  sampleLang: 'hinglish',
 
-  // Studio media & playback
   selectedStyleId: 'ivy-fire-opal',
   aspect: '16:9',
-  activeTab: 'media',
   audioBuffer: null,
   audioTitle: 'SwarFlick Chill Synth (Demo).wav',
   isDemoAudio: true,
@@ -46,22 +42,19 @@ const state = {
   playbackRate: 1.0,
   volume: 0.85,
 
-  // Images for Image-to-Lyrics
-  images: [], // [{ id, name, img, url, builtin }]
+  images: [],
   useImageBg: false,
   imageMode: 'auto',
   slideshowSec: 6,
   imgOpacity: 0.95,
   imgBlur: 0,
-  imgDim: 0.28,
+  imgDim: 0.25,
 
-  // Lyrics & Tap Mode
   cues: [...SAMPLE_LYRICS_HINGLISH],
   tapMode: false,
   tapIndex: 0,
   tapHistory: [],
 
-  // Style customizer
   custom: {
     overrideColors: false,
     textColor: '#ffffff',
@@ -74,14 +67,12 @@ const state = {
     creditTag: ''
   },
 
-  // Export options
   exportRes: 720,
   exportFps: 30,
   exportAbort: null,
   lastExportUrl: null
 };
 
-// Web Audio playback nodes
 let audioCtx = null;
 let sourceNode = null;
 let analyserNode = null;
@@ -91,10 +82,10 @@ let playStartCtxTime = 0;
 let playStartSongOffset = 0;
 let studioRafId = 0;
 let homeRafId = 0;
+let spotlightRafId = 0;
 let hoveredGalleryRaf = 0;
 let hoveredCardState = null;
 
-// ==================== DOM ELEMENTS ====================
 const $ = (id) => document.getElementById(id);
 
 const views = {
@@ -114,12 +105,16 @@ function showToast(msg) {
   }, 3200);
 }
 
-// ==================== ROUTING & NAVIGATION ====================
+// ==================== ROUTING ====================
 function parseInitialRoute() {
   const params = new URLSearchParams(window.location.search);
   const hash = window.location.hash.replace(/^#/, '');
   const catParam = params.get('cat');
   const styleParam = params.get('style');
+  const fmtParam = params.get('fmt');
+
+  if (fmtParam === '916') state.aspect = '9:16';
+  else if (fmtParam === '11') state.aspect = '1:1';
 
   if (styleParam) {
     state.selectedStyleId = getStyleById(styleParam).id;
@@ -164,14 +159,14 @@ function setView(viewName, options = {}) {
     const navTarget = btn.dataset.nav;
     const isActive =
       navTarget === viewName ||
-      (navTarget === 'image-lyrics' && viewName === 'studio' && state.useImageBg && getStyleById(state.selectedStyleId).category === 'photo');
+      (navTarget === 'image-lyrics' && viewName === 'studio' && state.useImageBg && getStyleById(state.selectedStyleId).category.startsWith('photo'));
     btn.classList.toggle('active', isActive);
   });
 
-  // Close mobile drawer
   $('mobileDrawer').hidden = true;
   $('mobileMenuBtn').setAttribute('aria-expanded', 'false');
 
+  cancelAnimationFrame(spotlightRafId);
   if (viewName === 'styles') {
     renderStylesView();
   } else if (viewName === 'studio') {
@@ -193,25 +188,22 @@ function setView(viewName, options = {}) {
 function openImageToLyricsPreset() {
   state.useImageBg = true;
   const current = getStyleById(state.selectedStyleId);
-  if (current.category !== 'photo') {
+  if (!current.category.startsWith('photo')) {
     state.selectedStyleId = 'aurora-depth';
   }
-  state.activeTab = 'media';
   setView('studio');
-  showToast('Image-to-Lyrics mode enabled — upload your own photo or try the built-in art!');
+  showToast('Image-to-Lyrics ready — upload your photo or test the built-in art!');
 }
 
 function openStyleInStudio(styleId, aspectOverride = null) {
   const style = getStyleById(styleId);
   state.selectedStyleId = style.id;
   if (aspectOverride) state.aspect = aspectOverride;
-  if (style.photoShowcase) {
-    state.useImageBg = true;
-  }
+  if (style.photoShowcase) state.useImageBg = true;
   setView('studio');
 }
 
-// ==================== IMAGE LOADING ====================
+// ==================== IMAGES ====================
 function loadArtworkImage(src, name, builtin = false) {
   return new Promise((resolve) => {
     const img = new Image();
@@ -237,7 +229,6 @@ function handleImageFiles(fileList) {
     const url = URL.createObjectURL(file);
     loadArtworkImage(url, file.name, false).then((entry) => {
       if (!entry) return;
-      // Place user uploaded photos at the front!
       state.images.unshift(entry);
       state.useImageBg = true;
       renderImageThumbs();
@@ -254,7 +245,7 @@ function renderImageThumbs() {
   state.images.forEach((item, idx) => {
     const tile = document.createElement('div');
     tile.className = `img-thumb-item ${idx === 0 && state.useImageBg ? 'active' : ''}`;
-    tile.title = `${item.name} (click to prioritize)`;
+    tile.title = `${item.name} (click to select)`;
     const imgEl = document.createElement('img');
     imgEl.src = item.url;
     imgEl.alt = item.name;
@@ -332,12 +323,10 @@ async function handleAudioFile(file) {
     state.trimEnd = Number(decoded.duration.toFixed(1));
     state.currentTime = 0;
 
-    // Re-distribute existing lyrics neatly across song if user hasn't synced custom SRT
     const text = $('lyricsTextarea').value.trim();
     if (text) {
       state.cues = autoSyncLyricsWithAudio(decoded, text, state.trimStart, state.trimEnd);
     }
-
     drawWaveform();
     syncStudioUI();
     showToast(`Loaded "${file.name}" (${formatTime(decoded.duration)})`);
@@ -367,8 +356,7 @@ function drawWaveform() {
       const val = Math.abs(data[start + j] || 0);
       if (val > peak) peak = val;
     }
-    const pct = i / bars;
-    const sec = pct * state.duration;
+    const sec = (i / bars) * state.duration;
     const inTrim = sec >= state.trimStart && sec <= state.trimEnd;
     const bh = Math.max(4, peak * h * 0.9);
     ctx.fillStyle = inTrim ? '#FF4F70' : 'rgba(255,255,255,0.18)';
@@ -398,7 +386,6 @@ function startPlayback(fromSec = state.currentTime) {
 
   sourceNode.onended = () => {
     if (state.isPlaying) {
-      // Loop cleanly back to trimStart when preview finishes
       const elapsed = (ctx.currentTime - playStartCtxTime) * state.playbackRate;
       if (playStartSongOffset + elapsed >= state.trimEnd - 0.12) {
         state.currentTime = state.trimStart;
@@ -436,7 +423,7 @@ function togglePlayback() {
   else startPlayback(state.currentTime >= state.trimEnd - 0.15 ? state.trimStart : state.currentTime);
 }
 
-// ==================== COLLAGE CARD RENDERER (STYLES & HOME) ====================
+// ==================== COLLAGE & SPOTLIGHT RENDERER ====================
 function getPhotoImgForCard(style) {
   if (state.images.length) {
     if (style.defaultImage) {
@@ -450,16 +437,12 @@ function getPhotoImgForCard(style) {
 
 function renderCardThumbnail(canvas, style, time = 1.15) {
   const ctx = canvas.getContext('2d');
-  const sampleText = state.sampleLang === 'english'
-    ? (style.category === 'graphic' ? 'ONE MORE TIME' : 'CHASING LIGHT')
-    : style.sampleWord;
-
   renderLyricFrame(ctx, canvas.width, canvas.height, {
     style,
     time,
-    cue: { start: 0, end: 3.5, text: sampleText },
-    prevCue: { start: -3, end: 0, text: 'Pehli nazar' },
-    nextCue: { start: 3.5, end: 7, text: 'Sukoon sa' },
+    cue: { start: 0, end: 3.5, text: style.sampleWord },
+    prevCue: { start: -3, end: 0, text: 'KABHI' },
+    nextCue: { start: 3.5, end: 7, text: 'SUKOON' },
     beat: 0.32 + 0.2 * Math.abs(Math.sin(time * 3)),
     spectrum: null,
     photoCfg: {
@@ -499,8 +482,7 @@ function buildCollageInto(container, styleList) {
       overlay.className = 'style-card-overlay';
       overlay.innerHTML = `
         <div class="style-card-top">
-          <span class="use-style-pill">Use this style →</span>
-          <span class="card-free-badge ${style.photoShowcase ? 'photo' : ''}">${style.photoShowcase ? 'IMAGE + LYRICS' : '100% FREE'}</span>
+          <span class="use-style-pill">Use this style</span>
         </div>
         <div class="style-card-bottom">
           <div>
@@ -522,9 +504,7 @@ function buildCollageInto(container, styleList) {
       const stopHover = () => {
         row.classList.remove('has-hover');
         card.classList.remove('is-hovered');
-        if (hoveredCardState && hoveredCardState.canvas === canvas) {
-          hoveredCardState = null;
-        }
+        if (hoveredCardState && hoveredCardState.canvas === canvas) hoveredCardState = null;
         renderCardThumbnail(canvas, style, 1.15);
       };
 
@@ -542,7 +522,6 @@ function buildCollageInto(container, styleList) {
 
       row.appendChild(card);
     });
-
     container.appendChild(row);
   }
 }
@@ -557,16 +536,9 @@ function loopHoveredCard() {
   hoveredGalleryRaf = requestAnimationFrame(loopHoveredCard);
 }
 
-// ==================== VIEW: HOME ====================
+// ==================== HOME ====================
 function initHomeStrips() {
-  buildCollageInto($('homeGraphicStrip'), STYLES.filter((s) => s.category === 'graphic').slice(0, 4));
-  buildCollageInto($('homePhotoStrip'), STYLES.filter((s) => s.category === 'photo').slice(0, 4));
-  buildCollageInto($('homeMixedStrip'), [
-    getStyleById('yasmin'),
-    getStyleById('tummel-berry'),
-    getStyleById('grindelwald'),
-    getStyleById('velvet-chapter')
-  ]);
+  buildCollageInto($('homeGraphicStrip'), STYLES.filter((s) => s.category === 'graphic').slice(0, 8));
 }
 
 function startHomeShowcaseLoop() {
@@ -574,15 +546,14 @@ function startHomeShowcaseLoop() {
   const canvases = Array.from(document.querySelectorAll('.live-showcase-canvas'));
   canvases.forEach((cv) => {
     const aspect = cv.dataset.aspect;
-    if (aspect === '1:1') { cv.width = 480; cv.height = 480; }
-    else if (aspect === '9:16') { cv.width = 360; cv.height = 640; }
-    else { cv.width = 640; cv.height = 360; }
+    if (aspect === '1:1') { cv.width = 400; cv.height = 400; }
+    else if (aspect === '9:16') { cv.width = 270; cv.height = 480; }
+    else { cv.width = 480; cv.height = 270; }
   });
 
   const tick = (now) => {
     if (state.view !== 'home') return;
     const t = (now / 1000) % 24;
-    const cueState = findActiveCueState(SAMPLE_LYRICS_HINGLISH, t);
     const beat = 0.25 + 0.35 * Math.pow(Math.abs(Math.sin(t * Math.PI * 1.66)), 3);
 
     canvases.forEach((cv) => {
@@ -591,30 +562,19 @@ function startHomeShowcaseLoop() {
       renderLyricFrame(ctx, cv.width, cv.height, {
         style,
         time: t,
-        cue: cueState.cue,
-        nextCue: cueState.nextCue,
-        prevCue: cueState.prevCue,
+        cue: { start: 0, end: 4, text: 'ISE KAUN' },
         beat,
         spectrum: null,
-        photoCfg: {
-          images: getPhotoImgForCard(style),
-          useImageBg: Boolean(style.photoShowcase),
-          imageMode: 'auto',
-          imgOpacity: 0.95,
-          imgBlur: 0,
-          imgDim: 0.25,
-          slideshowSec: 6
-        },
+        photoCfg: { images: [], useImageBg: false },
         custom: {}
       });
     });
-
     homeRafId = requestAnimationFrame(tick);
   };
   homeRafId = requestAnimationFrame(tick);
 }
 
-// ==================== VIEW: STYLES GALLERY ====================
+// ==================== STYLES GALLERY ====================
 function renderCategoryPills() {
   const wrap = $('categoryPills');
   wrap.innerHTML = '';
@@ -631,7 +591,7 @@ function renderCategoryPills() {
 
     if (cat.badge) {
       const tag = document.createElement('span');
-      tag.className = `cat-pill-tag ${cat.id === 'photo' ? 'photo-tag' : ''}`;
+      tag.className = 'cat-pill-tag';
       tag.textContent = cat.badge;
       btn.appendChild(tag);
     }
@@ -645,33 +605,77 @@ function renderCategoryPills() {
   });
 }
 
+function renderSpotlightIfPresent(stylesList) {
+  const box = $('spotlightContainer');
+  cancelAnimationFrame(spotlightRafId);
+  const spotStyle = stylesList.find((s) => s.spotlight);
+  if (!spotStyle || state.search.trim()) {
+    box.hidden = true;
+    box.innerHTML = '';
+    return;
+  }
+
+  box.hidden = false;
+  box.innerHTML = `
+    <div class="spotlight-preview" id="spotlightCanvasWrap">
+      <canvas id="spotlightCanvas" width="760" height="428"></canvas>
+      <span class="spotlight-badge">100% FREE</span>
+    </div>
+    <div class="spotlight-info">
+      <h2>${spotStyle.spotlight.headline}</h2>
+      <p>${spotStyle.spotlight.desc}</p>
+      <ul class="spotlight-bullets">
+        ${spotStyle.spotlight.bullets.map((b) => `<li>${b}</li>`).join('')}
+      </ul>
+      <button type="button" class="btn-primary-pill btn-lg" id="spotlightLaunchBtn">Try ${spotStyle.name} Free →</button>
+    </div>
+  `;
+
+  $('spotlightLaunchBtn').addEventListener('click', () => openStyleInStudio(spotStyle.id));
+  $('spotlightCanvasWrap').addEventListener('click', () => openStyleInStudio(spotStyle.id));
+
+  const scv = $('spotlightCanvas');
+  const tick = (now) => {
+    if (state.view !== 'styles' || box.hidden) return;
+    renderCardThumbnail(scv, spotStyle, (now / 1000) % 6);
+    spotlightRafId = requestAnimationFrame(tick);
+  };
+  spotlightRafId = requestAnimationFrame(tick);
+}
+
 function renderStylesView() {
   renderCategoryPills();
 
   const q = state.search.trim().toLowerCase();
   const filtered = STYLES.filter((s) => {
-    const matchCat = state.category === 'all' || s.category === state.category;
+    const matchCat = q ? true : s.category === state.category;
     const matchSearch = !q || s.name.toLowerCase().includes(q) || s.tagline.toLowerCase().includes(q);
     return matchCat && matchSearch;
   });
 
-  $('stylesEyebrow').textContent = `${STYLES.length} STYLES · 100% FREE FOREVER · NO WATERMARK`;
-  $('stylesResultMeta').textContent = `Showing ${filtered.length} ${filtered.length === 1 ? 'style' : 'styles'}`;
+  $('stylesEyebrow').textContent = `${STYLES.length} STYLES · 100% FREE FOREVER`;
   $('styleSearchClear').hidden = !state.search;
 
+  renderSpotlightIfPresent(filtered);
+
+  const gridItems = q ? filtered : filtered.filter((s) => !s.spotlight);
   const grid = $('stylesGrid');
   const empty = $('stylesEmptyState');
+
   if (!filtered.length) {
     grid.hidden = true;
     empty.hidden = false;
+  } else if (!gridItems.length) {
+    grid.hidden = true;
+    empty.hidden = true;
   } else {
     grid.hidden = false;
     empty.hidden = true;
-    buildCollageInto(grid, filtered);
+    buildCollageInto(grid, gridItems);
   }
 }
 
-// ==================== VIEW: STUDIO ====================
+// ==================== STUDIO ====================
 function getStudioCanvasDims() {
   if (state.aspect === '1:1') return { width: 760, height: 760 };
   if (state.aspect === '9:16') return { width: 540, height: 960 };
@@ -726,7 +730,6 @@ function startStudioLoop() {
     updateTransportUI(cueState);
     studioRafId = requestAnimationFrame(tick);
   };
-
   studioRafId = requestAnimationFrame(tick);
 }
 
@@ -737,19 +740,16 @@ function updateTransportUI(cueState = null) {
     playIcon.hidden = state.isPlaying;
     pauseIcon.hidden = !state.isPlaying;
   }
-
   $('currentTimeLabel').textContent = formatTime(state.currentTime);
   $('totalTimeLabel').textContent = formatTime(state.trimEnd);
 
   const scrubber = $('scrubberInput');
   scrubber.min = state.trimStart;
   scrubber.max = state.trimEnd;
-  if (document.activeElement !== scrubber) {
-    scrubber.value = state.currentTime;
-  }
+  if (document.activeElement !== scrubber) scrubber.value = state.currentTime;
 
   const cs = cueState || findActiveCueState(state.cues, state.currentTime);
-  $('activeLyricMini').textContent = cs.cue ? cs.cue.text : 'No lyrics';
+  $('activeLyricMini').textContent = cs.cue ? cs.cue.text : 'Ready';
 
   if (state.tapMode) {
     const cur = state.cues[state.tapIndex];
@@ -779,7 +779,7 @@ function renderCueList() {
   const wrap = $('cueListContainer');
   if (!wrap) return;
   wrap.innerHTML = '';
-  $('cueCountLabel').textContent = `${state.cues.length} lines timed`;
+  $('cueCountLabel').textContent = `${state.cues.length} lines timed · Auto Beat Sync, Tap & SRT`;
   renderCueMarkers();
 
   state.cues.forEach((cue, idx) => {
@@ -794,7 +794,6 @@ function renderCueList() {
     textBtn.type = 'button';
     textBtn.className = 'cue-text-btn';
     textBtn.textContent = cue.text;
-    textBtn.title = 'Click to jump playback here';
     textBtn.addEventListener('click', () => {
       state.currentTime = cue.start;
       startPlayback(cue.start);
@@ -809,7 +808,6 @@ function renderCueList() {
     startIn.min = '0';
     startIn.className = 'cue-time-input';
     startIn.value = cue.start;
-    startIn.ariaLabel = `Line ${idx + 1} start seconds`;
     startIn.addEventListener('change', () => {
       cue.start = Math.max(0, Number(startIn.value) || 0);
       renderCueMarkers();
@@ -821,7 +819,6 @@ function renderCueList() {
     endIn.min = '0.2';
     endIn.className = 'cue-time-input';
     endIn.value = cue.end;
-    endIn.ariaLabel = `Line ${idx + 1} end seconds`;
     endIn.addEventListener('change', () => {
       cue.end = Math.max(cue.start + 0.2, Number(endIn.value) || cue.start + 1);
       renderCueMarkers();
@@ -839,6 +836,10 @@ function renderCueList() {
 function renderStudioMiniStyles() {
   const catSel = $('studioCatSelect');
   if (!catSel.options.length) {
+    const allOpt = document.createElement('option');
+    allOpt.value = 'all';
+    allOpt.textContent = 'All Categories (52)';
+    catSel.appendChild(allOpt);
     CATEGORIES.forEach((c) => {
       const opt = document.createElement('option');
       opt.value = c.id;
@@ -857,10 +858,7 @@ function renderStudioMiniStyles() {
     btn.className = `mini-style-tile ${style.id === state.selectedStyleId ? 'active' : ''}`;
     btn.innerHTML = `
       <span class="mini-swatch" style="background: linear-gradient(135deg, ${style.bg}, ${style.accent})"></span>
-      <span class="mini-style-info">
-        <span class="mini-style-name">${style.name}</span>
-        <span class="mini-style-cat">${style.category}</span>
-      </span>
+      <span class="mini-style-name">${style.name}</span>
     `;
     btn.addEventListener('click', () => {
       state.selectedStyleId = style.id;
@@ -871,23 +869,11 @@ function renderStudioMiniStyles() {
   });
 }
 
-function switchStudioTab(tabId) {
-  state.activeTab = tabId;
-  document.querySelectorAll('.studio-tab').forEach((btn) => {
-    btn.classList.toggle('active', btn.dataset.tab === tabId);
-  });
-  document.querySelectorAll('.tab-pane').forEach((pane) => {
-    pane.hidden = pane.id !== `pane-${tabId}`;
-  });
-}
-
 function syncStudioUI() {
   const style = getStyleById(state.selectedStyleId);
+  $('studioStyleSlug').textContent = style.id;
   $('studioStyleName').textContent = style.name;
-  $('studioStyleCat').textContent = style.category.toUpperCase();
-  $('studioStyleDot').style.background = style.accent;
 
-  // Aspect ratio canvas resize
   const dims = getStudioCanvasDims();
   const canvas = $('studioCanvas');
   if (canvas.width !== dims.width || canvas.height !== dims.height) {
@@ -899,63 +885,49 @@ function syncStudioUI() {
     b.classList.toggle('active', b.dataset.aspect === state.aspect);
   });
 
-  // Media fields
-  $('studioTrackName').textContent = state.audioTitle;
-  $('audioStatusBadge').textContent = state.isDemoAudio ? 'Demo Synth Active' : 'Custom Audio Loaded';
+  $('studioTrackName').textContent = state.isDemoAudio
+    ? 'MP3, WAV or M4A · or drop it here (Demo active)'
+    : `${state.audioTitle} (${formatTime(state.duration)})`;
   $('trimStartInput').value = state.trimStart;
   $('trimEndInput').value = state.trimEnd;
   $('useImageBgToggle').checked = state.useImageBg;
   $('imageModeSelect').value = state.imageMode;
-  $('slideshowIntervalInput').value = state.slideshowSec;
-  $('imgOpacitySlider').value = state.imgOpacity;
-  $('imgBlurSlider').value = state.imgBlur;
-  $('imgDimSlider').value = state.imgDim;
 
-  // Lyrics fields
   const lyricsBox = $('lyricsTextarea');
   if (document.activeElement !== lyricsBox && !lyricsBox.value) {
     lyricsBox.value = cuesToText(state.cues);
   }
   renderCueList();
-
-  // Style mini grid & customizer
   renderStudioMiniStyles();
+
   $('overrideColorsCheck').checked = state.custom.overrideColors;
   $('customTextColor').value = state.custom.textColor;
   $('customAccentColor').value = state.custom.accentColor;
   $('customBgColor').value = state.custom.bgColor;
   $('customFontSelect').value = state.custom.font;
   $('visualizerModeSelect').value = state.custom.visualizer;
-  $('fontScaleSlider').value = state.custom.fontScale;
-  $('beatIntensitySlider').value = state.custom.beatIntensity;
   $('creditTagInput').value = state.custom.creditTag;
 
-  // Export summary
   const expDims = getExportDimensions(state.aspect, state.exportRes);
   const codec = detectSupportedExportCodec();
   $('exportDimsSummary').textContent = `${expDims.width} × ${expDims.height}`;
-  $('exportDurationSummary').textContent = `${Math.max(1, state.trimEnd - state.trimStart).toFixed(1)}s`;
   $('exportCodecSummary').textContent = codec.label;
 
-  switchStudioTab(state.activeTab);
   updateTransportUI();
 }
 
-// ==================== LYRIC TAP MODE ====================
+// ==================== LYRIC TAP ====================
 function toggleTapMode(enable) {
   state.tapMode = enable;
   $('tapHud').hidden = !enable;
   if (enable) {
-    // Ensure fresh cues from textarea
     const text = $('lyricsTextarea').value.trim();
-    if (text) {
-      state.cues = distributePlainLines(text, state.trimStart, state.trimEnd);
-    }
+    if (text) state.cues = distributePlainLines(text, state.trimStart, state.trimEnd);
     state.tapIndex = 0;
     state.tapHistory = [];
     state.currentTime = state.trimStart;
     startPlayback(state.trimStart);
-    showToast('Tap Spacebar or "TAP LINE" as each lyric begins!');
+    showToast('Tap Spacebar or "TAP LINE" as each line starts!');
   } else {
     state.playbackRate = 1.0;
     document.querySelectorAll('.speed-btn').forEach((b) => b.classList.toggle('active', b.dataset.rate === '1'));
@@ -979,9 +951,7 @@ function recordTapHit() {
   const t = Number(nowSongTime.toFixed(2));
   state.tapHistory.push({ idx, prevStart: state.cues[idx].start, prevEnd: state.cues[idx].end });
   state.cues[idx].start = t;
-  if (idx > 0) {
-    state.cues[idx - 1].end = Number(Math.max(state.cues[idx - 1].start + 0.25, t).toFixed(2));
-  }
+  if (idx > 0) state.cues[idx - 1].end = Number(Math.max(state.cues[idx - 1].start + 0.25, t).toFixed(2));
   state.cues[idx].end = idx < state.cues.length - 1
     ? Number(Math.min(state.trimEnd, t + 3).toFixed(2))
     : Number(state.trimEnd.toFixed(2));
@@ -989,9 +959,6 @@ function recordTapHit() {
   state.tapIndex++;
   renderCueList();
   updateTransportUI();
-  if (state.tapIndex >= state.cues.length) {
-    showToast('All lyric lines tapped! Click Done to save.');
-  }
 }
 
 function undoTapHit() {
@@ -1004,9 +971,8 @@ function undoTapHit() {
   updateTransportUI();
 }
 
-// ==================== WIRE EVENTS ====================
+// ==================== EVENTS ====================
 function bindEvents() {
-  // Nav buttons
   document.querySelectorAll('[data-nav]').forEach((el) => {
     el.addEventListener('click', (e) => {
       e.preventDefault();
@@ -1021,7 +987,11 @@ function bindEvents() {
     });
   });
 
-  $('navOpenStudioBtn').addEventListener('click', () => setView('studio'));
+  $('navGetStartedBtn').addEventListener('click', () => {
+    state.category = 'graphic';
+    setView('styles');
+  });
+
   $('mobileMenuBtn').addEventListener('click', () => {
     const drawer = $('mobileDrawer');
     const open = drawer.hidden;
@@ -1029,36 +999,23 @@ function bindEvents() {
     $('mobileMenuBtn').setAttribute('aria-expanded', String(open));
   });
 
-  // Home CTA buttons
-  $('homeCreateBtn').addEventListener('click', () => setView('studio'));
-  $('homeStylesBtn').addEventListener('click', () => {
+  // Home
+  $('homePickStyleBtn').addEventListener('click', () => {
     state.category = 'graphic';
     setView('styles');
   });
-  $('homeImageBtn').addEventListener('click', openImageToLyricsPreset);
+  $('homeImageModeBtn').addEventListener('click', openImageToLyricsPreset);
   $('homeDemoTrackBtn').addEventListener('click', () => {
     initDemoAudio();
     state.useImageBg = true;
     setView('studio');
     startPlayback(0);
   });
-  $('homeOpenGraphicBtn').addEventListener('click', () => {
-    state.category = 'graphic';
-    setView('styles');
-  });
-  $('homeExportInfoBtn').addEventListener('click', () => {
-    state.activeTab = 'export';
-    setView('studio');
+
+  document.querySelectorAll('.size-mockup-item').forEach((card) => {
+    card.addEventListener('click', () => openStyleInStudio(card.dataset.launchStyle, card.dataset.launchAspect));
   });
 
-  // Home format preview cards
-  document.querySelectorAll('.format-preview-card').forEach((card) => {
-    card.addEventListener('click', () => {
-      openStyleInStudio(card.dataset.launchStyle, card.dataset.launchAspect);
-    });
-  });
-
-  // Home drops
   $('homeAudioInput').addEventListener('change', async (e) => {
     if (e.target.files[0]) {
       await handleAudioFile(e.target.files[0]);
@@ -1072,7 +1029,7 @@ function bindEvents() {
     }
   });
 
-  // Styles Gallery Search & Lang Toggle
+  // Styles Search
   $('styleSearchInput').addEventListener('input', (e) => {
     state.search = e.target.value;
     renderStylesView();
@@ -1089,23 +1046,17 @@ function bindEvents() {
     renderStylesView();
   });
 
-  document.querySelectorAll('.lang-chip').forEach((chip) => {
-    chip.addEventListener('click', () => {
-      state.sampleLang = chip.dataset.sampleLang;
-      document.querySelectorAll('.lang-chip').forEach((c) => c.classList.toggle('active', c === chip));
-      renderStylesView();
-    });
-  });
-
-  // Studio Topbar
-  $('studioActiveStyleBtn').addEventListener('click', () => switchStudioTab('style'));
-  $('studioShuffleStyleBtn').addEventListener('click', () => {
+  // Studio Top & Canvas Shuffle
+  const shuffleStyle = () => {
     const others = STYLES.filter((s) => s.id !== state.selectedStyleId);
     const pick = others[Math.floor(Math.random() * others.length)];
     state.selectedStyleId = pick.id;
     syncStudioUI();
-    showToast(`Style switched to ${pick.name}`);
-  });
+    showToast(`Look changed: ${pick.name}`);
+  };
+  $('studioShuffleStyleBtn').addEventListener('click', shuffleStyle);
+  $('studioCanvas').addEventListener('click', shuffleStyle);
+
   $('studioDemoPresetBtn').addEventListener('click', () => {
     initDemoAudio();
     state.useImageBg = true;
@@ -1113,9 +1064,8 @@ function bindEvents() {
     $('lyricsTextarea').value = cuesToText(state.cues);
     syncStudioUI();
     startPlayback(0);
-    showToast('Loaded demo beat, artwork & Hinglish lyrics');
+    showToast('Demo beat & artwork loaded!');
   });
-  $('studioQuickExportBtn').addEventListener('click', () => switchStudioTab('export'));
 
   document.querySelectorAll('.aspect-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -1124,12 +1074,7 @@ function bindEvents() {
     });
   });
 
-  // Studio Tabs
-  document.querySelectorAll('.studio-tab').forEach((btn) => {
-    btn.addEventListener('click', () => switchStudioTab(btn.dataset.tab));
-  });
-
-  // Transport controls
+  // Transport
   $('playPauseBtn').addEventListener('click', togglePlayback);
   $('scrubberInput').addEventListener('input', (e) => {
     const t = Number(e.target.value);
@@ -1147,45 +1092,30 @@ function bindEvents() {
     a.href = url;
     a.download = `swarflick-${state.selectedStyleId}.png`;
     a.click();
-    showToast('Saved high-res PNG frame!');
+    showToast('Saved PNG frame!');
   });
 
-  // Media Tab: Audio & Trim & Image
+  // Drops
   const setupDropZone = (zone, onFiles) => {
-    ['dragenter', 'dragover'].forEach((ev) => zone.addEventListener(ev, (e) => {
-      e.preventDefault();
-      zone.classList.add('dragover');
-    }));
-    ['dragleave', 'drop'].forEach((ev) => zone.addEventListener(ev, (e) => {
-      e.preventDefault();
-      zone.classList.remove('dragover');
-    }));
-    zone.addEventListener('drop', (e) => {
-      if (e.dataTransfer?.files?.length) onFiles(e.dataTransfer.files);
-    });
+    if (!zone) return;
+    ['dragenter', 'dragover'].forEach((ev) => zone.addEventListener(ev, (e) => { e.preventDefault(); zone.classList.add('dragover'); }));
+    ['dragleave', 'drop'].forEach((ev) => zone.addEventListener(ev, (e) => { e.preventDefault(); zone.classList.remove('dragover'); }));
+    zone.addEventListener('drop', (e) => { if (e.dataTransfer?.files?.length) onFiles(e.dataTransfer.files); });
   };
-
   setupDropZone($('studioAudioDrop'), (files) => handleAudioFile(files[0]));
-  setupDropZone($('studioImageDrop'), (files) => handleImageFiles(files));
-  setupDropZone($('homeAudioDrop'), async (files) => {
-    await handleAudioFile(files[0]);
-    setView('studio');
-  });
-  setupDropZone($('homeImageDrop'), (files) => {
-    handleImageFiles(files);
-    openImageToLyricsPreset();
+  setupDropZone($('homeMainDrop'), (files) => {
+    const f = files[0];
+    if (f && f.type.startsWith('image/')) {
+      handleImageFiles(files);
+      openImageToLyricsPreset();
+    } else if (f) {
+      handleAudioFile(f).then(() => setView('studio'));
+    }
   });
 
   $('studioAudioInput').addEventListener('change', (e) => handleAudioFile(e.target.files[0]));
-  $('restoreDemoAudioBtn').addEventListener('click', () => {
-    stopPlayback();
-    initDemoAudio();
-    showToast('Restored built-in demo song');
-  });
-
   $('trimStartInput').addEventListener('change', (e) => {
     state.trimStart = Math.max(0, Math.min(state.trimEnd - 1, Number(e.target.value) || 0));
-    if (state.currentTime < state.trimStart) state.currentTime = state.trimStart;
     drawWaveform();
     syncStudioUI();
   });
@@ -1217,25 +1147,19 @@ function bindEvents() {
     state.useImageBg = true;
     $('useImageBgToggle').checked = true;
   });
-  $('slideshowIntervalInput').addEventListener('change', (e) => {
-    state.slideshowSec = Math.max(2, Number(e.target.value) || 6);
-  });
-  $('imgOpacitySlider').addEventListener('input', (e) => { state.imgOpacity = Number(e.target.value); });
-  $('imgBlurSlider').addEventListener('input', (e) => { state.imgBlur = Number(e.target.value); });
-  $('imgDimSlider').addEventListener('input', (e) => { state.imgDim = Number(e.target.value); });
 
-  // Lyrics Tab
+  // Lyrics
   $('applyLyricsBtn').addEventListener('click', () => {
     state.cues = distributePlainLines($('lyricsTextarea').value, state.trimStart, state.trimEnd);
     renderCueList();
-    showToast(`Applied ${state.cues.length} lyric lines`);
+    showToast(`Applied ${state.cues.length} lines`);
   });
   $('splitLinesBtn').addEventListener('click', () => {
     const chunked = splitLongLinesIntoChunks($('lyricsTextarea').value, 3);
     $('lyricsTextarea').value = chunked;
     state.cues = autoSyncLyricsWithAudio(state.audioBuffer, chunked, state.trimStart, state.trimEnd);
     renderCueList();
-    showToast('Split long lyrics into punchy Reels chunks');
+    showToast('Split into punchy Reels chunks!');
   });
   $('autoBeatSyncBtn').addEventListener('click', () => {
     const text = $('lyricsTextarea').value.trim();
@@ -1253,7 +1177,7 @@ function bindEvents() {
       state.cues = parsed;
       $('lyricsTextarea').value = cuesToText(parsed);
       renderCueList();
-      showToast(`Imported ${parsed.length} cues from "${file.name}"`);
+      showToast(`Imported ${parsed.length} cues!`);
     }
   });
   $('exportSrtBtn').addEventListener('click', () => {
@@ -1263,10 +1187,10 @@ function bindEvents() {
     a.href = URL.createObjectURL(blob);
     a.download = 'swarflick-lyrics.srt';
     a.click();
-    showToast('Downloaded .SRT subtitle file!');
+    showToast('Downloaded .SRT file!');
   });
 
-  // Tap mode
+  // Tap
   $('startTapModeBtn').addEventListener('click', () => toggleTapMode(!state.tapMode));
   $('tapHitBtn').addEventListener('click', recordTapHit);
   $('tapUndoBtn').addEventListener('click', undoTapHit);
@@ -1279,75 +1203,41 @@ function bindEvents() {
     });
   });
 
-  // Style Customizer Tab
+  // Style customizer
   $('studioCatSelect').addEventListener('change', renderStudioMiniStyles);
   $('overrideColorsCheck').addEventListener('change', (e) => { state.custom.overrideColors = e.target.checked; });
-  $('customTextColor').addEventListener('input', (e) => {
-    state.custom.textColor = e.target.value;
-    state.custom.overrideColors = true;
-    $('overrideColorsCheck').checked = true;
-  });
-  $('customAccentColor').addEventListener('input', (e) => {
-    state.custom.accentColor = e.target.value;
-    state.custom.overrideColors = true;
-    $('overrideColorsCheck').checked = true;
-  });
-  $('customBgColor').addEventListener('input', (e) => {
-    state.custom.bgColor = e.target.value;
-    state.custom.overrideColors = true;
-    $('overrideColorsCheck').checked = true;
-  });
+  $('customTextColor').addEventListener('input', (e) => { state.custom.textColor = e.target.value; state.custom.overrideColors = true; $('overrideColorsCheck').checked = true; });
+  $('customAccentColor').addEventListener('input', (e) => { state.custom.accentColor = e.target.value; state.custom.overrideColors = true; $('overrideColorsCheck').checked = true; });
+  $('customBgColor').addEventListener('input', (e) => { state.custom.bgColor = e.target.value; state.custom.overrideColors = true; $('overrideColorsCheck').checked = true; });
   $('customFontSelect').addEventListener('change', (e) => { state.custom.font = e.target.value; });
   $('visualizerModeSelect').addEventListener('change', (e) => { state.custom.visualizer = e.target.value; });
-  $('fontScaleSlider').addEventListener('input', (e) => { state.custom.fontScale = Number(e.target.value); });
-  $('beatIntensitySlider').addEventListener('input', (e) => { state.custom.beatIntensity = Number(e.target.value); });
   $('creditTagInput').addEventListener('input', (e) => { state.custom.creditTag = e.target.value; });
   $('resetCustomStyleBtn').addEventListener('click', () => {
-    state.custom = {
-      overrideColors: false,
-      textColor: '#ffffff',
-      accentColor: '#ff4f70',
-      bgColor: '#0a090c',
-      font: 'auto',
-      fontScale: 1,
-      beatIntensity: 1,
-      visualizer: 'auto',
-      creditTag: ''
-    };
+    state.custom = { overrideColors: false, textColor: '#ffffff', accentColor: '#ff4f70', bgColor: '#0a090c', font: 'auto', fontScale: 1, beatIntensity: 1, visualizer: 'auto', creditTag: '' };
     syncStudioUI();
-    showToast('Reset custom style overrides');
+    showToast('Reset custom overrides');
   });
 
-  // Export Tab
-  document.querySelectorAll('#exportResChoices .choice-pill').forEach((btn) => {
+  // Export cards
+  document.querySelectorAll('#exportResChoices .res-card').forEach((btn) => {
     btn.addEventListener('click', () => {
       state.exportRes = Number(btn.dataset.res);
-      document.querySelectorAll('#exportResChoices .choice-pill').forEach((b) => b.classList.toggle('active', b === btn));
+      document.querySelectorAll('#exportResChoices .res-card').forEach((b) => b.classList.toggle('active', b === btn));
       syncStudioUI();
-    });
-  });
-  document.querySelectorAll('#exportFpsChoices .choice-pill').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      state.exportFps = Number(btn.dataset.fps);
-      document.querySelectorAll('#exportFpsChoices .choice-pill').forEach((b) => b.classList.toggle('active', b === btn));
     });
   });
 
   $('startExportBtn').addEventListener('click', startVideoExportFlow);
-  $('cancelExportBtn').addEventListener('click', () => {
-    if (state.exportAbort) state.exportAbort.abort();
-  });
+  $('cancelExportBtn').addEventListener('click', () => { if (state.exportAbort) state.exportAbort.abort(); });
   $('exportAgainBtn').addEventListener('click', () => {
     $('exportResultPanel').hidden = true;
     $('startExportBtn').hidden = false;
   });
 
-  // Keyboard shortcuts inside Studio
   window.addEventListener('keydown', (e) => {
     if (state.view !== 'studio') return;
     const tag = (e.target?.tagName || '').toLowerCase();
     if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
-
     if (e.code === 'Space') {
       e.preventDefault();
       if (state.tapMode) recordTapHit();
@@ -1363,7 +1253,7 @@ function bindEvents() {
       state.currentTime = t;
       if (state.isPlaying) startPlayback(t);
     } else if (e.key.toLowerCase() === 's') {
-      $('studioShuffleStyleBtn').click();
+      shuffleStyle();
     }
   });
 }
@@ -1374,7 +1264,6 @@ async function startVideoExportFlow() {
     URL.revokeObjectURL(state.lastExportUrl);
     state.lastExportUrl = null;
   }
-
   const progBox = $('exportProgressPanel');
   const resBox = $('exportResultPanel');
   const startBtn = $('startExportBtn');
@@ -1427,58 +1316,38 @@ async function startVideoExportFlow() {
   } catch (err) {
     progBox.hidden = true;
     startBtn.hidden = false;
-    if (err.name === 'AbortError') {
-      showToast('Video export cancelled.');
-    } else {
-      console.error(err);
-      showToast(`Export failed: ${err.message || 'Browser encoder error'}`);
-    }
+    if (err.name === 'AbortError') showToast('Export cancelled.');
+    else { console.error(err); showToast(`Export failed: ${err.message || 'Browser encoder error'}`); }
   } finally {
     state.exportAbort = null;
   }
 }
 
-// ==================== PWA INSTALL & OFFLINE SUPPORT ====================
+// ==================== PWA ====================
 let deferredInstallPrompt = null;
-
 function setupPwa() {
   if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
     navigator.serviceWorker.register('./sw.js').catch(() => {});
   }
-
   window.addEventListener('beforeinstallprompt', (e) => {
     e.preventDefault();
     deferredInstallPrompt = e;
-    const btn = $('installAppBtn');
-    if (btn) btn.classList.add('ready');
   });
-
   const triggerInstall = async () => {
     if (deferredInstallPrompt) {
       deferredInstallPrompt.prompt();
       const choice = await deferredInstallPrompt.userChoice;
       deferredInstallPrompt = null;
-      if (choice.outcome === 'accepted') {
-        showToast('SwarFlick installed on your device!');
-      }
+      if (choice.outcome === 'accepted') showToast('App installed on your device!');
       return;
     }
     const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
-    showToast(
-      isIos
-        ? 'Tap Safari Share (↑) → "Add to Home Screen" to install SwarFlick App!'
-        : 'Open browser menu (⋮) → "Install app / Add to Home screen" to install SwarFlick!'
-    );
+    showToast(isIos ? 'Tap Safari Share (↑) → "Add to Home Screen"' : 'Open browser menu (⋮) → "Install app / Add to Home screen"');
   };
-
   $('installAppBtn')?.addEventListener('click', triggerInstall);
-  $('mobileInstallBtn')?.addEventListener('click', () => {
-    $('mobileDrawer').hidden = true;
-    triggerInstall();
-  });
+  $('mobileInstallBtn')?.addEventListener('click', () => { $('mobileDrawer').hidden = true; triggerInstall(); });
 }
 
-// ==================== BOOTSTRAP ====================
 async function boot() {
   setupPwa();
   parseInitialRoute();
