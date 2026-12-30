@@ -1,0 +1,26 @@
+{
+  "name": "SwarFlick — Free Music & Image to Lyrics Studio",
+  "short_name": "SwarFlick",
+  "description": "100% free Music-to-Lyrics & Image-to-Lyrics video maker with 54 animated styles and zero-watermark HD export.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0A090C",
+  "theme_color": "#0A090C",
+  "categories": ["music", "photo", "video", "entertainment"],
+  "icons": [
+    {
+      "src": "./assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1438,8 +1438,49 @@ async function startVideoExportFlow() {
   }
 }
 
+// ==================== PWA INSTALL & OFFLINE SUPPORT ====================
+let deferredInstallPrompt = null;
+
+function setupPwa() {
+  if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  }
+
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredInstallPrompt = e;
+    const btn = $('installAppBtn');
+    if (btn) btn.classList.add('ready');
+  });
+
+  const triggerInstall = async () => {
+    if (deferredInstallPrompt) {
+      deferredInstallPrompt.prompt();
+      const choice = await deferredInstallPrompt.userChoice;
+      deferredInstallPrompt = null;
+      if (choice.outcome === 'accepted') {
+        showToast('SwarFlick installed on your device!');
+      }
+      return;
+    }
+    const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
+    showToast(
+      isIos
+        ? 'Tap Safari Share (↑) → "Add to Home Screen" to install SwarFlick App!'
+        : 'Open browser menu (⋮) → "Install app / Add to Home screen" to install SwarFlick!'
+    );
+  };
+
+  $('installAppBtn')?.addEventListener('click', triggerInstall);
+  $('mobileInstallBtn')?.addEventListener('click', () => {
+    $('mobileDrawer').hidden = true;
+    triggerInstall();
+  });
+}
+
 // ==================== BOOTSTRAP ====================
 async function boot() {
+  setupPwa();
   parseInitialRoute();
   bindEvents();
   await initBuiltinArtworks();

@@ -2064,6 +2064,7 @@ main {
 
   .nav-links,
   .free-badge-pill,
+  #installAppBtn,
   .brand-sep,
   .brand-sub {
     display: none;

@@ -5,6 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SwarFlick — Free Music & Image to Lyrics Video Studio</title>
   <meta name="description" content="Create stunning 3D, Graphic, Kinetic, and Photo lyric videos from any song or image for free. No fees, no credits, no watermark — export 16:9, 1:1, and 9:16 HD videos directly in your browser." />
+  <meta name="theme-color" content="#0A090C" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="assets/icon-192.png" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23FF4F70'/%3E%3Cpath d='M11 8.5L24 16L11 23.5V8.5Z' fill='white'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -39,6 +44,7 @@
       </nav>
 
       <div class="nav-actions">
+        <button type="button" class="btn-outline-pill btn-sm" id="installAppBtn" title="Install SwarFlick App on phone or desktop">Install App</button>
         <span class="free-badge-pill" title="Zero cost, zero watermarks, unlimited HD exports">₹0 · Unlimited HD</span>
         <button type="button" class="btn-primary-pill" id="navOpenStudioBtn">Open Studio</button>
         <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false">
@@ -53,6 +59,7 @@
       <button type="button" class="mobile-nav-item" data-nav="studio">Studio</button>
       <button type="button" class="mobile-nav-item" data-nav="image-lyrics">Image to Lyrics</button>
       <button type="button" class="mobile-nav-item" data-nav="guide">Guide</button>
+      <button type="button" class="mobile-nav-item" id="mobileInstallBtn">Install App on Device</button>
     </div>
   </header>
 
